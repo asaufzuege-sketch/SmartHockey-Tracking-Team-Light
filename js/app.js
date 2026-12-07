@@ -333,7 +333,12 @@ async function initializeApp() {
 
   // 8. Navigation Event Listeners
   document.getElementById("teamSelectionInfoBtn")?.addEventListener("click", () => {
-    App.teamSelection?.showInfo();
+    // Gesamtanleitung (gleich wie Tipp auf den Seitentitel "Team Selection")
+    if (App.pageInfo && typeof App.pageInfo.showPageSpecificInfo === "function") {
+      App.pageInfo.showPageSpecificInfo("team-selection");
+    } else {
+      App.teamSelection?.showInfo();
+    }
   });
   
   document.getElementById("selectPlayersBtn")?.addEventListener("click", () => {

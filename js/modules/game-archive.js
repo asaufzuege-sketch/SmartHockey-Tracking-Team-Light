@@ -38,7 +38,7 @@ App.gameArchive = {
       return true;
     } catch (e) {
       console.warn("[Game Archive] Speichern fehlgeschlagen:", e);
-      alert("Das Spiel konnte nicht im Archiv gespeichert werden (Speicher voll?).");
+      alert("The game could not be saved to the archive (storage full?).");
       return false;
     }
   },
@@ -164,8 +164,8 @@ App.gameArchive = {
     const g = this.getAll().find(x => x.id === id);
     if (!g) return;
     const msg = this.currentGameHasData()
-      ? `Spiel gegen ${g.opponent} ins Game Center laden?\n\n⚠️ Die aktuellen Daten in Game Center und Goal Map werden dabei ersetzt.`
-      : `Spiel gegen ${g.opponent} ins Game Center laden?`;
+      ? `Load game vs ${g.opponent} into Game Center?\n\n⚠️ Current Game Center and Goal Map data will be replaced.`
+      : `Load game vs ${g.opponent} into Game Center?`;
     if (!confirm(msg)) return;
 
     const teamId = this.teamId();
@@ -226,7 +226,7 @@ App.gameArchive = {
     btn.type = "button";
     btn.className = "game-archive-btn";
     btn.textContent = `📁 ${games.length}`;
-    btn.title = "Gespeicherte Spiele";
+    btn.title = "Saved games";
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -248,12 +248,12 @@ App.gameArchive = {
     box.className = "game-archive-box";
 
     const title = document.createElement("h3");
-    title.textContent = `Spiele gegen ${opponentName}`;
+    title.textContent = `Games vs ${opponentName}`;
     box.appendChild(title);
 
     if (!games.length) {
       const p = document.createElement("p");
-      p.textContent = "Keine gespeicherten Spiele.";
+      p.textContent = "No saved games.";
       box.appendChild(p);
     }
 
@@ -270,7 +270,7 @@ App.gameArchive = {
       const loadBtn = document.createElement("button");
       loadBtn.type = "button";
       loadBtn.className = "top-btn";
-      loadBtn.textContent = "Laden";
+      loadBtn.textContent = "Load";
       loadBtn.addEventListener("click", () => this.loadGame(g.id));
       row.appendChild(loadBtn);
 
@@ -278,9 +278,9 @@ App.gameArchive = {
       delBtn.type = "button";
       delBtn.className = "top-btn danger-btn";
       delBtn.textContent = "🗑";
-      delBtn.title = "Spiel aus dem Archiv löschen";
+      delBtn.title = "Delete saved game";
       delBtn.addEventListener("click", () => {
-        if (!confirm(`Gespeichertes Spiel vom ${s.date} löschen?`)) return;
+        if (!confirm(`Delete saved game from ${s.date}?`)) return;
         this.deleteGame(g.id);
         this.showList(opponentName);
         App.goalValue?.render?.();
@@ -293,7 +293,7 @@ App.gameArchive = {
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "top-btn game-archive-close";
-    closeBtn.textContent = "Schliessen";
+    closeBtn.textContent = "Close";
     closeBtn.addEventListener("click", () => overlay.remove());
     box.appendChild(closeBtn);
 

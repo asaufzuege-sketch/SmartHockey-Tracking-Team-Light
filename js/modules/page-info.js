@@ -8,845 +8,2987 @@ App.pageInfo = (function() {
         'team-selection': {
             de: `📋 Team Selection
 
-Hier wählst du dein Team aus oder erstellst ein neues Team.
+👥 Teams
+• 1 Team-Platz (Pro-Version: 3 Teams)
+• **Select**: Team wählen → Player Selection
+• **✏️**: Teamnamen ändern → **Save** / **Cancel**
+• Anzeige: Anzahl erfasster Spieler
 
-• Team wählen oder bearbeiten
-• Klick auf "Select" um ein Team auszuwählen
-• Klick auf ✏️ um den Teamnamen zu bearbeiten
-• Nach der Auswahl gelangst du zur Player Selection
+💡 Ablauf Spiel
+1. Team wählen
+2. Player Selection: Spieler erfassen, für Spiel anhaken
+3. Line Up (optional): Linien erstellen
+4. Game Center: Spiel live erfassen
+5. Goal Map: Goalie wählen, Schüsse/Tore verorten
+6. Nach Spiel: **Export Season Map** (Goal Map), dann **Export Season** (Game Center)
+7. Auswerten: Season, Season Map, Goal Value
+8. Backup erstellen, Game Center + Goal Map **Reset**
 
-📥 Backup & Datensicherung
-⚠️ Wir übernehmen keine Haftung für verlorene Daten.
-• **Wir empfehlen dringend, nach jedem Spiel ein Backup zu erstellen.**
-• Durch das Löschen der Browserdaten (z.B. in Google Chrome) werden sämtliche App-Daten unwiderruflich gelöscht. Unbedingt vorher ein Backup erstellen!
-• 📥 Download Backup: Alle App-Daten als JSON-Datei herunterladen. Die Datei wird im Ordner „Downloads" gespeichert.
-• 📤 Restore Backup: Eine zuvor heruntergeladene JSON-Backup-Datei hochladen und alle Daten wiederherstellen.`,
-            
+📊 Seitenübersicht
+• **Game Center**: laufendes Spiel
+• **Goal Map**: Schuss-/Torpositionen, Torzeiten des Spiels
+• **Season**: Summe aller exportierten Spiele, MVP
+• **Season Map**: Summe aller Goal Maps, Momentum-Grafik
+• **Goal Value**: Tore pro Gegner, gewichtet; gespeicherte Spiele (📁)
+• Info je Seite: Seitentitel antippen
+
+📁 Gespeicherte Spiele
+• Jedes Spiel wird bei **Export Season** beim Gegner in Goal Value gespeichert
+• **📁 Anzahl** im Gegner-Kopf → Liste mit Datum und Resultat
+• **Load**: Spiel zurück in Game Center + Goal Map (ersetzt aktuelle Daten)
+• **🗑**: Spiel löschen
+• Geladenes Spiel ist bereits in Season → erneuter Export = Warnung
+
+🔄 Reset – was wird gelöscht
+• **Game Center**: aktuelles Spiel (Statistik, Eiszeit, Gegnerschüsse)
+• **Goal Map**: Punkte + Zeiten des aktuellen Spiels
+• **Season**: alle Season-Daten
+• **Season Map**: alle Punkte, Zeiten, Momentum-Grafik
+• **Goal Value**: Werte, Skala, Gegnernamen (gespeicherte Spiele bleiben)
+• **Player Selection**: alle Spieler + Goalies des Teams
+• Immer mit Rückfrage; **Abbrechen** = keine Änderung
+
+⚠️ Doppelt zählen vermeiden
+• Nach Export „Keep data?": **OK** = Daten behalten, **Abbrechen** = Daten leeren
+• Bereits exportiertes Spiel → Warnung vor erneutem Export
+
+📥 Backup
+**⚠️ Keine Haftung für verlorene Daten.**
+• **Nach jedem Spiel Backup erstellen.**
+• Daten nur auf diesem Gerät. Browserdaten löschen oder App deinstallieren = alle Daten weg.
+• **📥 Download Backup**: alle Daten als JSON in „Downloads"
+• **📤 Restore Backup**: JSON-Datei laden, ersetzt aktuelle Daten
+• Gerätewechsel: Backup auf altem Gerät, Restore auf neuem
+
+💡 Bedienung allgemein
+• Tippen: +1
+• Doppeltippen: –1
+• Lange drücken: Sonderfunktion (Zeit eingeben, verschieben)
+• **← Back**: vorherige Seite
+• **☀️/🌙**: Light/Dark Mode
+• Wiederöffnen innerhalb 10 Min.: App startet auf letzter Seite
+
+⭐ Weitere Buttons
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App**: Bewertung im Play Store
+• **⭐ Get Pro**: Pro-Version im Play Store (mehr Teams, Goalie-Statistik, Downloads, Spieluhr)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Felder
+• **Nr.**: Rückennummer
+• **Name**: eindeutig, Statistiken werden über Namen zugeordnet
+• **Pos.**: Center / Wing / Defense (für Line Up und Season-Filter)
+• Goalie-Zeilen: Position G fest
+• **Häkchen**: Spieler im Spiel dabei (Line Up, Game Center, Goalie-Filter)
+
+💡 Hinweise
+• Fehlender Spieler: abhaken statt löschen, Season-Daten bleiben
+• Namensänderung = neuer Spieler in der Statistik
+
+🔄 Buttons
+• **← Team Selection**: zurück
+• **Line Up**: zur Aufstellung
+• **Game Center**: zur Spielerfassung
+• **Reset**: alle Spieler + Goalies löschen (Season bleibt)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Modi (**Change Line** wechselt)
+• **BALANCED**: ausgeglichene Linien, automatisch (Season-Statistik, MVP)
+• **POWER**: stärkste Linien, automatisch
+• **MANUELL**: Position antippen → Spieler wählen
+• BALANCED/POWER: bei jedem Wechsel neu berechnet
+• MANUELL: bleibt gespeichert
+
+✏️ Position (Modus MANUELL)
+• Spieler wählen
+• **Clear Position**: Position leeren
+• **Cancel**: schliessen
+
+⏱️ Player out
+• **Player out** → Spieler wählen = OUT (Strafe), Aufstellung passt sich an
+• Erneut wählen = wieder aktiv
+
+🔄 Buttons
+• **Player Selection**: Spielerliste
+• **Game Center**: Spielerfassung
+
+________________________________________
+
+📊 Season
+
+✏️ Bedienung
+• Tippen: +1, Doppeltippen: –1 (+/- auch negativ)
+• Time-Zelle lange drücken: Zeit eingeben → **Add** / **Cancel**
+• **Pos.**: Filter Center / Wing / Defense
+• Spaltenkopf tippen: sortieren auf/ab
+
+🏒 Player Stats
+• Games: Spiele
+• Goals: Tore
+• Assists: Vorlagen
+• Points: Goals + Assists
+• +/-: Tore für – Tore gegen bei Eiszeit
+• Ø +/-: +/- pro Spiel
+• Shots: Torschüsse
+• Shots/Game: Schüsse pro Spiel
+• Shots %: Goals ÷ Shots
+• Goals/Game: Tore pro Spiel
+• Points/Game: Punkte pro Spiel
+• Penalty: Strafen
+• Goal Value: Tore gewichtet nach Gegnerstärke
+• FaceOffs / Won / %: Bullys, gewonnen, Quote
+• Time: Eiszeit
+• MVP / MVP Points: Rang / Punkte (Tore, Assists, +/-, Shots %, Goal Value, Eiszeit)
+
+💡 Auswertung
+• Klasse: Points/Game, Shots %
+• Teambeitrag: +/-, Ø +/-
+• Gegnerqualität: Goal Value
+• Gesamt: MVP Points
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: alle Season-Daten löschen – vorher Backup
+
+________________________________________
+
+🏒 Game Center
+
+👥 Eiszeit
+• Name tippen: Timer Start/Stop, laufend = grün
+• **Gelber Balken**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
+• Zeit tippen: +10 s
+• Zeit doppeltippen: –10 s
+• Zeitfarbe: grün = obere Hälfte (meiste Eiszeit), rot = untere Hälfte
+• **⋮⋮** lange drücken + ziehen: Reihenfolge ändern
+
+📊 Statistik
+• Tippen: +1, Doppeltippen: –1
+• **+/-**: auch negativ
+• **Goals +1**: Goal Map öffnet (Feld → Tor → Zeit), zählt Goal + Shot
+• **Shot +1**: Goal Map öffnet (Feld), danach automatisch zurück
+• Korrektur: Doppeltippen im Game Center
+
+🥅 Gegnerschüsse (Total-Zeile, Spalte Shot: „eigene vs Gegner")
+• Tippen: Gegnerschuss in Goal Map erfassen (Goalie muss gewählt sein)
+• Doppeltippen: –1
+• Gegentor in Goal Map = automatisch +1 Gegnerschuss
+
+📈 Total-Zeile
+• Summe aller Spieler
+• FaceOffs Won: inkl. Quote %
+• Zeit: Ø Eiszeit
+
+📤 Export Season
+1. **Export Season**
+2. Gegnername + Stärke (Sterne 0.5–5.0)
+3. Bestätigen → Season aktualisiert, Spiel in Goal Value gespeichert (📁)
+4. „Keep data?": **OK** = behalten, **Abbrechen** = Game Center leeren
+• Bereits exportiert → Warnung
+
+🔄 Buttons
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: zur Seite
+• **Reset**: aktuelles Spiel löschen (Season, Goal Value, gespeicherte Spiele bleiben)
+• **☀️/🌙**: Light/Dark Mode
+
+________________________________________
+
+📈 Goal Value
+
+📊 Tabelle
+• Zeilen: Spieler, Spalten: Gegner
+• Zelle: Tore gegen diesen Gegner (automatisch bei Export Season)
+• Tippen: +1, Doppeltippen: –1
+• Gegnername: antippen, ändern
+• Unterste Zeile: Gegnerstärke 0–5.0 (Ø der Sterne aller Spiele, manuell änderbar)
+• **Value**: Summe Tore × Gegnerstärke → Goal Value in Season und MVP
+
+📁 Gespeicherte Spiele
+• **📁 Anzahl** im Gegner-Kopf → Liste mit Datum und Resultat
+• **Load**: Spiel in Game Center + Goal Map (ersetzt aktuelle Daten)
+• **🗑**: Spiel löschen (Season bleibt unverändert)
+• Geladenes Spiel erneut exportieren = doppelt gezählt → Warnung
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Add +**: neue Gegner-Spalte
+• **Reset**: Werte, Skala, Gegnernamen löschen (gespeicherte Spiele bleiben, erscheinen bei gleichem Gegnernamen wieder)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Aufbau
+• Feld oben grün: eigene Abschlüsse
+• Feld unten rot: gegnerische Abschlüsse
+• Grünes Tor: eigene Tore, rotes Tor: Gegentore
+• Zeit-Buttons pro Drittel: oben eigene Tore, unten Gegentore (Restzeit 19–15 / 14–10 / 9–5 / 4–0)
+• Punkte: grün = eigener Schuss, rot = Gegnerschuss, grau = Tor
+
+🥅 Goalie
+• **Goalie-Filter**: aktiven Goalie wählen
+• Ohne Goalie: keine Gegentore möglich
+
+🎯 Tor (Start: Goals +1 im Game Center)
+1. Grauer Punkt in grüne Hälfte
+2. Punkt in grünes Tor
+3. Grüner Zeit-Button
+• Danach zurück zu Game Center
+
+🎯 Schuss (Start: Shot +1 im Game Center)
+1. Punkt in grüne Hälfte → automatisch zurück
+
+🥅 Gegentor
+1. Rote Hälfte lange drücken (grauer Punkt) oder Start aus Game Center
+2. Punkt in rotes Tor
+3. Roter Zeit-Button
+• Zählt als Gegnerschuss, wird aktivem Goalie zugeordnet
+
+🥅 Gegnerschuss
+• Game Center: Shot-Zelle in Total-Zeile tippen → Punkt in rote Hälfte
+
+✏️ Korrigieren
+• Punkt tippen: löschen
+• Zeit-Button: Tippen +1, Doppeltippen –1
+• Zeit-Buttons zeigen Summe aller Spieler
+• +1/–1 gilt für Spieler im **Player-Filter** (ohne Filter: „anonymous")
+
+🔍 Filter
+• **Player-Filter**: nur Punkte/Zeiten dieses Spielers
+• **Goalie-Filter**: nur Gegentore/Gegnerschüsse dieses Goalies, setzt aktiven Goalie
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Export Season Map**: Punkte + Zeiten zur Season Map addieren; „Keep data?": **OK** = behalten, **Abbrechen** = leeren (Gegnerschüsse im Game Center bleiben)
+• **Reset**: Punkte + Zeiten löschen
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Inhalt (nur Anzeige)
+• Feld + Tore: alle Schüsse/Tore der Saison
+• Tore: Anzahl + % pro Torbereich
+• Zeit-Buttons: Tore pro Spielabschnitt
+• Momentum-Grafik: eigene Tore (grün) / Gegentore (rot) pro Abschnitt
+
+🔍 Filter
+• **Player-Filter**: nur dieser Spieler (grüne Werte)
+• **Goalie-Filter**: nur dieser Goalie (rote Werte)
+• Ohne Filter: ganzes Team
+• Momentum-Grafik folgt dem Filter
+
+💡 Auswertung
+• Häufungen im Feld: gefährliche Zonen (eigene / gegnerische)
+• Torbereiche: Schwachstellen Goalie, bevorzugte Ecken der Schützen
+• Momentum: starke und schwache Spielphasen
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: Punkte, Zeiten, Momentum-Grafik löschen`,
+
             en: `📋 Team Selection
 
-Here you select your team or create a new team.
+👥 Teams
+• 1 team slot (Pro version: 3 teams)
+• **Select**: choose team → Player Selection
+• **✏️**: rename team → **Save** / **Cancel**
+• Shows: number of players entered
 
-• Choose or edit team
-• Click "Select" to choose a team
-• Click ✏️ to edit the team name
-• After selection, you proceed to Player Selection
+💡 Game workflow
+1. Select team
+2. Player Selection: enter players, tick for the game
+3. Line Up (optional): create lines
+4. Game Center: track the game live
+5. Goal Map: select goalie, place shots/goals
+6. After the game: **Export Season Map** (Goal Map), then **Export Season** (Game Center)
+7. Analyse: Season, Season Map, Goal Value
+8. Create backup, **Reset** Game Center + Goal Map
 
-📥 Backup & Data Protection
-⚠️ We assume no liability for lost data.
-• **We strongly recommend creating a backup after every game.**
-• Clearing browser data (e.g. in Google Chrome) will permanently delete all app data. Always create a backup before doing so!
-• 📥 Download Backup: Download all app data as a JSON file. The file is saved to the "Downloads" folder.
-• 📤 Restore Backup: Upload a previously downloaded JSON backup file to restore all data.`,
-            
+📊 Page overview
+• **Game Center**: current game
+• **Goal Map**: shot/goal positions, goal times of the game
+• **Season**: total of all exported games, MVP
+• **Season Map**: total of all Goal Maps, momentum chart
+• **Goal Value**: goals per opponent, weighted; saved games (📁)
+• Info per page: tap the page title
+
+📁 Saved games
+• Every game is saved with the opponent in Goal Value on **Export Season**
+• **📁 count** in the opponent header → list with date and score
+• **Load**: game back into Game Center + Goal Map (replaces current data)
+• **🗑**: delete game
+• Loaded game is already in Season → exporting again = warning
+
+🔄 Reset – what is deleted
+• **Game Center**: current game (stats, ice time, opponent shots)
+• **Goal Map**: points + times of the current game
+• **Season**: all season data
+• **Season Map**: all points, times, momentum chart
+• **Goal Value**: values, scale, opponent names (saved games are kept)
+• **Player Selection**: all players + goalies of the team
+• Always with confirmation; **Cancel** = no change
+
+⚠️ Avoid double counting
+• After export "Keep data?": **OK** = keep data, **Cancel** = clear data
+• Game already exported → warning before exporting again
+
+📥 Backup
+**⚠️ No liability for lost data.**
+• **Create a backup after every game.**
+• Data is stored on this device only. Clearing browser data or uninstalling the app = all data lost.
+• **📥 Download Backup**: all data as JSON in "Downloads"
+• **📤 Restore Backup**: load JSON file, replaces current data
+• New device: backup on old device, restore on new one
+
+💡 General controls
+• Tap: +1
+• Double tap: –1
+• Long press: special function (enter time, reorder)
+• **← Back**: previous page
+• **☀️/🌙**: light/dark mode
+• Reopened within 10 min: app starts on the last page
+
+⭐ More buttons
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App**: rate in the Play Store
+• **⭐ Get Pro**: Pro version in the Play Store (more teams, goalie stats, downloads, game clock)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Fields
+• **Nr.**: jersey number
+• **Name**: unique, stats are linked by name
+• **Pos.**: Center / Wing / Defense (for Line Up and Season filter)
+• Goalie rows: position G fixed
+• **Checkbox**: player takes part in the game (Line Up, Game Center, goalie filter)
+
+💡 Notes
+• Missing player: untick instead of deleting, season data is kept
+• Renaming = new player in the stats
+
+🔄 Buttons
+• **← Team Selection**: back
+• **Line Up**: to the lineup
+• **Game Center**: to game tracking
+• **Reset**: delete all players + goalies (Season is kept)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Modes (**Change Line** switches)
+• **BALANCED**: balanced lines, automatic (season stats, MVP)
+• **POWER**: strongest lines, automatic
+• **MANUELL**: tap position → choose player
+• BALANCED/POWER: recalculated on every switch
+• MANUELL: stays saved
+
+✏️ Position (MANUELL mode)
+• Choose player
+• **Clear Position**: empty position
+• **Cancel**: close
+
+⏱️ Player out
+• **Player out** → choose player = OUT (penalty), lineup adjusts
+• Choose again = active again
+
+🔄 Buttons
+• **Player Selection**: player list
+• **Game Center**: game tracking
+
+________________________________________
+
+📊 Season
+
+✏️ Controls
+• Tap: +1, double tap: –1 (+/- can be negative)
+• Long press Time cell: enter time → **Add** / **Cancel**
+• **Pos.**: filter Center / Wing / Defense
+• Tap column header: sort up/down
+
+🏒 Player stats
+• Games: games
+• Goals: goals
+• Assists: assists
+• Points: Goals + Assists
+• +/-: goals for – goals against during ice time
+• Ø +/-: +/- per game
+• Shots: shots on goal
+• Shots/Game: shots per game
+• Shots %: Goals ÷ Shots
+• Goals/Game: goals per game
+• Points/Game: points per game
+• Penalty: penalties
+• Goal Value: goals weighted by opponent strength
+• FaceOffs / Won / %: face-offs, won, rate
+• Time: ice time
+• MVP / MVP Points: rank / points (goals, assists, +/-, Shots %, Goal Value, ice time)
+
+💡 Analysis
+• Class: Points/Game, Shots %
+• Team contribution: +/-, Ø +/-
+• Opponent quality: Goal Value
+• Overall: MVP Points
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: delete all season data – backup first
+
+________________________________________
+
+🏒 Game Center
+
+👥 Ice time
+• Tap name: timer start/stop, running = green
+• **Yellow bar**: last 5 stopped players (last line); disappears on start
+• Tap time: +10 s
+• Double tap time: –10 s
+• Time colour: green = upper half (most ice time), red = lower half
+• **⋮⋮** long press + drag: change order
+
+📊 Stats
+• Tap: +1, double tap: –1
+• **+/-**: can be negative
+• **Goals +1**: Goal Map opens (field → goal → time), counts Goal + Shot
+• **Shot +1**: Goal Map opens (field), then back automatically
+• Correction: double tap in Game Center
+
+🥅 Opponent shots (Total row, Shot column: "own vs opponent")
+• Tap: record opponent shot in Goal Map (goalie must be selected)
+• Double tap: –1
+• Goal against in Goal Map = automatically +1 opponent shot
+
+📈 Total row
+• Sum of all players
+• FaceOffs Won: incl. rate %
+• Time: Ø ice time
+
+📤 Export Season
+1. **Export Season**
+2. Opponent name + strength (stars 0.5–5.0)
+3. Confirm → Season updated, game saved in Goal Value (📁)
+4. "Keep data?": **OK** = keep, **Cancel** = clear Game Center
+• Already exported → warning
+
+🔄 Buttons
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: to the page
+• **Reset**: delete current game (Season, Goal Value, saved games are kept)
+• **☀️/🌙**: light/dark mode
+
+________________________________________
+
+📈 Goal Value
+
+📊 Table
+• Rows: players, columns: opponents
+• Cell: goals against this opponent (automatic on Export Season)
+• Tap: +1, double tap: –1
+• Opponent name: tap, edit
+• Bottom row: opponent strength 0–5.0 (Ø of the stars of all games, editable)
+• **Value**: sum of goals × opponent strength → Goal Value in Season and MVP
+
+📁 Saved games
+• **📁 count** in the opponent header → list with date and score
+• **Load**: game into Game Center + Goal Map (replaces current data)
+• **🗑**: delete game (Season stays unchanged)
+• Exporting a loaded game again = counted twice → warning
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Add +**: new opponent column
+• **Reset**: delete values, scale, opponent names (saved games are kept and reappear with the same opponent name)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Layout
+• Upper field green: own attempts
+• Lower field red: opponent attempts
+• Green goal: own goals, red goal: goals against
+• Time buttons per period: top own goals, bottom goals against (time left 19–15 / 14–10 / 9–5 / 4–0)
+• Points: green = own shot, red = opponent shot, grey = goal
+
+🥅 Goalie
+• **Goalie filter**: select active goalie
+• Without goalie: no goals against possible
+
+🎯 Goal (start: Goals +1 in Game Center)
+1. Grey point in green half
+2. Point in green goal
+3. Green time button
+• Then back to Game Center
+
+🎯 Shot (start: Shot +1 in Game Center)
+1. Point in green half → back automatically
+
+🥅 Goal against
+1. Long press red half (grey point) or start from Game Center
+2. Point in red goal
+3. Red time button
+• Counts as opponent shot, assigned to the active goalie
+
+🥅 Opponent shot
+• Game Center: tap Shot cell in Total row → point in red half
+
+✏️ Correct
+• Tap point: delete
+• Time button: tap +1, double tap –1
+• Time buttons show the sum of all players
+• +1/–1 applies to the player in the **player filter** (no filter: "anonymous")
+
+🔍 Filters
+• **Player filter**: only points/times of this player
+• **Goalie filter**: only goals against/opponent shots of this goalie, sets active goalie
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Export Season Map**: add points + times to the Season Map; "Keep data?": **OK** = keep, **Cancel** = clear (opponent shots in Game Center are kept)
+• **Reset**: delete points + times
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Content (view only)
+• Field + goals: all shots/goals of the season
+• Goals: count + % per goal area
+• Time buttons: goals per game section
+• Momentum chart: own goals (green) / goals against (red) per section
+
+🔍 Filters
+• **Player filter**: only this player (green values)
+• **Goalie filter**: only this goalie (red values)
+• No filter: whole team
+• Momentum chart follows the filter
+
+💡 Analysis
+• Clusters on the field: dangerous zones (own / opponent)
+• Goal areas: goalie weak spots, shooters' favourite corners
+• Momentum: strong and weak game phases
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: delete points, times, momentum chart`,
+
             ru: `📋 Team Selection
 
-Здесь вы выбираете свою команду или создаёте новую команду.
+👥 Команды
+• 1 слот для команды (версия Pro: 3 команды)
+• **Select**: выбрать команду → Player Selection
+• **✏️**: изменить название команды → **Save** / **Cancel**
+• Показано: количество введённых игроков
 
-• Выбрать или редактировать команду
-• Нажмите "Select" чтобы выбрать команду
-• Нажмите ✏️ чтобы изменить название команды
-• После выбора вы переходите к Player Selection
+💡 Порядок работы в игре
+1. Выбрать команду
+2. Player Selection: ввести игроков, отметить участников игры
+3. Line Up (по желанию): составить звенья
+4. Game Center: вести игру в реальном времени
+5. Goal Map: выбрать вратаря, отметить броски/голы
+6. После игры: **Export Season Map** (Goal Map), затем **Export Season** (Game Center)
+7. Анализ: Season, Season Map, Goal Value
+8. Создать резервную копию, **Reset** в Game Center + Goal Map
 
-📥 Резервное копирование и защита данных
-⚠️ Мы не несём ответственности за потерянные данные.
-• **Мы настоятельно рекомендуем создавать резервную копию после каждой игры.**
-• При очистке данных браузера (например, в Google Chrome) все данные приложения будут безвозвратно удалены. Обязательно создайте резервную копию перед этим!
-• 📥 Скачать Backup: Скачать все данные приложения в формате JSON. Файл сохраняется в папку «Загрузки».
-• 📤 Восстановить Backup: Загрузить ранее сохранённый JSON-файл для восстановления всех данных.`,
-            
+📊 Обзор страниц
+• **Game Center**: текущая игра
+• **Goal Map**: позиции бросков/голов, время голов в игре
+• **Season**: сумма всех экспортированных игр, MVP
+• **Season Map**: сумма всех Goal Map, график Momentum
+• **Goal Value**: голы против каждого соперника с весом; сохранённые игры (📁)
+• Info на каждой странице: нажать на заголовок страницы
+
+📁 Сохранённые игры
+• Каждая игра при **Export Season** сохраняется у соперника в Goal Value
+• **📁 число** в заголовке соперника → список с датой и счётом
+• **Load**: вернуть игру в Game Center + Goal Map (заменяет текущие данные)
+• **🗑**: удалить игру
+• Загруженная игра уже есть в Season → повторный экспорт = предупреждение
+
+🔄 Reset – что удаляется
+• **Game Center**: текущая игра (статистика, время на льду, броски соперника)
+• **Goal Map**: точки + время текущей игры
+• **Season**: все данные сезона
+• **Season Map**: все точки, время, график Momentum
+• **Goal Value**: значения, шкала, названия соперников (сохранённые игры остаются)
+• **Player Selection**: все игроки + вратари команды
+• Всегда с подтверждением; **Cancel** = без изменений
+
+⚠️ Избегать двойного подсчёта
+• После экспорта «Keep data?»: **OK** = сохранить данные, **Cancel** = очистить данные
+• Игра уже экспортирована → предупреждение перед повторным экспортом
+
+📥 Резервная копия
+**⚠️ Мы не несём ответственности за потерянные данные.**
+• **Создавайте резервную копию после каждой игры.**
+• Данные хранятся только на этом устройстве. Очистка данных браузера или удаление приложения = все данные потеряны.
+• **📥 Download Backup**: все данные в формате JSON в папку «Загрузки»
+• **📤 Restore Backup**: загрузить файл JSON, заменяет текущие данные
+• Новое устройство: резервная копия на старом, восстановление на новом
+
+💡 Общее управление
+• Нажатие: +1
+• Двойное нажатие: –1
+• Долгое нажатие: особая функция (ввод времени, перемещение)
+• **← Back**: предыдущая страница
+• **☀️/🌙**: светлая/тёмная тема
+• Повторное открытие в течение 10 мин.: приложение откроется на последней странице
+
+⭐ Другие кнопки
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App**: оценить в Play Store
+• **⭐ Get Pro**: версия Pro в Play Store (больше команд, статистика вратарей, загрузки, игровые часы)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Поля
+• **Nr.**: игровой номер
+• **Name**: уникальное, статистика привязана к имени
+• **Pos.**: Center / Wing / Defense (для Line Up и фильтра в Season)
+• Строки вратарей: позиция G фиксирована
+• **Галочка**: игрок участвует в игре (Line Up, Game Center, фильтр вратарей)
+
+💡 Примечания
+• Отсутствующий игрок: снять галочку вместо удаления, данные сезона сохраняются
+• Изменение имени = новый игрок в статистике
+
+🔄 Кнопки
+• **← Team Selection**: назад
+• **Line Up**: к составу
+• **Game Center**: к записи игры
+• **Reset**: удалить всех игроков + вратарей (Season сохраняется)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Режимы (переключение **Change Line**)
+• **BALANCED**: сбалансированные звенья, автоматически (статистика сезона, MVP)
+• **POWER**: сильнейшие звенья, автоматически
+• **MANUELL**: нажать позицию → выбрать игрока
+• BALANCED/POWER: пересчитываются при каждом переключении
+• MANUELL: сохраняется
+
+✏️ Позиция (режим MANUELL)
+• Выбрать игрока
+• **Clear Position**: очистить позицию
+• **Cancel**: закрыть
+
+⏱️ Player out
+• **Player out** → выбрать игрока = OUT (удаление), состав подстраивается
+• Выбрать снова = снова активен
+
+🔄 Кнопки
+• **Player Selection**: список игроков
+• **Game Center**: запись игры
+
+________________________________________
+
+📊 Season
+
+✏️ Управление
+• Нажатие: +1, двойное нажатие: –1 (+/- может быть отрицательным)
+• Долгое нажатие на ячейку Time: ввести время → **Add** / **Cancel**
+• **Pos.**: фильтр Center / Wing / Defense
+• Нажать заголовок столбца: сортировка по возрастанию/убыванию
+
+🏒 Статистика игроков
+• Games: игры
+• Goals: голы
+• Assists: передачи
+• Points: Goals + Assists
+• +/-: голы забитые – пропущенные во время смены
+• Ø +/-: +/- за игру
+• Shots: броски в створ
+• Shots/Game: броски за игру
+• Shots %: Goals ÷ Shots
+• Goals/Game: голы за игру
+• Points/Game: очки за игру
+• Penalty: штрафы
+• Goal Value: голы с учётом силы соперника
+• FaceOffs / Won / %: вбрасывания, выиграно, процент
+• Time: время на льду
+• MVP / MVP Points: место / очки (голы, передачи, +/-, Shots %, Goal Value, время на льду)
+
+💡 Анализ
+• Класс: Points/Game, Shots %
+• Вклад в команду: +/-, Ø +/-
+• Качество соперника: Goal Value
+• Итог: MVP Points
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Reset**: удалить все данные сезона – сначала резервная копия
+
+________________________________________
+
+🏒 Game Center
+
+👥 Время на льду
+• Нажать на имя: таймер старт/стоп, активный = зелёный
+• **Жёлтая полоса**: последние 5 остановленных игроков (последнее звено); исчезает при старте
+• Нажать на время: +10 с
+• Двойное нажатие на время: –10 с
+• Цвет времени: зелёный = верхняя половина (больше всего времени), красный = нижняя половина
+• **⋮⋮** долгое нажатие + перетаскивание: изменить порядок
+
+📊 Статистика
+• Нажатие: +1, двойное нажатие: –1
+• **+/-**: может быть отрицательным
+• **Goals +1**: открывается Goal Map (поле → ворота → время), засчитывается Goal + Shot
+• **Shot +1**: открывается Goal Map (поле), затем автоматический возврат
+• Исправление: двойное нажатие в Game Center
+
+🥅 Броски соперника (строка Total, столбец Shot: «свои vs соперник»)
+• Нажатие: записать бросок соперника в Goal Map (вратарь должен быть выбран)
+• Двойное нажатие: –1
+• Пропущенный гол в Goal Map = автоматически +1 бросок соперника
+
+📈 Строка Total
+• Сумма всех игроков
+• FaceOffs Won: вкл. процент
+• Время: Ø время на льду
+
+📤 Export Season
+1. **Export Season**
+2. Название соперника + сила (звёзды 0.5–5.0)
+3. Подтвердить → Season обновлена, игра сохранена в Goal Value (📁)
+4. «Keep data?»: **OK** = сохранить, **Cancel** = очистить Game Center
+• Уже экспортировано → предупреждение
+
+🔄 Кнопки
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: к странице
+• **Reset**: удалить текущую игру (Season, Goal Value, сохранённые игры остаются)
+• **☀️/🌙**: светлая/тёмная тема
+
+________________________________________
+
+📈 Goal Value
+
+📊 Таблица
+• Строки: игроки, столбцы: соперники
+• Ячейка: голы против этого соперника (автоматически при Export Season)
+• Нажатие: +1, двойное нажатие: –1
+• Название соперника: нажать, изменить
+• Нижняя строка: сила соперника 0–5.0 (Ø звёзд всех игр, можно изменить)
+• **Value**: сумма голы × сила соперника → Goal Value в Season и MVP
+
+📁 Сохранённые игры
+• **📁 число** в заголовке соперника → список с датой и счётом
+• **Load**: игра в Game Center + Goal Map (заменяет текущие данные)
+• **🗑**: удалить игру (Season не меняется)
+• Повторный экспорт загруженной игры = двойной подсчёт → предупреждение
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Add +**: новый столбец соперника
+• **Reset**: удалить значения, шкалу, названия соперников (сохранённые игры остаются и появляются снова при том же названии)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Устройство
+• Верхнее поле зелёное: свои атаки
+• Нижнее поле красное: атаки соперника
+• Зелёные ворота: свои голы, красные ворота: пропущенные голы
+• Кнопки времени по периодам: сверху свои голы, снизу пропущенные (оставшееся время 19–15 / 14–10 / 9–5 / 4–0)
+• Точки: зелёная = свой бросок, красная = бросок соперника, серая = гол
+
+🥅 Вратарь
+• **Фильтр вратарей**: выбрать активного вратаря
+• Без вратаря: пропущенные голы невозможны
+
+🎯 Гол (старт: Goals +1 в Game Center)
+1. Серая точка в зелёной половине
+2. Точка в зелёных воротах
+3. Зелёная кнопка времени
+• Затем возврат в Game Center
+
+🎯 Бросок (старт: Shot +1 в Game Center)
+1. Точка в зелёной половине → автоматический возврат
+
+🥅 Пропущенный гол
+1. Долгое нажатие на красную половину (серая точка) или старт из Game Center
+2. Точка в красных воротах
+3. Красная кнопка времени
+• Считается броском соперника, привязывается к активному вратарю
+
+🥅 Бросок соперника
+• Game Center: нажать ячейку Shot в строке Total → точка в красной половине
+
+✏️ Исправление
+• Нажать на точку: удалить
+• Кнопка времени: нажатие +1, двойное нажатие –1
+• Кнопки времени показывают сумму всех игроков
+• +1/–1 относится к игроку в **фильтре игроков** (без фильтра: «anonymous»)
+
+🔍 Фильтры
+• **Фильтр игроков**: только точки/время этого игрока
+• **Фильтр вратарей**: только пропущенные голы/броски соперника этого вратаря, задаёт активного вратаря
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Export Season Map**: добавить точки + время в Season Map; «Keep data?»: **OK** = сохранить, **Cancel** = очистить (броски соперника в Game Center сохраняются)
+• **Reset**: удалить точки + время
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Содержание (только просмотр)
+• Поле + ворота: все броски/голы сезона
+• Ворота: количество + % по зонам ворот
+• Кнопки времени: голы по отрезкам игры
+• График Momentum: свои голы (зелёный) / пропущенные (красный) по отрезкам
+
+🔍 Фильтры
+• **Фильтр игроков**: только этот игрок (зелёные значения)
+• **Фильтр вратарей**: только этот вратарь (красные значения)
+• Без фильтра: вся команда
+• График Momentum следует фильтру
+
+💡 Анализ
+• Скопления на поле: опасные зоны (свои / соперника)
+• Зоны ворот: слабые места вратаря, любимые углы бомбардиров
+• Momentum: сильные и слабые фазы игры
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Reset**: удалить точки, время, график Momentum`,
+
             sv: `📋 Team Selection
 
-Här väljer du ditt lag eller skapar ett nytt lag.
+👥 Lag
+• 1 lagplats (Pro-version: 3 lag)
+• **Select**: välj lag → Player Selection
+• **✏️**: byt lagnamn → **Save** / **Cancel**
+• Visar: antal registrerade spelare
 
-• Välj eller redigera lag
-• Klicka på "Select" för att välja ett lag
-• Klicka på ✏️ för att redigera lagnamnet
-• Efter valet går du vidare till Player Selection
+💡 Matchförlopp
+1. Välj lag
+2. Player Selection: registrera spelare, bocka för matchen
+3. Line Up (valfritt): skapa kedjor
+4. Game Center: registrera matchen live
+5. Goal Map: välj målvakt, placera skott/mål
+6. Efter matchen: **Export Season Map** (Goal Map), sedan **Export Season** (Game Center)
+7. Analysera: Season, Season Map, Goal Value
+8. Skapa backup, **Reset** i Game Center + Goal Map
 
-📥 Backup & Datasäkring
-⚠️ Vi tar inget ansvar för förlorad data.
-• **Vi rekommenderar starkt att du skapar en backup efter varje match.**
-• Om du rensar webbläsardata (t.ex. i Google Chrome) raderas alla appdata permanent. Skapa alltid en backup innan!
-• 📥 Download Backup: Ladda ner all appdata som en JSON-fil. Filen sparas i mappen "Nedladdningar".
-• 📤 Restore Backup: Ladda upp en tidigare nedladdad JSON-backupfil för att återställa all data.`,
-            
+📊 Sidöversikt
+• **Game Center**: pågående match
+• **Goal Map**: skott-/målpositioner, måltider i matchen
+• **Season**: summa av alla exporterade matcher, MVP
+• **Season Map**: summa av alla Goal Maps, momentum-diagram
+• **Goal Value**: mål per motståndare, viktade; sparade matcher (📁)
+• Info per sida: tryck på sidtiteln
+
+📁 Sparade matcher
+• Varje match sparas vid **Export Season** hos motståndaren i Goal Value
+• **📁 antal** i motståndarens rubrik → lista med datum och resultat
+• **Load**: matchen tillbaka till Game Center + Goal Map (ersätter aktuell data)
+• **🗑**: radera match
+• Laddad match finns redan i Season → ny export = varning
+
+🔄 Reset – vad raderas
+• **Game Center**: aktuell match (statistik, istid, motståndarskott)
+• **Goal Map**: punkter + tider för aktuell match
+• **Season**: all säsongsdata
+• **Season Map**: alla punkter, tider, momentum-diagram
+• **Goal Value**: värden, skala, motståndarnamn (sparade matcher finns kvar)
+• **Player Selection**: alla spelare + målvakter i laget
+• Alltid med bekräftelse; **Cancel** = ingen ändring
+
+⚠️ Undvik dubbelräkning
+• Efter export "Keep data?": **OK** = behåll data, **Cancel** = töm data
+• Match redan exporterad → varning före ny export
+
+📥 Backup
+**⚠️ Vi tar inget ansvar för förlorad data.**
+• **Skapa backup efter varje match.**
+• Data sparas bara på den här enheten. Rensa webbläsardata eller avinstallera appen = all data borta.
+• **📥 Download Backup**: all data som JSON i "Nedladdningar"
+• **📤 Restore Backup**: ladda JSON-fil, ersätter aktuell data
+• Ny enhet: backup på gamla enheten, restore på nya
+
+💡 Allmän användning
+• Tryck: +1
+• Dubbeltryck: –1
+• Långt tryck: specialfunktion (ange tid, flytta)
+• **← Back**: föregående sida
+• **☀️/🌙**: ljust/mörkt läge
+• Öppnas igen inom 10 min: appen startar på senaste sidan
+
+⭐ Fler knappar
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App**: betygsätt i Play Store
+• **⭐ Get Pro**: Pro-version i Play Store (fler lag, målvaktsstatistik, nedladdningar, matchklocka)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Fält
+• **Nr.**: tröjnummer
+• **Name**: unikt, statistiken kopplas via namnet
+• **Pos.**: Center / Wing / Defense (för Line Up och Season-filter)
+• Målvaktsrader: position G fast
+• **Bock**: spelaren är med i matchen (Line Up, Game Center, målvaktsfilter)
+
+💡 Tips
+• Saknad spelare: avbocka i stället för att radera, säsongsdata finns kvar
+• Namnbyte = ny spelare i statistiken
+
+🔄 Knappar
+• **← Team Selection**: tillbaka
+• **Line Up**: till uppställningen
+• **Game Center**: till matchregistrering
+• **Reset**: radera alla spelare + målvakter (Season finns kvar)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Lägen (**Change Line** växlar)
+• **BALANCED**: jämna kedjor, automatiskt (säsongsstatistik, MVP)
+• **POWER**: starkaste kedjorna, automatiskt
+• **MANUELL**: tryck på position → välj spelare
+• BALANCED/POWER: beräknas om vid varje byte
+• MANUELL: sparas
+
+✏️ Position (läge MANUELL)
+• Välj spelare
+• **Clear Position**: töm position
+• **Cancel**: stäng
+
+⏱️ Player out
+• **Player out** → välj spelare = OUT (utvisning), uppställningen anpassas
+• Välj igen = aktiv igen
+
+🔄 Knappar
+• **Player Selection**: spelarlista
+• **Game Center**: matchregistrering
+
+________________________________________
+
+📊 Season
+
+✏️ Användning
+• Tryck: +1, dubbeltryck: –1 (+/- kan bli negativt)
+• Långt tryck på Time-cellen: ange tid → **Add** / **Cancel**
+• **Pos.**: filter Center / Wing / Defense
+• Tryck på kolumnrubrik: sortera stigande/fallande
+
+🏒 Spelarstatistik
+• Games: matcher
+• Goals: mål
+• Assists: assist
+• Points: Goals + Assists
+• +/-: mål för – mål emot under istiden
+• Ø +/-: +/- per match
+• Shots: skott på mål
+• Shots/Game: skott per match
+• Shots %: Goals ÷ Shots
+• Goals/Game: mål per match
+• Points/Game: poäng per match
+• Penalty: utvisningar
+• Goal Value: mål viktade efter motståndarens styrka
+• FaceOffs / Won / %: tekningar, vunna, andel
+• Time: istid
+• MVP / MVP Points: placering / poäng (mål, assist, +/-, Shots %, Goal Value, istid)
+
+💡 Analys
+• Klass: Points/Game, Shots %
+• Lagbidrag: +/-, Ø +/-
+• Motståndarkvalitet: Goal Value
+• Totalt: MVP Points
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Reset**: radera all säsongsdata – backup först
+
+________________________________________
+
+🏒 Game Center
+
+👥 Istid
+• Tryck på namnet: timer start/stopp, igång = grön
+• **Gul stapel**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
+• Tryck på tiden: +10 s
+• Dubbeltryck på tiden: –10 s
+• Tidsfärg: grön = övre halvan (mest istid), röd = nedre halvan
+• **⋮⋮** långt tryck + dra: ändra ordning
+
+📊 Statistik
+• Tryck: +1, dubbeltryck: –1
+• **+/-**: kan bli negativt
+• **Goals +1**: Goal Map öppnas (plan → mål → tid), räknar Goal + Shot
+• **Shot +1**: Goal Map öppnas (plan), sedan automatiskt tillbaka
+• Korrigering: dubbeltryck i Game Center
+
+🥅 Motståndarskott (Total-raden, kolumn Shot: "egna vs motståndare")
+• Tryck: registrera motståndarskott i Goal Map (målvakt måste vara vald)
+• Dubbeltryck: –1
+• Insläppt mål i Goal Map = automatiskt +1 motståndarskott
+
+📈 Total-raden
+• Summa av alla spelare
+• FaceOffs Won: inkl. andel %
+• Tid: Ø istid
+
+📤 Export Season
+1. **Export Season**
+2. Motståndarnamn + styrka (stjärnor 0.5–5.0)
+3. Bekräfta → Season uppdaterad, matchen sparad i Goal Value (📁)
+4. "Keep data?": **OK** = behåll, **Cancel** = töm Game Center
+• Redan exporterad → varning
+
+🔄 Knappar
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: till sidan
+• **Reset**: radera aktuell match (Season, Goal Value, sparade matcher finns kvar)
+• **☀️/🌙**: ljust/mörkt läge
+
+________________________________________
+
+📈 Goal Value
+
+📊 Tabell
+• Rader: spelare, kolumner: motståndare
+• Cell: mål mot denna motståndare (automatiskt vid Export Season)
+• Tryck: +1, dubbeltryck: –1
+• Motståndarnamn: tryck, ändra
+• Nedersta raden: motståndarens styrka 0–5.0 (Ø av stjärnorna i alla matcher, kan ändras)
+• **Value**: summa mål × motståndarstyrka → Goal Value i Season och MVP
+
+📁 Sparade matcher
+• **📁 antal** i motståndarens rubrik → lista med datum och resultat
+• **Load**: matchen till Game Center + Goal Map (ersätter aktuell data)
+• **🗑**: radera match (Season ändras inte)
+• Laddad match exporterad igen = räknas dubbelt → varning
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Add +**: ny motståndarkolumn
+• **Reset**: radera värden, skala, motståndarnamn (sparade matcher finns kvar och visas igen med samma motståndarnamn)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Uppbyggnad
+• Övre planhalvan grön: egna avslut
+• Nedre planhalvan röd: motståndarens avslut
+• Grönt mål: egna mål, rött mål: insläppta mål
+• Tidsknappar per period: överst egna mål, nederst insläppta (återstående tid 19–15 / 14–10 / 9–5 / 4–0)
+• Punkter: grön = eget skott, röd = motståndarskott, grå = mål
+
+🥅 Målvakt
+• **Målvaktsfilter**: välj aktiv målvakt
+• Utan målvakt: inga insläppta mål möjliga
+
+🎯 Mål (start: Goals +1 i Game Center)
+1. Grå punkt i gröna halvan
+2. Punkt i gröna målet
+3. Grön tidsknapp
+• Sedan tillbaka till Game Center
+
+🎯 Skott (start: Shot +1 i Game Center)
+1. Punkt i gröna halvan → automatiskt tillbaka
+
+🥅 Insläppt mål
+1. Långt tryck på röda halvan (grå punkt) eller start från Game Center
+2. Punkt i röda målet
+3. Röd tidsknapp
+• Räknas som motståndarskott, kopplas till aktiv målvakt
+
+🥅 Motståndarskott
+• Game Center: tryck på Shot-cellen i Total-raden → punkt i röda halvan
+
+✏️ Korrigera
+• Tryck på punkt: radera
+• Tidsknapp: tryck +1, dubbeltryck –1
+• Tidsknapparna visar summan av alla spelare
+• +1/–1 gäller spelaren i **spelarfiltret** (utan filter: "anonymous")
+
+🔍 Filter
+• **Spelarfilter**: bara punkter/tider för denna spelare
+• **Målvaktsfilter**: bara insläppta mål/motståndarskott för denna målvakt, sätter aktiv målvakt
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Export Season Map**: lägg till punkter + tider i Season Map; "Keep data?": **OK** = behåll, **Cancel** = töm (motståndarskott i Game Center finns kvar)
+• **Reset**: radera punkter + tider
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Innehåll (endast visning)
+• Plan + mål: alla skott/mål under säsongen
+• Mål: antal + % per målområde
+• Tidsknappar: mål per matchavsnitt
+• Momentum-diagram: egna mål (grönt) / insläppta (rött) per avsnitt
+
+🔍 Filter
+• **Spelarfilter**: bara denna spelare (gröna värden)
+• **Målvaktsfilter**: bara denna målvakt (röda värden)
+• Utan filter: hela laget
+• Momentum-diagrammet följer filtret
+
+💡 Analys
+• Ansamlingar på planen: farliga zoner (egna / motståndarens)
+• Målområden: målvaktens svagheter, skyttarnas favorithörn
+• Momentum: starka och svaga matchfaser
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Reset**: radera punkter, tider, momentum-diagram`,
+
             fi: `📋 Team Selection
 
-Täällä valitset joukkueesi tai luot uuden joukkueen.
+👥 Joukkueet
+• 1 joukkuepaikka (Pro-versio: 3 joukkuetta)
+• **Select**: valitse joukkue → Player Selection
+• **✏️**: muuta joukkueen nimeä → **Save** / **Cancel**
+• Näyttää: syötettyjen pelaajien määrän
 
-• Valitse tai muokkaa joukkuetta
-• Napsauta "Select" valitaksesi joukkueen
-• Napsauta ✏️ muokataksesi joukkueen nimeä
-• Valinnan jälkeen siirryt Player Selectioniin
+💡 Pelin kulku
+1. Valitse joukkue
+2. Player Selection: syötä pelaajat, rastita peliin osallistuvat
+3. Line Up (valinnainen): luo ketjut
+4. Game Center: kirjaa peli reaaliajassa
+5. Goal Map: valitse maalivahti, merkitse laukaukset/maalit
+6. Pelin jälkeen: **Export Season Map** (Goal Map), sitten **Export Season** (Game Center)
+7. Analysoi: Season, Season Map, Goal Value
+8. Luo varmuuskopio, **Reset** Game Centerissä + Goal Mapissa
 
-📥 Varmuuskopiointi ja tietosuoja
-⚠️ Emme vastaa kadonneista tiedoista.
-• **Suosittelemme vahvasti varmuuskopion luomista jokaisen pelin jälkeen.**
-• Selaimen tietojen tyhjentäminen (esim. Google Chromessa) poistaa kaikki sovellustiedot pysyvästi. Luo aina varmuuskopio ennen sitä!
-• 📥 Lataa varmuuskopio: Lataa kaikki sovellustiedot JSON-tiedostona. Tiedosto tallennetaan "Lataukset"-kansioon.
-• 📤 Palauta varmuuskopio: Lataa aiemmin tallennettu JSON-varmuuskopiotiedosto palauttaaksesi kaikki tiedot.`,
-            
+📊 Sivujen yleiskatsaus
+• **Game Center**: käynnissä oleva peli
+• **Goal Map**: laukaus-/maalisijainnit, pelin maaliajat
+• **Season**: kaikkien vietyjen pelien summa, MVP
+• **Season Map**: kaikkien Goal Mapien summa, momentum-kaavio
+• **Goal Value**: maalit vastustajittain painotettuina; tallennetut pelit (📁)
+• Info joka sivulla: napauta sivun otsikkoa
+
+📁 Tallennetut pelit
+• Jokainen peli tallennetaan **Export Seasonissa** vastustajan kohdalle Goal Valueen
+• **📁 määrä** vastustajan otsikossa → lista päivämäärällä ja tuloksella
+• **Load**: peli takaisin Game Centeriin + Goal Mapiin (korvaa nykyiset tiedot)
+• **🗑**: poista peli
+• Ladattu peli on jo Seasonissa → uusi vienti = varoitus
+
+🔄 Reset – mitä poistetaan
+• **Game Center**: nykyinen peli (tilastot, peliaika, vastustajan laukaukset)
+• **Goal Map**: nykyisen pelin pisteet + ajat
+• **Season**: kaikki kauden tiedot
+• **Season Map**: kaikki pisteet, ajat, momentum-kaavio
+• **Goal Value**: arvot, asteikko, vastustajien nimet (tallennetut pelit säilyvät)
+• **Player Selection**: joukkueen kaikki pelaajat + maalivahdit
+• Aina vahvistuksella; **Cancel** = ei muutosta
+
+⚠️ Vältä tuplalaskenta
+• Viennin jälkeen "Keep data?": **OK** = säilytä tiedot, **Cancel** = tyhjennä tiedot
+• Peli jo viety → varoitus ennen uutta vientiä
+
+📥 Varmuuskopio
+**⚠️ Emme vastaa kadonneista tiedoista.**
+• **Luo varmuuskopio jokaisen pelin jälkeen.**
+• Tiedot ovat vain tällä laitteella. Selaimen tietojen tyhjennys tai sovelluksen poisto = kaikki tiedot menetetään.
+• **📥 Download Backup**: kaikki tiedot JSON-tiedostona "Lataukset"-kansioon
+• **📤 Restore Backup**: lataa JSON-tiedosto, korvaa nykyiset tiedot
+• Uusi laite: varmuuskopio vanhalla laitteella, palautus uudella
+
+💡 Yleinen käyttö
+• Napautus: +1
+• Kaksoisnapautus: –1
+• Pitkä painallus: erikoistoiminto (ajan syöttö, siirto)
+• **← Back**: edellinen sivu
+• **☀️/🌙**: vaalea/tumma tila
+• Avataan uudelleen 10 min sisällä: sovellus aukeaa viimeisimmälle sivulle
+
+⭐ Muut painikkeet
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App**: arvostele Play Kaupassa
+• **⭐ Get Pro**: Pro-versio Play Kaupassa (enemmän joukkueita, maalivahtitilastot, lataukset, pelikello)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Kentät
+• **Nr.**: pelinumero
+• **Name**: yksilöllinen, tilastot yhdistetään nimeen
+• **Pos.**: Center / Wing / Defense (Line Upia ja Season-suodatinta varten)
+• Maalivahtirivit: pelipaikka G kiinteä
+• **Rasti**: pelaaja mukana pelissä (Line Up, Game Center, maalivahtisuodatin)
+
+💡 Huomiot
+• Puuttuva pelaaja: poista rasti poistamisen sijaan, kauden tiedot säilyvät
+• Nimen muutos = uusi pelaaja tilastoissa
+
+🔄 Painikkeet
+• **← Team Selection**: takaisin
+• **Line Up**: kokoonpanoon
+• **Game Center**: pelin kirjaukseen
+• **Reset**: poista kaikki pelaajat + maalivahdit (Season säilyy)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Tilat (**Change Line** vaihtaa)
+• **BALANCED**: tasaiset ketjut, automaattisesti (kauden tilastot, MVP)
+• **POWER**: vahvimmat ketjut, automaattisesti
+• **MANUELL**: napauta pelipaikkaa → valitse pelaaja
+• BALANCED/POWER: lasketaan uudelleen joka vaihdossa
+• MANUELL: säilyy tallennettuna
+
+✏️ Pelipaikka (tila MANUELL)
+• Valitse pelaaja
+• **Clear Position**: tyhjennä pelipaikka
+• **Cancel**: sulje
+
+⏱️ Player out
+• **Player out** → valitse pelaaja = OUT (jäähy), kokoonpano mukautuu
+• Valitse uudelleen = taas aktiivinen
+
+🔄 Painikkeet
+• **Player Selection**: pelaajalista
+• **Game Center**: pelin kirjaus
+
+________________________________________
+
+📊 Season
+
+✏️ Käyttö
+• Napautus: +1, kaksoisnapautus: –1 (+/- voi olla negatiivinen)
+• Pitkä painallus Time-soluun: syötä aika → **Add** / **Cancel**
+• **Pos.**: suodatin Center / Wing / Defense
+• Napauta sarakeotsikkoa: lajittele nouseva/laskeva
+
+🏒 Pelaajatilastot
+• Games: pelit
+• Goals: maalit
+• Assists: syötöt
+• Points: Goals + Assists
+• +/-: tehdyt – päästetyt maalit peliajalla
+• Ø +/-: +/- per peli
+• Shots: laukaukset maalia kohti
+• Shots/Game: laukaukset per peli
+• Shots %: Goals ÷ Shots
+• Goals/Game: maalit per peli
+• Points/Game: pisteet per peli
+• Penalty: jäähyt
+• Goal Value: maalit painotettuna vastustajan vahvuudella
+• FaceOffs / Won / %: aloitukset, voitetut, prosentti
+• Time: peliaika
+• MVP / MVP Points: sijoitus / pisteet (maalit, syötöt, +/-, Shots %, Goal Value, peliaika)
+
+💡 Analyysi
+• Taso: Points/Game, Shots %
+• Joukkuepanos: +/-, Ø +/-
+• Vastustajan taso: Goal Value
+• Kokonaisuus: MVP Points
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Reset**: poista kaikki kauden tiedot – ensin varmuuskopio
+
+________________________________________
+
+🏒 Game Center
+
+👥 Peliaika
+• Napauta nimeä: ajastin käyntiin/seis, käynnissä = vihreä
+• **Keltainen palkki**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
+• Napauta aikaa: +10 s
+• Kaksoisnapauta aikaa: –10 s
+• Ajan väri: vihreä = yläpuolisko (eniten peliaikaa), punainen = alapuolisko
+• **⋮⋮** pitkä painallus + veto: muuta järjestystä
+
+📊 Tilastot
+• Napautus: +1, kaksoisnapautus: –1
+• **+/-**: voi olla negatiivinen
+• **Goals +1**: Goal Map aukeaa (kenttä → maali → aika), laskee Goal + Shot
+• **Shot +1**: Goal Map aukeaa (kenttä), sitten automaattisesti takaisin
+• Korjaus: kaksoisnapautus Game Centerissä
+
+🥅 Vastustajan laukaukset (Total-rivi, sarake Shot: "omat vs vastustaja")
+• Napautus: kirjaa vastustajan laukaus Goal Mapiin (maalivahti oltava valittuna)
+• Kaksoisnapautus: –1
+• Päästetty maali Goal Mapissa = automaattisesti +1 vastustajan laukaus
+
+📈 Total-rivi
+• Kaikkien pelaajien summa
+• FaceOffs Won: sis. prosentin
+• Aika: Ø peliaika
+
+📤 Export Season
+1. **Export Season**
+2. Vastustajan nimi + vahvuus (tähdet 0.5–5.0)
+3. Vahvista → Season päivitetty, peli tallennettu Goal Valueen (📁)
+4. "Keep data?": **OK** = säilytä, **Cancel** = tyhjennä Game Center
+• Jo viety → varoitus
+
+🔄 Painikkeet
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: sivulle
+• **Reset**: poista nykyinen peli (Season, Goal Value, tallennetut pelit säilyvät)
+• **☀️/🌙**: vaalea/tumma tila
+
+________________________________________
+
+📈 Goal Value
+
+📊 Taulukko
+• Rivit: pelaajat, sarakkeet: vastustajat
+• Solu: maalit tätä vastustajaa vastaan (automaattisesti Export Seasonissa)
+• Napautus: +1, kaksoisnapautus: –1
+• Vastustajan nimi: napauta, muokkaa
+• Alin rivi: vastustajan vahvuus 0–5.0 (kaikkien pelien tähtien Ø, muokattavissa)
+• **Value**: maalien summa × vastustajan vahvuus → Goal Value Seasonissa ja MVP:ssä
+
+📁 Tallennetut pelit
+• **📁 määrä** vastustajan otsikossa → lista päivämäärällä ja tuloksella
+• **Load**: peli Game Centeriin + Goal Mapiin (korvaa nykyiset tiedot)
+• **🗑**: poista peli (Season ei muutu)
+• Ladatun pelin uusi vienti = lasketaan kahdesti → varoitus
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Add +**: uusi vastustajasarake
+• **Reset**: poista arvot, asteikko, vastustajien nimet (tallennetut pelit säilyvät ja näkyvät taas samalla vastustajan nimellä)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Rakenne
+• Kentän yläosa vihreä: omat yritykset
+• Kentän alaosa punainen: vastustajan yritykset
+• Vihreä maali: omat maalit, punainen maali: päästetyt maalit
+• Aikapainikkeet erittäin: ylhäällä omat maalit, alhaalla päästetyt (jäljellä oleva aika 19–15 / 14–10 / 9–5 / 4–0)
+• Pisteet: vihreä = oma laukaus, punainen = vastustajan laukaus, harmaa = maali
+
+🥅 Maalivahti
+• **Maalivahtisuodatin**: valitse aktiivinen maalivahti
+• Ilman maalivahtia: päästettyjä maaleja ei voi kirjata
+
+🎯 Maali (aloitus: Goals +1 Game Centerissä)
+1. Harmaa piste vihreälle puoliskolle
+2. Piste vihreään maaliin
+3. Vihreä aikapainike
+• Sitten takaisin Game Centeriin
+
+🎯 Laukaus (aloitus: Shot +1 Game Centerissä)
+1. Piste vihreälle puoliskolle → automaattisesti takaisin
+
+🥅 Päästetty maali
+1. Pitkä painallus punaiselle puoliskolle (harmaa piste) tai aloitus Game Centeristä
+2. Piste punaiseen maaliin
+3. Punainen aikapainike
+• Lasketaan vastustajan laukaukseksi, kohdistetaan aktiiviselle maalivahdille
+
+🥅 Vastustajan laukaus
+• Game Center: napauta Shot-solua Total-rivillä → piste punaiselle puoliskolle
+
+✏️ Korjaus
+• Napauta pistettä: poista
+• Aikapainike: napautus +1, kaksoisnapautus –1
+• Aikapainikkeet näyttävät kaikkien pelaajien summan
+• +1/–1 koskee **pelaajasuodattimessa** valittua pelaajaa (ilman suodatinta: "anonymous")
+
+🔍 Suodattimet
+• **Pelaajasuodatin**: vain tämän pelaajan pisteet/ajat
+• **Maalivahtisuodatin**: vain tämän maalivahdin päästetyt maalit/vastustajan laukaukset, asettaa aktiivisen maalivahdin
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Export Season Map**: lisää pisteet + ajat Season Mapiin; "Keep data?": **OK** = säilytä, **Cancel** = tyhjennä (vastustajan laukaukset Game Centerissä säilyvät)
+• **Reset**: poista pisteet + ajat
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Sisältö (vain katselu)
+• Kenttä + maalit: kauden kaikki laukaukset/maalit
+• Maalit: määrä + % maalialueittain
+• Aikapainikkeet: maalit pelijaksoittain
+• Momentum-kaavio: omat maalit (vihreä) / päästetyt (punainen) jaksoittain
+
+🔍 Suodattimet
+• **Pelaajasuodatin**: vain tämä pelaaja (vihreät arvot)
+• **Maalivahtisuodatin**: vain tämä maalivahti (punaiset arvot)
+• Ilman suodatinta: koko joukkue
+• Momentum-kaavio seuraa suodatinta
+
+💡 Analyysi
+• Kasaumat kentällä: vaaralliset alueet (omat / vastustajan)
+• Maalialueet: maalivahdin heikkoudet, ampujien suosikkikulmat
+• Momentum: vahvat ja heikot pelivaiheet
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Reset**: poista pisteet, ajat, momentum-kaavio`,
+
             fr: `📋 Team Selection
 
-Ici tu sélectionnes ton équipe ou crées une nouvelle équipe.
+👥 Équipes
+• 1 emplacement d'équipe (version Pro : 3 équipes)
+• **Select** : choisir l'équipe → Player Selection
+• **✏️** : renommer l'équipe → **Save** / **Cancel**
+• Affiche : nombre de joueurs saisis
 
-• Choisis ou modifie l'équipe
-• Clique sur "Select" pour choisir une équipe
-• Clique sur ✏️ pour modifier le nom de l'équipe
-• Après la sélection, tu passes à Player Selection
+💡 Déroulement d'un match
+1. Choisir l'équipe
+2. Player Selection : saisir les joueurs, cocher pour le match
+3. Line Up (facultatif) : créer les lignes
+4. Game Center : saisir le match en direct
+5. Goal Map : choisir le gardien, placer tirs/buts
+6. Après le match : **Export Season Map** (Goal Map), puis **Export Season** (Game Center)
+7. Analyser : Season, Season Map, Goal Value
+8. Créer une sauvegarde, **Reset** Game Center + Goal Map
 
-📥 Sauvegarde & Protection des données
-⚠️ Nous déclinons toute responsabilité en cas de perte de données.
-• **Nous recommandons fortement de créer une sauvegarde après chaque match.**
-• La suppression des données du navigateur (par ex. dans Google Chrome) supprimera définitivement toutes les données de l'application. Créez toujours une sauvegarde avant !
-• 📥 Télécharger Backup: Téléchargez toutes les données de l'application sous forme de fichier JSON. Le fichier est enregistré dans le dossier « Téléchargements ».
-• 📤 Restaurer Backup: Téléchargez un fichier JSON de sauvegarde précédemment téléchargé pour restaurer toutes les données.`
+📊 Aperçu des pages
+• **Game Center** : match en cours
+• **Goal Map** : positions des tirs/buts, minutes des buts du match
+• **Season** : total de tous les matchs exportés, MVP
+• **Season Map** : total de toutes les Goal Maps, graphique Momentum
+• **Goal Value** : buts par adversaire, pondérés ; matchs enregistrés (📁)
+• Info par page : toucher le titre de la page
+
+📁 Matchs enregistrés
+• Chaque match est enregistré chez l'adversaire dans Goal Value lors de l'**Export Season**
+• **📁 nombre** dans l'en-tête de l'adversaire → liste avec date et score
+• **Load** : match de retour dans Game Center + Goal Map (remplace les données actuelles)
+• **🗑** : supprimer le match
+• Match chargé déjà dans Season → nouvel export = avertissement
+
+🔄 Reset – ce qui est supprimé
+• **Game Center** : match en cours (statistiques, temps de glace, tirs adverses)
+• **Goal Map** : points + temps du match en cours
+• **Season** : toutes les données de saison
+• **Season Map** : tous les points, temps, graphique Momentum
+• **Goal Value** : valeurs, échelle, noms des adversaires (les matchs enregistrés sont conservés)
+• **Player Selection** : tous les joueurs + gardiens de l'équipe
+• Toujours avec confirmation ; **Cancel** = aucun changement
+
+⚠️ Éviter le double comptage
+• Après l'export « Keep data? » : **OK** = garder les données, **Cancel** = vider les données
+• Match déjà exporté → avertissement avant un nouvel export
+
+📥 Sauvegarde
+**⚠️ Nous déclinons toute responsabilité en cas de perte de données.**
+• **Créer une sauvegarde après chaque match.**
+• Données uniquement sur cet appareil. Effacer les données du navigateur ou désinstaller l'app = toutes les données perdues.
+• **📥 Download Backup** : toutes les données en JSON dans « Téléchargements »
+• **📤 Restore Backup** : charger le fichier JSON, remplace les données actuelles
+• Nouvel appareil : sauvegarde sur l'ancien, restauration sur le nouveau
+
+💡 Utilisation générale
+• Toucher : +1
+• Double toucher : –1
+• Appui long : fonction spéciale (saisir un temps, déplacer)
+• **← Back** : page précédente
+• **☀️/🌙** : mode clair/sombre
+• Réouverture dans les 10 min : l'app démarre sur la dernière page
+
+⭐ Autres boutons
+• **Privacy Policy**, **Terms of Service**
+• **⭐ Rate App** : noter dans le Play Store
+• **⭐ Get Pro** : version Pro dans le Play Store (plus d'équipes, stats gardiens, téléchargements, horloge de match)
+
+________________________________________
+
+👥 Player Selection
+
+📋 Champs
+• **Nr.** : numéro de maillot
+• **Name** : unique, les statistiques sont liées au nom
+• **Pos.** : Center / Wing / Defense (pour Line Up et filtre Season)
+• Lignes gardien : position G fixe
+• **Case cochée** : joueur présent au match (Line Up, Game Center, filtre gardien)
+
+💡 Remarques
+• Joueur absent : décocher au lieu de supprimer, les données de saison restent
+• Changement de nom = nouveau joueur dans les statistiques
+
+🔄 Boutons
+• **← Team Selection** : retour
+• **Line Up** : vers la composition
+• **Game Center** : vers la saisie du match
+• **Reset** : supprimer tous les joueurs + gardiens (Season conservée)
+
+________________________________________
+
+📋 Line Up
+
+🏒 Modes (**Change Line** change)
+• **BALANCED** : lignes équilibrées, automatique (stats de saison, MVP)
+• **POWER** : lignes les plus fortes, automatique
+• **MANUELL** : toucher une position → choisir un joueur
+• BALANCED/POWER : recalculés à chaque changement
+• MANUELL : reste enregistré
+
+✏️ Position (mode MANUELL)
+• Choisir un joueur
+• **Clear Position** : vider la position
+• **Cancel** : fermer
+
+⏱️ Player out
+• **Player out** → choisir un joueur = OUT (pénalité), la composition s'adapte
+• Choisir à nouveau = de nouveau actif
+
+🔄 Boutons
+• **Player Selection** : liste des joueurs
+• **Game Center** : saisie du match
+
+________________________________________
+
+📊 Season
+
+✏️ Utilisation
+• Toucher : +1, double toucher : –1 (+/- peut être négatif)
+• Appui long sur la cellule Time : saisir un temps → **Add** / **Cancel**
+• **Pos.** : filtre Center / Wing / Defense
+• Toucher l'en-tête de colonne : trier croissant/décroissant
+
+🏒 Stats joueurs
+• Games : matchs
+• Goals : buts
+• Assists : passes décisives
+• Points : Goals + Assists
+• +/- : buts pour – buts contre pendant le temps de glace
+• Ø +/- : +/- par match
+• Shots : tirs cadrés
+• Shots/Game : tirs par match
+• Shots % : Goals ÷ Shots
+• Goals/Game : buts par match
+• Points/Game : points par match
+• Penalty : pénalités
+• Goal Value : buts pondérés selon la force de l'adversaire
+• FaceOffs / Won / % : mises au jeu, gagnées, pourcentage
+• Time : temps de glace
+• MVP / MVP Points : rang / points (buts, passes, +/-, Shots %, Goal Value, temps de glace)
+
+💡 Analyse
+• Niveau : Points/Game, Shots %
+• Apport à l'équipe : +/-, Ø +/-
+• Qualité de l'adversaire : Goal Value
+• Global : MVP Points
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Reset** : supprimer toutes les données de saison – sauvegarde d'abord
+
+________________________________________
+
+🏒 Game Center
+
+👥 Temps de glace
+• Toucher le nom : chrono démarrer/arrêter, en cours = vert
+• **Barre jaune** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
+• Toucher le temps : +10 s
+• Double toucher le temps : –10 s
+• Couleur du temps : vert = moitié supérieure (le plus de temps), rouge = moitié inférieure
+• **⋮⋮** appui long + glisser : changer l'ordre
+
+📊 Statistiques
+• Toucher : +1, double toucher : –1
+• **+/-** : peut être négatif
+• **Goals +1** : Goal Map s'ouvre (terrain → but → temps), compte Goal + Shot
+• **Shot +1** : Goal Map s'ouvre (terrain), puis retour automatique
+• Correction : double toucher dans Game Center
+
+🥅 Tirs adverses (ligne Total, colonne Shot : « nous vs adversaire »)
+• Toucher : saisir un tir adverse dans Goal Map (gardien doit être choisi)
+• Double toucher : –1
+• But encaissé dans Goal Map = automatiquement +1 tir adverse
+
+📈 Ligne Total
+• Somme de tous les joueurs
+• FaceOffs Won : avec pourcentage
+• Temps : Ø temps de glace
+
+📤 Export Season
+1. **Export Season**
+2. Nom de l'adversaire + force (étoiles 0.5–5.0)
+3. Confirmer → Season mise à jour, match enregistré dans Goal Value (📁)
+4. « Keep data? » : **OK** = garder, **Cancel** = vider Game Center
+• Déjà exporté → avertissement
+
+🔄 Boutons
+• **Select Players** : Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up** : vers la page
+• **Reset** : supprimer le match en cours (Season, Goal Value, matchs enregistrés conservés)
+• **☀️/🌙** : mode clair/sombre
+
+________________________________________
+
+📈 Goal Value
+
+📊 Tableau
+• Lignes : joueurs, colonnes : adversaires
+• Cellule : buts contre cet adversaire (automatique lors de l'Export Season)
+• Toucher : +1, double toucher : –1
+• Nom de l'adversaire : toucher, modifier
+• Dernière ligne : force de l'adversaire 0–5.0 (Ø des étoiles de tous les matchs, modifiable)
+• **Value** : somme buts × force de l'adversaire → Goal Value dans Season et MVP
+
+📁 Matchs enregistrés
+• **📁 nombre** dans l'en-tête de l'adversaire → liste avec date et score
+• **Load** : match dans Game Center + Goal Map (remplace les données actuelles)
+• **🗑** : supprimer le match (Season inchangée)
+• Réexporter un match chargé = compté deux fois → avertissement
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Add +** : nouvelle colonne adversaire
+• **Reset** : supprimer valeurs, échelle, noms des adversaires (les matchs enregistrés restent et réapparaissent avec le même nom d'adversaire)
+
+________________________________________
+
+🎯 Goal Map
+
+🗺️ Structure
+• Terrain haut vert : nos tentatives
+• Terrain bas rouge : tentatives adverses
+• But vert : nos buts, but rouge : buts encaissés
+• Boutons de temps par période : en haut nos buts, en bas buts encaissés (temps restant 19–15 / 14–10 / 9–5 / 4–0)
+• Points : vert = notre tir, rouge = tir adverse, gris = but
+
+🥅 Gardien
+• **Filtre gardien** : choisir le gardien actif
+• Sans gardien : aucun but encaissé possible
+
+🎯 But (départ : Goals +1 dans Game Center)
+1. Point gris dans la moitié verte
+2. Point dans le but vert
+3. Bouton de temps vert
+• Puis retour au Game Center
+
+🎯 Tir (départ : Shot +1 dans Game Center)
+1. Point dans la moitié verte → retour automatique
+
+🥅 But encaissé
+1. Appui long sur la moitié rouge (point gris) ou départ depuis Game Center
+2. Point dans le but rouge
+3. Bouton de temps rouge
+• Compte comme tir adverse, attribué au gardien actif
+
+🥅 Tir adverse
+• Game Center : toucher la cellule Shot de la ligne Total → point dans la moitié rouge
+
+✏️ Corriger
+• Toucher un point : supprimer
+• Bouton de temps : toucher +1, double toucher –1
+• Les boutons de temps affichent la somme de tous les joueurs
+• +1/–1 s'applique au joueur du **filtre joueur** (sans filtre : « anonymous »)
+
+🔍 Filtres
+• **Filtre joueur** : seulement points/temps de ce joueur
+• **Filtre gardien** : seulement buts encaissés/tirs adverses de ce gardien, définit le gardien actif
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Export Season Map** : ajouter points + temps à la Season Map ; « Keep data? » : **OK** = garder, **Cancel** = vider (les tirs adverses dans Game Center restent)
+• **Reset** : supprimer points + temps
+
+________________________________________
+
+🗺️ Season Map
+
+📊 Contenu (affichage seul)
+• Terrain + buts : tous les tirs/buts de la saison
+• Buts : nombre + % par zone du but
+• Boutons de temps : buts par segment de jeu
+• Graphique Momentum : nos buts (vert) / buts encaissés (rouge) par segment
+
+🔍 Filtres
+• **Filtre joueur** : seulement ce joueur (valeurs vertes)
+• **Filtre gardien** : seulement ce gardien (valeurs rouges)
+• Sans filtre : toute l'équipe
+• Le graphique Momentum suit le filtre
+
+💡 Analyse
+• Concentrations sur le terrain : zones dangereuses (les nôtres / adverses)
+• Zones du but : points faibles du gardien, coins préférés des tireurs
+• Momentum : phases fortes et faibles du match
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Reset** : supprimer points, temps, graphique Momentum`
         },
-        
+
         'player-selection': {
             de: `👥 Player Selection
 
-• Spieler erfassen/bearbeiten: Nummer, Name, Position (G = Goalie, W = Wing, C = Center, D = Defense).
-• Aktivieren (Checkbox) = Spieler ist für Line Up / Game Center verfügbar.
-• Buttons: „Line Up" → zur Aufstellung; „Game Center" → direkt zur Spiel-Erfassung.`,
-            
+📋 Felder
+• **Nr.**: Rückennummer
+• **Name**: eindeutig, Statistiken werden über Namen zugeordnet
+• **Pos.**: Center / Wing / Defense (für Line Up und Season-Filter)
+• Goalie-Zeilen: Position G fest
+• **Häkchen**: Spieler im Spiel dabei (Line Up, Game Center, Goalie-Filter)
+
+💡 Hinweise
+• Fehlender Spieler: abhaken statt löschen, Season-Daten bleiben
+• Namensänderung = neuer Spieler in der Statistik
+
+🔄 Buttons
+• **← Team Selection**: zurück
+• **Line Up**: zur Aufstellung
+• **Game Center**: zur Spielerfassung
+• **Reset**: alle Spieler + Goalies löschen (Season bleibt)`,
+
             en: `👥 Player Selection
 
-• Add/edit players: Number, Name, Position (G = Goalie, W = Wing, C = Center, D = Defense).
-• Activate (checkbox) = Player available for Line Up / Game Center.
-• Buttons: "Line Up" → to lineup; "Game Center" → directly to game recording.`,
-            
+📋 Fields
+• **Nr.**: jersey number
+• **Name**: unique, stats are linked by name
+• **Pos.**: Center / Wing / Defense (for Line Up and Season filter)
+• Goalie rows: position G fixed
+• **Checkbox**: player takes part in the game (Line Up, Game Center, goalie filter)
+
+💡 Notes
+• Missing player: untick instead of deleting, season data is kept
+• Renaming = new player in the stats
+
+🔄 Buttons
+• **← Team Selection**: back
+• **Line Up**: to the lineup
+• **Game Center**: to game tracking
+• **Reset**: delete all players + goalies (Season is kept)`,
+
             ru: `👥 Player Selection
 
-• Добавить/редактировать игроков: Номер, Имя, Позиция (G = Вратарь, W = Крайний, C = Центр, D = Защитник).
-• Активировать (чекбокс) = Игрок доступен для Line Up / Game Center.
-• Кнопки: «Line Up» → к составу; «Game Center» → сразу к записи игры.`,
-            
+📋 Поля
+• **Nr.**: игровой номер
+• **Name**: уникальное, статистика привязана к имени
+• **Pos.**: Center / Wing / Defense (для Line Up и фильтра в Season)
+• Строки вратарей: позиция G фиксирована
+• **Галочка**: игрок участвует в игре (Line Up, Game Center, фильтр вратарей)
+
+💡 Примечания
+• Отсутствующий игрок: снять галочку вместо удаления, данные сезона сохраняются
+• Изменение имени = новый игрок в статистике
+
+🔄 Кнопки
+• **← Team Selection**: назад
+• **Line Up**: к составу
+• **Game Center**: к записи игры
+• **Reset**: удалить всех игроков + вратарей (Season сохраняется)`,
+
             sv: `👥 Player Selection
 
-• Lägg till/redigera spelare: Nummer, Namn, Position (G = Målvakt, W = Wing, C = Center, D = Back).
-• Aktivera (kryssruta) = Spelare tillgänglig för Line Up / Game Center.
-• Knappar: "Line Up" → till uppställning; "Game Center" → direkt till matchregistrering.`,
-            
+📋 Fält
+• **Nr.**: tröjnummer
+• **Name**: unikt, statistiken kopplas via namnet
+• **Pos.**: Center / Wing / Defense (för Line Up och Season-filter)
+• Målvaktsrader: position G fast
+• **Bock**: spelaren är med i matchen (Line Up, Game Center, målvaktsfilter)
+
+💡 Tips
+• Saknad spelare: avbocka i stället för att radera, säsongsdata finns kvar
+• Namnbyte = ny spelare i statistiken
+
+🔄 Knappar
+• **← Team Selection**: tillbaka
+• **Line Up**: till uppställningen
+• **Game Center**: till matchregistrering
+• **Reset**: radera alla spelare + målvakter (Season finns kvar)`,
+
             fi: `👥 Player Selection
 
-• Lisää/muokkaa pelaajia: Numero, Nimi, Pelipaikka (G = Maalivahti, W = Laitahyökkääjä, C = Keskushyökkääjä, D = Puolustaja).
-• Aktivoi (valintaruutu) = Pelaaja käytettävissä Line Up / Game Center.
-• Painikkeet: "Line Up" → kokoonpanoon; "Game Center" → suoraan pelin tallennukseen.`,
-            
+📋 Kentät
+• **Nr.**: pelinumero
+• **Name**: yksilöllinen, tilastot yhdistetään nimeen
+• **Pos.**: Center / Wing / Defense (Line Upia ja Season-suodatinta varten)
+• Maalivahtirivit: pelipaikka G kiinteä
+• **Rasti**: pelaaja mukana pelissä (Line Up, Game Center, maalivahtisuodatin)
+
+💡 Huomiot
+• Puuttuva pelaaja: poista rasti poistamisen sijaan, kauden tiedot säilyvät
+• Nimen muutos = uusi pelaaja tilastoissa
+
+🔄 Painikkeet
+• **← Team Selection**: takaisin
+• **Line Up**: kokoonpanoon
+• **Game Center**: pelin kirjaukseen
+• **Reset**: poista kaikki pelaajat + maalivahdit (Season säilyy)`,
+
             fr: `👥 Player Selection
 
-• Ajouter/modifier des joueurs: Numéro, Nom, Position (G = Gardien, W = Ailier, C = Centre, D = Défense).
-• Activer (case à cocher) = Joueur disponible pour Line Up / Game Center.
-• Boutons: "Line Up" → vers la formation; "Game Center" → directement à l'enregistrement du jeu.`
+📋 Champs
+• **Nr.** : numéro de maillot
+• **Name** : unique, les statistiques sont liées au nom
+• **Pos.** : Center / Wing / Defense (pour Line Up et filtre Season)
+• Lignes gardien : position G fixe
+• **Case cochée** : joueur présent au match (Line Up, Game Center, filtre gardien)
+
+💡 Remarques
+• Joueur absent : décocher au lieu de supprimer, les données de saison restent
+• Changement de nom = nouveau joueur dans les statistiques
+
+🔄 Boutons
+• **← Team Selection** : retour
+• **Line Up** : vers la composition
+• **Game Center** : vers la saisie du match
+• **Reset** : supprimer tous les joueurs + gardiens (Season conservée)`
         },
-        
+
         'line-up': {
             de: `📋 Line Up
 
-Modi (umschaltbar per Modus-Button):
+🏒 Modi (**Change Line** wechselt)
+• **BALANCED**: ausgeglichene Linien, automatisch (Season-Statistik, MVP)
+• **POWER**: stärkste Linien, automatisch
+• **MANUELL**: Position antippen → Spieler wählen
+• BALANCED/POWER: bei jedem Wechsel neu berechnet
+• MANUELL: bleibt gespeichert
 
-• Balanced: Ausgeglichenes Line Up. Vorgabe durch AI-Logik und Formeln.
-• Power: Stärkstes Line Up, Spezial-Setup für entscheidende Szenen. Vorgabe durch AI-Logik und Formeln.
-• Manuell: Frei erstellbares Line Up per Klick auf Position belegen.
-• „Player Out": Spieler als OUT markieren (Bei Penalty-Strafe). Line Up wird automatisch angepasst.`,
-            
+✏️ Position (Modus MANUELL)
+• Spieler wählen
+• **Clear Position**: Position leeren
+• **Cancel**: schliessen
+
+⏱️ Player out
+• **Player out** → Spieler wählen = OUT (Strafe), Aufstellung passt sich an
+• Erneut wählen = wieder aktiv
+
+🔄 Buttons
+• **Player Selection**: Spielerliste
+• **Game Center**: Spielerfassung`,
+
             en: `📋 Line Up
 
-Modes (switchable via Mode button):
+🏒 Modes (**Change Line** switches)
+• **BALANCED**: balanced lines, automatic (season stats, MVP)
+• **POWER**: strongest lines, automatic
+• **MANUELL**: tap position → choose player
+• BALANCED/POWER: recalculated on every switch
+• MANUELL: stays saved
 
-• Balanced: Balanced Line Up. Preset by AI logic and formulas.
-• Power: Strongest Line Up, special setup for decisive scenes. Preset by AI logic and formulas.
-• Manual: Freely creatable Line Up by clicking on position to assign.
-• "Player Out": Mark player as OUT (for penalty). Line Up is automatically adjusted.`,
-            
+✏️ Position (MANUELL mode)
+• Choose player
+• **Clear Position**: empty position
+• **Cancel**: close
+
+⏱️ Player out
+• **Player out** → choose player = OUT (penalty), lineup adjusts
+• Choose again = active again
+
+🔄 Buttons
+• **Player Selection**: player list
+• **Game Center**: game tracking`,
+
             ru: `📋 Line Up
 
-Режимы (переключаемые кнопкой режима):
+🏒 Режимы (переключение **Change Line**)
+• **BALANCED**: сбалансированные звенья, автоматически (статистика сезона, MVP)
+• **POWER**: сильнейшие звенья, автоматически
+• **MANUELL**: нажать позицию → выбрать игрока
+• BALANCED/POWER: пересчитываются при каждом переключении
+• MANUELL: сохраняется
 
-• Balanced: Сбалансированный состав. Предустановка через AI-логику и формулы.
-• Power: Сильнейший состав, специальная расстановка для решающих моментов. Предустановка через AI-логику и формулы.
-• Ручной: Свободно создаваемый состав, назначение по клику на позицию.
-• „Player Out": Отметить игрока как OUT (при удалении). Состав автоматически корректируется.`,
-            
+✏️ Позиция (режим MANUELL)
+• Выбрать игрока
+• **Clear Position**: очистить позицию
+• **Cancel**: закрыть
+
+⏱️ Player out
+• **Player out** → выбрать игрока = OUT (удаление), состав подстраивается
+• Выбрать снова = снова активен
+
+🔄 Кнопки
+• **Player Selection**: список игроков
+• **Game Center**: запись игры`,
+
             sv: `📋 Line Up
 
-Lägen (växlingsbart via Lägesknapp):
+🏒 Lägen (**Change Line** växlar)
+• **BALANCED**: jämna kedjor, automatiskt (säsongsstatistik, MVP)
+• **POWER**: starkaste kedjorna, automatiskt
+• **MANUELL**: tryck på position → välj spelare
+• BALANCED/POWER: beräknas om vid varje byte
+• MANUELL: sparas
 
-• Balanced: Balanserad Line Up. Förinställd av AI-logik och formler.
-• Power: Starkaste Line Up, specialuppställning för avgörande scener. Förinställd av AI-logik och formler.
-• Manuellt: Fritt skapbar Line Up genom att klicka på position för att tilldela.
-• "Player Out": Markera spelare som OUT (vid utvisning). Line Up justeras automatiskt.`,
-            
+✏️ Position (läge MANUELL)
+• Välj spelare
+• **Clear Position**: töm position
+• **Cancel**: stäng
+
+⏱️ Player out
+• **Player out** → välj spelare = OUT (utvisning), uppställningen anpassas
+• Välj igen = aktiv igen
+
+🔄 Knappar
+• **Player Selection**: spelarlista
+• **Game Center**: matchregistrering`,
+
             fi: `📋 Line Up
 
-Tilat (vaihdettavissa Tila-painikkeella):
+🏒 Tilat (**Change Line** vaihtaa)
+• **BALANCED**: tasaiset ketjut, automaattisesti (kauden tilastot, MVP)
+• **POWER**: vahvimmat ketjut, automaattisesti
+• **MANUELL**: napauta pelipaikkaa → valitse pelaaja
+• BALANCED/POWER: lasketaan uudelleen joka vaihdossa
+• MANUELL: säilyy tallennettuna
 
-• Balanced: Tasapainoinen kokoonpano. AI-logiikan ja kaavojen esiasetus.
-• Power: Vahvin kokoonpano, erikoisasettelu ratkaiseviin tilanteisiin. AI-logiikan ja kaavojen esiasetus.
-• Manuaalinen: Vapaasti luotava kokoonpano klikkaamalla paikkaa.
-• "Player Out": Merkitse pelaaja OUT (rangaistuksessa). Kokoonpano mukautuu automaattisesti.`,
-            
+✏️ Pelipaikka (tila MANUELL)
+• Valitse pelaaja
+• **Clear Position**: tyhjennä pelipaikka
+• **Cancel**: sulje
+
+⏱️ Player out
+• **Player out** → valitse pelaaja = OUT (jäähy), kokoonpano mukautuu
+• Valitse uudelleen = taas aktiivinen
+
+🔄 Painikkeet
+• **Player Selection**: pelaajalista
+• **Game Center**: pelin kirjaus`,
+
             fr: `📋 Line Up
 
-Modes (commutables via le bouton Mode):
+🏒 Modes (**Change Line** change)
+• **BALANCED** : lignes équilibrées, automatique (stats de saison, MVP)
+• **POWER** : lignes les plus fortes, automatique
+• **MANUELL** : toucher une position → choisir un joueur
+• BALANCED/POWER : recalculés à chaque changement
+• MANUELL : reste enregistré
 
-• Balanced: Line Up équilibré. Prédéfini par la logique AI et les formules.
-• Power: Line Up le plus fort, configuration spéciale pour les scènes décisives. Prédéfini par la logique AI et les formules.
-• Manuel : Line Up librement créable en cliquant sur la position à attribuer.
-• "Player Out": Marquer le joueur comme OUT (en cas de pénalité). Le Line Up est automatiquement ajusté.`
+✏️ Position (mode MANUELL)
+• Choisir un joueur
+• **Clear Position** : vider la position
+• **Cancel** : fermer
+
+⏱️ Player out
+• **Player out** → choisir un joueur = OUT (pénalité), la composition s'adapte
+• Choisir à nouveau = de nouveau actif
+
+🔄 Boutons
+• **Player Selection** : liste des joueurs
+• **Game Center** : saisie du match`
         },
-        
+
         'season': {
             de: `📊 Season
 
-Auf der Season-Seite siehst du die kumulierten Statistiken aller Spiele, die du per „Export Season" hinzugefügt hast.
+✏️ Bedienung
+• Tippen: +1, Doppeltippen: –1 (+/- auch negativ)
+• Time-Zelle lange drücken: Zeit eingeben → **Add** / **Cancel**
+• **Pos.**: Filter Center / Wing / Defense
+• Spaltenkopf tippen: sortieren auf/ab
 
-Bedienung:
-• Klick / Doppelklick auf Werte: +1 / –1 (bei +/- auch negativ)
-• Long-Press auf Time-Zelle: Zeit manuell eingeben
-• Positionsfilter (Dropdown „Pos."): C, W, D
-• Spaltenkopf klicken: Sortierung auf/absteigend
+🏒 Player Stats
+• Games: Spiele
+• Goals: Tore
+• Assists: Vorlagen
+• Points: Goals + Assists
+• +/-: Tore für – Tore gegen bei Eiszeit
+• Ø +/-: +/- pro Spiel
+• Shots: Torschüsse
+• Shots/Game: Schüsse pro Spiel
+• Shots %: Goals ÷ Shots
+• Goals/Game: Tore pro Spiel
+• Points/Game: Punkte pro Spiel
+• Penalty: Strafen
+• Goal Value: Tore gewichtet nach Gegnerstärke
+• FaceOffs / Won / %: Bullys, gewonnen, Quote
+• Time: Eiszeit
+• MVP / MVP Points: Rang / Punkte (Tore, Assists, +/-, Shots %, Goal Value, Eiszeit)
 
-🏒 Player Stats — Abkürzungen
-• Games — Anzahl gespielter Spiele
-• Goals — erzielte Tore
-• Assists — Vorlagen (Assists)
-• Points — Goals + Assists
-• +/- — Plus/Minus: Tore für vs. gegen die eigene Mannschaft während der Eiszeit des Spielers
-• Ø +/- — Durchschnittliches +/- pro Spiel
-• Shots — Torschüsse
-• Shots/Game — Schüsse pro Spiel
-• Shots % — Trefferquote: Goals ÷ Shots (Effizienz vor dem Tor)
-• Goals/Game — Tore pro Spiel
-• Points/Game — Punkte pro Spiel (Scoring-Rate)
-• Penalty — Strafminuten
-• Goal Value — gewichtete Torqualität (starke Gegner zählen mehr, siehe Goal Value-Seite)
-• FaceOffs — Bullys insgesamt
-• FaceOffs Won — gewonnene Bullys
-• FaceOffs % — Bully-Erfolgsquote
-• SF/min — Shots For pro Minute Eiszeit: Team-Schüsse für uns während der Eiszeit des Spielers (offensive Präsenz)
-• SA/min — Shots Against pro Minute Eiszeit: Team-Schüsse gegen uns während der Eiszeit des Spielers (defensive Präsenz — niedriger ist besser)
-• Shot Share % — Puckbesitz-Kennzahl (Corsi-ähnlich): Anteil eigener Schüsse an allen Schüssen; > 50 % = Team dominiert das Spiel, wenn dieser Spieler auf dem Eis ist
-• MVP — Rang in der MVP-Wertung (1 = wertvollster Spieler)
-• MVP Points — Punktzahl der MVP-Formel (KI-gestützt: Tore, Assists, +/-, Shots %, Goal Value, Spielzeit)
+💡 Auswertung
+• Klasse: Points/Game, Shots %
+• Teambeitrag: +/-, Ø +/-
+• Gegnerqualität: Goal Value
+• Gesamt: MVP Points
 
-Bewertung:
-• Points/Game und Shots % zeigen die individuelle Klasse
-• +/- und Ø +/- zeigen Zwei-Wege-Spiel und Team-Beitrag
-• Goal Value bewertet gegen wen die Tore fielen
-• SF/min, SA/min und Shot Share % zeigen den Team-Effekt bei Eiszeit des Spielers
-• MVP Points kombiniert alles zu einer Gesamtwertung`,
-            
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: alle Season-Daten löschen – vorher Backup`,
+
             en: `📊 Season
 
-The Season page shows cumulative statistics for all games you have added via "Export Season".
+✏️ Controls
+• Tap: +1, double tap: –1 (+/- can be negative)
+• Long press Time cell: enter time → **Add** / **Cancel**
+• **Pos.**: filter Center / Wing / Defense
+• Tap column header: sort up/down
 
-Controls:
-• Click / Double-click on values: +1 / –1 (+/- can also be negative)
-• Long-press on time cell: Enter time manually
-• Position filter (dropdown "Pos."): C, W, D
-• Click column header: Sort ascending/descending
+🏒 Player stats
+• Games: games
+• Goals: goals
+• Assists: assists
+• Points: Goals + Assists
+• +/-: goals for – goals against during ice time
+• Ø +/-: +/- per game
+• Shots: shots on goal
+• Shots/Game: shots per game
+• Shots %: Goals ÷ Shots
+• Goals/Game: goals per game
+• Points/Game: points per game
+• Penalty: penalties
+• Goal Value: goals weighted by opponent strength
+• FaceOffs / Won / %: face-offs, won, rate
+• Time: ice time
+• MVP / MVP Points: rank / points (goals, assists, +/-, Shots %, Goal Value, ice time)
 
-🏒 Player Stats — Abbreviations
-• Games — Number of games played
-• Goals — Goals scored
-• Assists — Assists
-• Points — Goals + Assists
-• +/- — Plus/Minus: Goals for vs. against your team while the player is on the ice
-• Ø +/- — Average +/- per game
-• Shots — Shots on goal
-• Shots/Game — Shots per game
-• Shots % — Shot efficiency: Goals ÷ Shots (efficiency in front of goal)
-• Goals/Game — Goals per game
-• Points/Game — Points per game (scoring rate)
-• Penalty — Penalty minutes
-• Goal Value — Weighted goal quality (strong opponents count more, see Goal Value page)
-• FaceOffs — Total face-offs
-• FaceOffs Won — Face-offs won
-• FaceOffs % — Face-off win percentage
-• SF/min — Shots For per minute of ice time: Team shots for us during the player's ice time (offensive presence)
-• SA/min — Shots Against per minute of ice time: Team shots against us during the player's ice time (defensive presence — lower is better)
-• Shot Share % — Puck possession metric (Corsi-like): Share of own shots among all shots; > 50% = team dominates when this player is on the ice
-• MVP — Rank in MVP rating (1 = most valuable player)
-• MVP Points — Score of the MVP formula (AI-assisted: goals, assists, +/-, Shots %, Goal Value, ice time)
+💡 Analysis
+• Class: Points/Game, Shots %
+• Team contribution: +/-, Ø +/-
+• Opponent quality: Goal Value
+• Overall: MVP Points
 
-Evaluation:
-• Points/Game and Shots % show individual class
-• +/- and Ø +/- show two-way play and team contribution
-• Goal Value evaluates against whom the goals were scored
-• SF/min, SA/min and Shot Share % show the team effect during the player's ice time
-• MVP Points combines everything into an overall rating`,
-            
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: delete all season data – backup first`,
+
             ru: `📊 Season
 
-На странице Season отображается накопленная статистика всех игр, добавленных через «Export Season».
+✏️ Управление
+• Нажатие: +1, двойное нажатие: –1 (+/- может быть отрицательным)
+• Долгое нажатие на ячейку Time: ввести время → **Add** / **Cancel**
+• **Pos.**: фильтр Center / Wing / Defense
+• Нажать заголовок столбца: сортировка по возрастанию/убыванию
 
-Управление:
-• Клик / Двойной клик по значениям: +1 / –1 (для +/- также отрицательные)
-• Долгое нажатие на ячейку времени: ввести время вручную
-• Фильтр позиции (выпадающий «Pos.»): C, W, D
-• Клик по заголовку столбца: сортировка по возрастанию/убыванию
+🏒 Статистика игроков
+• Games: игры
+• Goals: голы
+• Assists: передачи
+• Points: Goals + Assists
+• +/-: голы забитые – пропущенные во время смены
+• Ø +/-: +/- за игру
+• Shots: броски в створ
+• Shots/Game: броски за игру
+• Shots %: Goals ÷ Shots
+• Goals/Game: голы за игру
+• Points/Game: очки за игру
+• Penalty: штрафы
+• Goal Value: голы с учётом силы соперника
+• FaceOffs / Won / %: вбрасывания, выиграно, процент
+• Time: время на льду
+• MVP / MVP Points: место / очки (голы, передачи, +/-, Shots %, Goal Value, время на льду)
 
-🏒 Player Stats — Обозначения
-• Games — количество сыгранных игр
-• Goals — забитые голы
-• Assists — голевые передачи
-• Points — Goals + Assists
-• +/- — Плюс/Минус: голы за vs. против своей команды во время пребывания игрока на льду
-• Ø +/- — Среднее +/- за игру
-• Shots — броски по воротам
-• Shots/Game — броски за игру
-• Shots % — точность бросков: Goals ÷ Shots (эффективность перед воротами)
-• Goals/Game — голы за игру
-• Points/Game — очки за игру (результативность)
-• Penalty — штрафные минуты
-• Goal Value — взвешенное качество голов (против сильных соперников ценится выше, см. страницу Goal Value)
-• FaceOffs — всего вбрасываний
-• FaceOffs Won — выигранных вбрасываний
-• FaceOffs % — процент выигранных вбрасываний
-• SF/min — Shots For в минуту ледового времени: броски команды за нас во время льда игрока (атакующее присутствие)
-• SA/min — Shots Against в минуту ледового времени: броски соперника во время льда игрока (защитное присутствие — чем ниже, тем лучше)
-• Shot Share % — показатель владения шайбой (аналог Corsi): доля собственных бросков среди всех; > 50 % = команда доминирует, когда игрок на льду
-• MVP — место в рейтинге MVP (1 = самый ценный игрок)
-• MVP Points — баллы по формуле MVP (AI: голы, передачи, +/-, Shots %, Goal Value, ледовое время)
+💡 Анализ
+• Класс: Points/Game, Shots %
+• Вклад в команду: +/-, Ø +/-
+• Качество соперника: Goal Value
+• Итог: MVP Points
 
-Оценка:
-• Points/Game и Shots % показывают индивидуальный класс
-• +/- и Ø +/- показывают игру в обе стороны и вклад в команду
-• Goal Value оценивает, против кого были забиты голы
-• SF/min, SA/min и Shot Share % показывают командный эффект при льду игрока
-• MVP Points объединяет всё в общую оценку`,
-            
+🔄 Кнопки
+• **← Back**: Game Center
+• **Reset**: удалить все данные сезона – сначала резервная копия`,
+
             sv: `📊 Season
 
-Season-sidan visar de kumulerade statistiken för alla matcher du har lagt till via "Export Season".
+✏️ Användning
+• Tryck: +1, dubbeltryck: –1 (+/- kan bli negativt)
+• Långt tryck på Time-cellen: ange tid → **Add** / **Cancel**
+• **Pos.**: filter Center / Wing / Defense
+• Tryck på kolumnrubrik: sortera stigande/fallande
 
-Hantering:
-• Klick / Dubbelklick på värden: +1 / –1 (för +/- även negativt)
-• Långt tryck på tidcell: ange tid manuellt
-• Positionsfilter (dropdown "Pos."): C, W, D
-• Klicka på kolumnhuvud: sortering stigande/fallande
+🏒 Spelarstatistik
+• Games: matcher
+• Goals: mål
+• Assists: assist
+• Points: Goals + Assists
+• +/-: mål för – mål emot under istiden
+• Ø +/-: +/- per match
+• Shots: skott på mål
+• Shots/Game: skott per match
+• Shots %: Goals ÷ Shots
+• Goals/Game: mål per match
+• Points/Game: poäng per match
+• Penalty: utvisningar
+• Goal Value: mål viktade efter motståndarens styrka
+• FaceOffs / Won / %: tekningar, vunna, andel
+• Time: istid
+• MVP / MVP Points: placering / poäng (mål, assist, +/-, Shots %, Goal Value, istid)
 
-🏒 Player Stats — Förkortningar
-• Games — antal spelade matcher
-• Goals — gjorda mål
-• Assists — målgivande passningar
-• Points — Goals + Assists
-• +/- — Plus/Minus: mål för vs. mot det egna laget medan spelaren är på isen
-• Ø +/- — Genomsnittligt +/- per match
-• Shots — skott på mål
-• Shots/Game — skott per match
-• Shots % — träffsäkerhet: Goals ÷ Shots (effektivitet framför målet)
-• Goals/Game — mål per match
-• Points/Game — poäng per match (poängproduktion)
-• Penalty — utvisningstid i minuter
-• Goal Value — viktat målvärde (starka motståndare väger mer, se Goal Value-sidan)
-• FaceOffs — totalt antal ansiktningar
-• FaceOffs Won — vunna ansiktningar
-• FaceOffs % — ansiktningsprocent
-• SF/min — Shots For per minuts istid: lagets skott för oss under spelarens istid (offensiv närvaro)
-• SA/min — Shots Against per minuts istid: lagets skott mot oss under spelarens istid (defensiv närvaro — lägre är bättre)
-• Shot Share % — puckinnehavsmätare (Corsi-liknande): andel egna skott av alla skott; > 50 % = laget dominerar när denna spelare är på isen
-• MVP — placering i MVP-rankingen (1 = mest värdefull spelare)
-• MVP Points — poäng i MVP-formeln (AI-stödd: mål, assist, +/-, Shots %, Goal Value, istid)
+💡 Analys
+• Klass: Points/Game, Shots %
+• Lagbidrag: +/-, Ø +/-
+• Motståndarkvalitet: Goal Value
+• Totalt: MVP Points
 
-Utvärdering:
-• Points/Game och Shots % visar individuell klass
-• +/- och Ø +/- visar tvåvägsspel och lagbidrag
-• Goal Value bedömer mot vem målen gjordes
-• SF/min, SA/min och Shot Share % visar lageffekten under spelarens istid
-• MVP Points kombinerar allt till en samlad värdering`,
-            
+🔄 Knappar
+• **← Back**: Game Center
+• **Reset**: radera all säsongsdata – backup först`,
+
             fi: `📊 Season
 
-Season-sivulla näet kaikkien pelien kumulatiiviset tilastot, jotka olet lisännyt "Export Season" -toiminnolla.
+✏️ Käyttö
+• Napautus: +1, kaksoisnapautus: –1 (+/- voi olla negatiivinen)
+• Pitkä painallus Time-soluun: syötä aika → **Add** / **Cancel**
+• **Pos.**: suodatin Center / Wing / Defense
+• Napauta sarakeotsikkoa: lajittele nouseva/laskeva
 
-Käyttö:
-• Klikkaus / Tuplaklikkaus arvoihin: +1 / –1 (+/- myös negatiivinen)
-• Pitkä painallus aikasoluun: syötä aika manuaalisesti
-• Pelipaikkassuodatin (pudotusvalikko "Pos."): C, W, D
-• Klikkaa sarakkeen otsikkoa: lajittelu nousevasti/laskevasti
+🏒 Pelaajatilastot
+• Games: pelit
+• Goals: maalit
+• Assists: syötöt
+• Points: Goals + Assists
+• +/-: tehdyt – päästetyt maalit peliajalla
+• Ø +/-: +/- per peli
+• Shots: laukaukset maalia kohti
+• Shots/Game: laukaukset per peli
+• Shots %: Goals ÷ Shots
+• Goals/Game: maalit per peli
+• Points/Game: pisteet per peli
+• Penalty: jäähyt
+• Goal Value: maalit painotettuna vastustajan vahvuudella
+• FaceOffs / Won / %: aloitukset, voitetut, prosentti
+• Time: peliaika
+• MVP / MVP Points: sijoitus / pisteet (maalit, syötöt, +/-, Shots %, Goal Value, peliaika)
 
-🏒 Player Stats — Lyhenteet
-• Games — pelattujen pelien määrä
-• Goals — tehdyt maalit
-• Assists — maalinsyötöt
-• Points — Goals + Assists
-• +/- — Plus/Miinus: maalit puolesta vs. vastaan oman joukkueen osalta pelaajan jääaikana
-• Ø +/- — Keskimääräinen +/- per peli
-• Shots — laukaukset maaliin
-• Shots/Game — laukaukset per peli
-• Shots % — laukausteho: Goals ÷ Shots (tehokkuus maalin edessä)
-• Goals/Game — maalit per peli
-• Points/Game — pisteet per peli (pistetuotanto)
-• Penalty — rangaistusminuutit
-• Goal Value — painotettu maaliarvo (vahvat vastustajat lasketaan enemmän, katso Goal Value -sivu)
-• FaceOffs — aloitukset yhteensä
-• FaceOffs Won — voitetut aloitukset
-• FaceOffs % — aloitusten voittoprosentti
-• SF/min — Shots For per jääaikaminuutti: joukkueen laukaukset meidän puolesta pelaajan jääaikana (hyökkäyspresenssi)
-• SA/min — Shots Against per jääaikaminuutti: joukkueen laukaukset meitä vastaan pelaajan jääaikana (puolustuspresenssi — pienempi on parempi)
-• Shot Share % — kiekon hallintamittari (Corsi-tyyppinen): omien laukausten osuus kaikista laukauksista; > 50 % = joukkue hallitsee, kun tämä pelaaja on jäällä
-• MVP — sijoitus MVP-rankingissa (1 = arvokkain pelaaja)
-• MVP Points — MVP-kaavan pisteet (tekoälyavusteinen: maalit, syötöt, +/-, Shots %, Goal Value, jääaika)
+💡 Analyysi
+• Taso: Points/Game, Shots %
+• Joukkuepanos: +/-, Ø +/-
+• Vastustajan taso: Goal Value
+• Kokonaisuus: MVP Points
 
-Arviointi:
-• Points/Game ja Shots % osoittavat yksilöllisen tason
-• +/- ja Ø +/- osoittavat kahdensuuntaisen pelin ja joukkuepanoksen
-• Goal Value arvioi, ketä vastaan maalit tehtiin
-• SF/min, SA/min ja Shot Share % osoittavat joukkuevaikutuksen pelaajan jääaikana
-• MVP Points yhdistää kaiken kokonaisarvioksi`,
-            
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Reset**: poista kaikki kauden tiedot – ensin varmuuskopio`,
+
             fr: `📊 Season
 
-La page Season affiche les statistiques cumulées de tous les matchs que tu as ajoutés via «Export Season».
+✏️ Utilisation
+• Toucher : +1, double toucher : –1 (+/- peut être négatif)
+• Appui long sur la cellule Time : saisir un temps → **Add** / **Cancel**
+• **Pos.** : filtre Center / Wing / Defense
+• Toucher l'en-tête de colonne : trier croissant/décroissant
 
-Utilisation:
-• Clic / Double-clic sur les valeurs: +1 / –1 (pour +/- aussi négatif)
-• Appui long sur la cellule de temps: saisir le temps manuellement
-• Filtre de position (menu déroulant «Pos.»): C, W, D
-• Cliquer sur l'en-tête de colonne: tri croissant/décroissant
+🏒 Stats joueurs
+• Games : matchs
+• Goals : buts
+• Assists : passes décisives
+• Points : Goals + Assists
+• +/- : buts pour – buts contre pendant le temps de glace
+• Ø +/- : +/- par match
+• Shots : tirs cadrés
+• Shots/Game : tirs par match
+• Shots % : Goals ÷ Shots
+• Goals/Game : buts par match
+• Points/Game : points par match
+• Penalty : pénalités
+• Goal Value : buts pondérés selon la force de l'adversaire
+• FaceOffs / Won / % : mises au jeu, gagnées, pourcentage
+• Time : temps de glace
+• MVP / MVP Points : rang / points (buts, passes, +/-, Shots %, Goal Value, temps de glace)
 
-🏒 Player Stats — Abréviations
-• Games — nombre de matchs joués
-• Goals — buts marqués
-• Assists — passes décisives
-• Points — Goals + Assists
-• +/- — Plus/Moins: buts pour vs. contre sa propre équipe pendant le temps de glace du joueur
-• Ø +/- — Moyenne +/- par match
-• Shots — tirs cadrés
-• Shots/Game — tirs par match
-• Shots % — taux de réussite: Goals ÷ Shots (efficacité devant le but)
-• Goals/Game — buts par match
-• Points/Game — points par match (rythme offensif)
-• Penalty — minutes de pénalité
-• Goal Value — qualité pondérée des buts (adversaires forts comptent davantage, voir page Goal Value)
-• FaceOffs — mises en jeu au total
-• FaceOffs Won — mises en jeu gagnées
-• FaceOffs % — pourcentage de mises en jeu gagnées
-• SF/min — Shots For par minute de temps de glace: tirs de l'équipe pour nous pendant le temps de glace du joueur (présence offensive)
-• SA/min — Shots Against par minute de temps de glace: tirs adverses pendant le temps de glace du joueur (présence défensive — plus bas est mieux)
-• Shot Share % — indicateur de possession de rondelle (similaire à Corsi): part des tirs propres parmi tous les tirs; > 50 % = l'équipe domine quand ce joueur est sur la glace
-• MVP — classement dans l'évaluation MVP (1 = joueur le plus précieux)
-• MVP Points — score de la formule MVP (assisté par IA: buts, passes, +/-, Shots %, Goal Value, temps de glace)
+💡 Analyse
+• Niveau : Points/Game, Shots %
+• Apport à l'équipe : +/-, Ø +/-
+• Qualité de l'adversaire : Goal Value
+• Global : MVP Points
 
-Évaluation:
-• Points/Game et Shots % montrent la classe individuelle
-• +/- et Ø +/- montrent le jeu dans les deux sens et la contribution à l'équipe
-• Goal Value évalue contre qui les buts ont été marqués
-• SF/min, SA/min et Shot Share % montrent l'effet d'équipe pendant le temps de glace du joueur
-• MVP Points combine tout en une évaluation globale`
+🔄 Boutons
+• **← Back** : Game Center
+• **Reset** : supprimer toutes les données de saison – sauvegarde d'abord`
         },
-        
+
         'game-center': {
             de: `🏒 Game Center
 
-Spielerzeile:
-• Klick auf Namen (nicht auf ⋮⋮): Timer Start/Stop für jeden Spieler. Die 5 Spieler mit grünen Werten haben die längste Eiszeit, die 5 Spieler mit roten Werten haben die niedrigste Eiszeit.
-• Klick auf Zeit: +10 s; Doppelklick: –10 s.
-• Langer Druck auf ⋮⋮ → Drag & Drop für Reihenfolge
+👥 Eiszeit
+• Name tippen: Timer Start/Stop, laufend = grün
+• **Gelber Balken**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
+• Zeit tippen: +10 s
+• Zeit doppeltippen: –10 s
+• Zeitfarbe: grün = obere Hälfte (meiste Eiszeit), rot = untere Hälfte
+• **⋮⋮** lange drücken + ziehen: Reihenfolge ändern
 
-Statistikzellen (z. B. Goals, Shot):
-• Klick: +1, Doppelklick: –1.
-• Bei +1 auf Goals/Shot startet je nach Ereignis der Goal- bzw. Shot-Workflow in der Goal Map.
+📊 Statistik
+• Tippen: +1, Doppeltippen: –1
+• **+/-**: auch negativ
+• **Goals +1**: Goal Map öffnet (Feld → Tor → Zeit), zählt Goal + Shot
+• **Shot +1**: Goal Map öffnet (Feld), danach automatisch zurück
+• Korrektur: Doppeltippen im Game Center
 
-Gegner-Schüsse: In der Shot-Totals-Zelle (unten) per Klick/Doppelklick zählen.
+🥅 Gegnerschüsse (Total-Zeile, Spalte Shot: „eigene vs Gegner")
+• Tippen: Gegnerschuss in Goal Map erfassen (Goalie muss gewählt sein)
+• Doppeltippen: –1
+• Gegentor in Goal Map = automatisch +1 Gegnerschuss
 
-Download: Spieldaten werden als Excel heruntergeladen.
+📈 Total-Zeile
+• Summe aller Spieler
+• FaceOffs Won: inkl. Quote %
+• Zeit: Ø Eiszeit
 
-Export Season: Spieldaten werden zu Saisonstatistiken addiert. Dabei werden Sie gebeten, einen Goal Value Wert einzugeben. Bsp: 1 Stern = sehr schwacher Gegner, einfach Tore zu erzielen, Gegner am untersten Tabellen Ende, Chance auf viele Schüsse. 10 Sterne = Sehr starker Gegner, Tabellen Leader, Schwer Chancen zu bekommen, eher weniger Schüsse zugelassen.
+📤 Export Season
+1. **Export Season**
+2. Gegnername + Stärke (Sterne 0.5–5.0)
+3. Bestätigen → Season aktualisiert, Spiel in Goal Value gespeichert (📁)
+4. „Keep data?": **OK** = behalten, **Abbrechen** = Game Center leeren
+• Bereits exportiert → Warnung
 
-Mit Button (☀️/🌙) kann zwischen Light- und Dark Mode gewechselt werden.`,
-            
+🔄 Buttons
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: zur Seite
+• **Reset**: aktuelles Spiel löschen (Season, Goal Value, gespeicherte Spiele bleiben)
+• **☀️/🌙**: Light/Dark Mode`,
+
             en: `🏒 Game Center
 
-Player Row:
-• Click on name (not on ⋮⋮): Timer Start/Stop for each player. The 5 players with green values have the longest ice time, the 5 players with red values have the lowest ice time.
-• Click on time: +10 s; Double-click: –10 s.
-• Long press on ⋮⋮ → Drag & Drop for order
+👥 Ice time
+• Tap name: timer start/stop, running = green
+• **Yellow bar**: last 5 stopped players (last line); disappears on start
+• Tap time: +10 s
+• Double tap time: –10 s
+• Time colour: green = upper half (most ice time), red = lower half
+• **⋮⋮** long press + drag: change order
 
-Statistic Cells (e.g. Goals, Shot):
-• Click: +1, Double-click: –1.
-• When +1 on Goals/Shot, the Goal or Shot workflow starts in the Goal Map depending on the event.
+📊 Stats
+• Tap: +1, double tap: –1
+• **+/-**: can be negative
+• **Goals +1**: Goal Map opens (field → goal → time), counts Goal + Shot
+• **Shot +1**: Goal Map opens (field), then back automatically
+• Correction: double tap in Game Center
 
-Opponent shots: Count in the Shot-Totals cell (bottom) via click/double-click.
+🥅 Opponent shots (Total row, Shot column: "own vs opponent")
+• Tap: record opponent shot in Goal Map (goalie must be selected)
+• Double tap: –1
+• Goal against in Goal Map = automatically +1 opponent shot
 
-Download: Game data is downloaded as Excel.
+📈 Total row
+• Sum of all players
+• FaceOffs Won: incl. rate %
+• Time: Ø ice time
 
-Export Season: Game data is added to season statistics. You will be asked to enter a Goal Value. Example: 1 star = very weak opponent, easy to score goals, opponent at the bottom of the table, chance for many shots. 10 stars = Very strong opponent, table leader, hard to get chances, fewer shots allowed.
+📤 Export Season
+1. **Export Season**
+2. Opponent name + strength (stars 0.5–5.0)
+3. Confirm → Season updated, game saved in Goal Value (📁)
+4. "Keep data?": **OK** = keep, **Cancel** = clear Game Center
+• Already exported → warning
 
-With button (☀️/🌙) you can switch between Light and Dark Mode.`,
-            
+🔄 Buttons
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: to the page
+• **Reset**: delete current game (Season, Goal Value, saved games are kept)
+• **☀️/🌙**: light/dark mode`,
+
             ru: `🏒 Game Center
 
-Строка игрока:
-• Клик по имени (не по ⋮⋮): Старт/Стоп таймера для каждого игрока. 5 игроков с зелёными значениями имеют наибольшее время на льду, 5 игроков с красными значениями — наименьшее.
-• Клик по времени: +10 с; Двойной клик: –10 с.
-• Долгое нажатие на ⋮⋮ → Перетаскивание для изменения порядка
+👥 Время на льду
+• Нажать на имя: таймер старт/стоп, активный = зелёный
+• **Жёлтая полоса**: последние 5 остановленных игроков (последнее звено); исчезает при старте
+• Нажать на время: +10 с
+• Двойное нажатие на время: –10 с
+• Цвет времени: зелёный = верхняя половина (больше всего времени), красный = нижняя половина
+• **⋮⋮** долгое нажатие + перетаскивание: изменить порядок
 
-Ячейки статистики (напр. Goals, Shot):
-• Клик: +1, Двойной клик: –1.
-• При +1 на Goals/Shot запускается соответствующий процесс в Goal Map.
+📊 Статистика
+• Нажатие: +1, двойное нажатие: –1
+• **+/-**: может быть отрицательным
+• **Goals +1**: открывается Goal Map (поле → ворота → время), засчитывается Goal + Shot
+• **Shot +1**: открывается Goal Map (поле), затем автоматический возврат
+• Исправление: двойное нажатие в Game Center
 
-Броски соперника: Считать в ячейке Shot-Totals (внизу) кликом/двойным кликом.
+🥅 Броски соперника (строка Total, столбец Shot: «свои vs соперник»)
+• Нажатие: записать бросок соперника в Goal Map (вратарь должен быть выбран)
+• Двойное нажатие: –1
+• Пропущенный гол в Goal Map = автоматически +1 бросок соперника
 
-Download: Данные игры скачиваются в Excel.
+📈 Строка Total
+• Сумма всех игроков
+• FaceOffs Won: вкл. процент
+• Время: Ø время на льду
 
-Export Season: Данные игры добавляются к сезонной статистике. Вас попросят ввести Goal Value. Пример: 1 звезда = очень слабый соперник, 10 звёзд = очень сильный соперник.
+📤 Export Season
+1. **Export Season**
+2. Название соперника + сила (звёзды 0.5–5.0)
+3. Подтвердить → Season обновлена, игра сохранена в Goal Value (📁)
+4. «Keep data?»: **OK** = сохранить, **Cancel** = очистить Game Center
+• Уже экспортировано → предупреждение
 
-Кнопкой (☀️/🌙) можно переключаться между светлым и тёмным режимом.`,
-            
+🔄 Кнопки
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: к странице
+• **Reset**: удалить текущую игру (Season, Goal Value, сохранённые игры остаются)
+• **☀️/🌙**: светлая/тёмная тема`,
+
             sv: `🏒 Game Center
 
-Spelarrad:
-• Klick på namn (inte på ⋮⋮): Timer Start/Stopp för varje spelare. De 5 spelarna med gröna värden har längst istid, de 5 spelarna med röda värden har lägst istid.
-• Klick på tid: +10 s; Dubbelklick: –10 s.
-• Långt tryck på ⋮⋮ → Drag & Drop för ordning
+👥 Istid
+• Tryck på namnet: timer start/stopp, igång = grön
+• **Gul stapel**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
+• Tryck på tiden: +10 s
+• Dubbeltryck på tiden: –10 s
+• Tidsfärg: grön = övre halvan (mest istid), röd = nedre halvan
+• **⋮⋮** långt tryck + dra: ändra ordning
 
-Statistikceller (t.ex. Goals, Shot):
-• Klick: +1, Dubbelklick: –1.
-• Vid +1 på Goals/Shot startar Goal- eller Shot-arbetsflödet i Goal Map.
+📊 Statistik
+• Tryck: +1, dubbeltryck: –1
+• **+/-**: kan bli negativt
+• **Goals +1**: Goal Map öppnas (plan → mål → tid), räknar Goal + Shot
+• **Shot +1**: Goal Map öppnas (plan), sedan automatiskt tillbaka
+• Korrigering: dubbeltryck i Game Center
 
-Motståndarskott: Räkna i Shot-Totals-cellen (nere) via klick/dubbelklick.
+🥅 Motståndarskott (Total-raden, kolumn Shot: "egna vs motståndare")
+• Tryck: registrera motståndarskott i Goal Map (målvakt måste vara vald)
+• Dubbeltryck: –1
+• Insläppt mål i Goal Map = automatiskt +1 motståndarskott
 
-Download: Speldata laddas ner som Excel.
+📈 Total-raden
+• Summa av alla spelare
+• FaceOffs Won: inkl. andel %
+• Tid: Ø istid
 
-Export Season: Speldata läggs till säsongsstatistik. Du kommer att bli ombedd att ange ett Goal Value. Exempel: 1 stjärna = mycket svag motståndare, 10 stjärnor = mycket stark motståndare.
+📤 Export Season
+1. **Export Season**
+2. Motståndarnamn + styrka (stjärnor 0.5–5.0)
+3. Bekräfta → Season uppdaterad, matchen sparad i Goal Value (📁)
+4. "Keep data?": **OK** = behåll, **Cancel** = töm Game Center
+• Redan exporterad → varning
 
-Med knappen (☀️/🌙) kan du växla mellan ljust och mörkt läge.`,
-            
+🔄 Knappar
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: till sidan
+• **Reset**: radera aktuell match (Season, Goal Value, sparade matcher finns kvar)
+• **☀️/🌙**: ljust/mörkt läge`,
+
             fi: `🏒 Game Center
 
-Pelaajarivi:
-• Klikkaa nimeä (ei ⋮⋮): Ajastin Start/Stop jokaiselle pelaajalle. 5 pelaajaa vihreillä arvoilla ovat eniten jäällä, 5 pelaajaa punaisilla arvoilla vähiten.
-• Klikkaa aikaa: +10 s; Tuplaklikkaus: –10 s.
-• Pitkä painallus ⋮⋮ → Vedä ja pudota järjestyksen muuttamiseksi
+👥 Peliaika
+• Napauta nimeä: ajastin käyntiin/seis, käynnissä = vihreä
+• **Keltainen palkki**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
+• Napauta aikaa: +10 s
+• Kaksoisnapauta aikaa: –10 s
+• Ajan väri: vihreä = yläpuolisko (eniten peliaikaa), punainen = alapuolisko
+• **⋮⋮** pitkä painallus + veto: muuta järjestystä
 
-Tilastosolut (esim. Goals, Shot):
-• Klikkaus: +1, Tuplaklikkaus: –1.
-• +1 Goals/Shot käynnistää Goal- tai Shot-työnkulun Goal Mapissa.
+📊 Tilastot
+• Napautus: +1, kaksoisnapautus: –1
+• **+/-**: voi olla negatiivinen
+• **Goals +1**: Goal Map aukeaa (kenttä → maali → aika), laskee Goal + Shot
+• **Shot +1**: Goal Map aukeaa (kenttä), sitten automaattisesti takaisin
+• Korjaus: kaksoisnapautus Game Centerissä
 
-Vastustajan laukaukset: Laske Shot-Totals-solussa (alhaalla) klikkauksella/tuplaklikkauksella.
+🥅 Vastustajan laukaukset (Total-rivi, sarake Shot: "omat vs vastustaja")
+• Napautus: kirjaa vastustajan laukaus Goal Mapiin (maalivahti oltava valittuna)
+• Kaksoisnapautus: –1
+• Päästetty maali Goal Mapissa = automaattisesti +1 vastustajan laukaus
 
-Download: Pelitiedot ladataan Excelinä.
+📈 Total-rivi
+• Kaikkien pelaajien summa
+• FaceOffs Won: sis. prosentin
+• Aika: Ø peliaika
 
-Export Season: Pelitiedot lisätään kauden tilastoihin. Sinua pyydetään syöttämään Goal Value. Esimerkki: 1 tähti = erittäin heikko vastustaja, 10 tähteä = erittäin vahva vastustaja.
+📤 Export Season
+1. **Export Season**
+2. Vastustajan nimi + vahvuus (tähdet 0.5–5.0)
+3. Vahvista → Season päivitetty, peli tallennettu Goal Valueen (📁)
+4. "Keep data?": **OK** = säilytä, **Cancel** = tyhjennä Game Center
+• Jo viety → varoitus
 
-Painikkeella (☀️/🌙) voit vaihtaa vaalean ja tumman tilan välillä.`,
-            
+🔄 Painikkeet
+• **Select Players**: Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up**: sivulle
+• **Reset**: poista nykyinen peli (Season, Goal Value, tallennetut pelit säilyvät)
+• **☀️/🌙**: vaalea/tumma tila`,
+
             fr: `🏒 Game Center
 
-Ligne du joueur:
-• Clic sur le nom (pas sur ⋮⋮): Démarrer/Arrêter le chrono pour chaque joueur. Les 5 joueurs avec des valeurs vertes ont le plus de temps de glace, les 5 joueurs avec des valeurs rouges ont le moins.
-• Clic sur le temps: +10 s; Double-clic: –10 s.
-• Appui long sur ⋮⋮ → Glisser-déposer pour l'ordre
+👥 Temps de glace
+• Toucher le nom : chrono démarrer/arrêter, en cours = vert
+• **Barre jaune** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
+• Toucher le temps : +10 s
+• Double toucher le temps : –10 s
+• Couleur du temps : vert = moitié supérieure (le plus de temps), rouge = moitié inférieure
+• **⋮⋮** appui long + glisser : changer l'ordre
 
-Cellules statistiques (p.ex. Goals, Shot):
-• Clic: +1, Double-clic: –1.
-• Lors de +1 sur Goals/Shot, le workflow Goal ou Shot démarre dans Goal Map.
+📊 Statistiques
+• Toucher : +1, double toucher : –1
+• **+/-** : peut être négatif
+• **Goals +1** : Goal Map s'ouvre (terrain → but → temps), compte Goal + Shot
+• **Shot +1** : Goal Map s'ouvre (terrain), puis retour automatique
+• Correction : double toucher dans Game Center
 
-Tirs adverses: Compter dans la cellule Shot-Totals (en bas) via clic/double-clic.
+🥅 Tirs adverses (ligne Total, colonne Shot : « nous vs adversaire »)
+• Toucher : saisir un tir adverse dans Goal Map (gardien doit être choisi)
+• Double toucher : –1
+• But encaissé dans Goal Map = automatiquement +1 tir adverse
 
-Download: Les données du match sont téléchargées en tant qu'Excel.
+📈 Ligne Total
+• Somme de tous les joueurs
+• FaceOffs Won : avec pourcentage
+• Temps : Ø temps de glace
 
-Export Season: Les données du match sont ajoutées aux statistiques de saison. On vous demandera d'entrer une valeur Goal Value. Ex: 1 étoile = adversaire très faible, 10 étoiles = adversaire très fort.
+📤 Export Season
+1. **Export Season**
+2. Nom de l'adversaire + force (étoiles 0.5–5.0)
+3. Confirmer → Season mise à jour, match enregistré dans Goal Value (📁)
+4. « Keep data? » : **OK** = garder, **Cancel** = vider Game Center
+• Déjà exporté → avertissement
 
-Avec le bouton (☀️/🌙) vous pouvez basculer entre le mode clair et sombre.`
+🔄 Boutons
+• **Select Players** : Player Selection
+• **Goal Map**, **Goal Value**, **Season**, **Season Map**, **Line Up** : vers la page
+• **Reset** : supprimer le match en cours (Season, Goal Value, matchs enregistrés conservés)
+• **☀️/🌙** : mode clair/sombre`
         },
-        
+
         'goal-value': {
             de: `📈 Goal Value
 
-Dieser Wert wird für die Saisonstatistiken benötigt.
-Manuelle Eingabe der erzielten Tore gegen den jeweiligen Gegner möglich.
-Untere Skala (Bottom) gewichtet Gegnerstärke; Value = Summe (Wert × Gewicht). Dieser Wert zeigt einen Mittelwert aller exportierten Werte für diesen Gegner an, kann manuell angepasst werden.
-Reset setzt alle Werte, Skalen und Gegnernamen zurück.`,
-            
+📊 Tabelle
+• Zeilen: Spieler, Spalten: Gegner
+• Zelle: Tore gegen diesen Gegner (automatisch bei Export Season)
+• Tippen: +1, Doppeltippen: –1
+• Gegnername: antippen, ändern
+• Unterste Zeile: Gegnerstärke 0–5.0 (Ø der Sterne aller Spiele, manuell änderbar)
+• **Value**: Summe Tore × Gegnerstärke → Goal Value in Season und MVP
+
+📁 Gespeicherte Spiele
+• **📁 Anzahl** im Gegner-Kopf → Liste mit Datum und Resultat
+• **Load**: Spiel in Game Center + Goal Map (ersetzt aktuelle Daten)
+• **🗑**: Spiel löschen (Season bleibt unverändert)
+• Geladenes Spiel erneut exportieren = doppelt gezählt → Warnung
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Add +**: neue Gegner-Spalte
+• **Reset**: Werte, Skala, Gegnernamen löschen (gespeicherte Spiele bleiben, erscheinen bei gleichem Gegnernamen wieder)`,
+
             en: `📈 Goal Value
 
-• This value is required for season statistics
-• Manual entry of goals scored against each opponent
-• Bottom scale weights opponent strength; Value = Sum (value × weight).
-• Reset clears all values, scales, and opponent names.`,
-            
+📊 Table
+• Rows: players, columns: opponents
+• Cell: goals against this opponent (automatic on Export Season)
+• Tap: +1, double tap: –1
+• Opponent name: tap, edit
+• Bottom row: opponent strength 0–5.0 (Ø of the stars of all games, editable)
+• **Value**: sum of goals × opponent strength → Goal Value in Season and MVP
+
+📁 Saved games
+• **📁 count** in the opponent header → list with date and score
+• **Load**: game into Game Center + Goal Map (replaces current data)
+• **🗑**: delete game (Season stays unchanged)
+• Exporting a loaded game again = counted twice → warning
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Add +**: new opponent column
+• **Reset**: delete values, scale, opponent names (saved games are kept and reappear with the same opponent name)`,
+
             ru: `📈 Goal Value
 
-• Это значение необходимо для сезонной статистики
-• Ручной ввод забитых голов против каждого соперника
-• Нижняя шкала (Bottom) весит силу соперника; Value = Сумма (значение × вес).
-• Reset сбрасывает все значения, шкалы и имена соперников.`,
-            
+📊 Таблица
+• Строки: игроки, столбцы: соперники
+• Ячейка: голы против этого соперника (автоматически при Export Season)
+• Нажатие: +1, двойное нажатие: –1
+• Название соперника: нажать, изменить
+• Нижняя строка: сила соперника 0–5.0 (Ø звёзд всех игр, можно изменить)
+• **Value**: сумма голы × сила соперника → Goal Value в Season и MVP
+
+📁 Сохранённые игры
+• **📁 число** в заголовке соперника → список с датой и счётом
+• **Load**: игра в Game Center + Goal Map (заменяет текущие данные)
+• **🗑**: удалить игру (Season не меняется)
+• Повторный экспорт загруженной игры = двойной подсчёт → предупреждение
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Add +**: новый столбец соперника
+• **Reset**: удалить значения, шкалу, названия соперников (сохранённые игры остаются и появляются снова при том же названии)`,
+
             sv: `📈 Goal Value
 
-• Detta värde behövs för säsongsstatistik
-• Manuell inmatning av gjorda mål mot varje motståndare
-• Nedre skala (Bottom) viktar motståndares styrka; Value = Summa (värde × vikt).
-• Reset återställer alla värden, skalor och motståndarnamn.`,
-            
+📊 Tabell
+• Rader: spelare, kolumner: motståndare
+• Cell: mål mot denna motståndare (automatiskt vid Export Season)
+• Tryck: +1, dubbeltryck: –1
+• Motståndarnamn: tryck, ändra
+• Nedersta raden: motståndarens styrka 0–5.0 (Ø av stjärnorna i alla matcher, kan ändras)
+• **Value**: summa mål × motståndarstyrka → Goal Value i Season och MVP
+
+📁 Sparade matcher
+• **📁 antal** i motståndarens rubrik → lista med datum och resultat
+• **Load**: matchen till Game Center + Goal Map (ersätter aktuell data)
+• **🗑**: radera match (Season ändras inte)
+• Laddad match exporterad igen = räknas dubbelt → varning
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Add +**: ny motståndarkolumn
+• **Reset**: radera värden, skala, motståndarnamn (sparade matcher finns kvar och visas igen med samma motståndarnamn)`,
+
             fi: `📈 Goal Value
 
-• Tämä arvo tarvitaan kauden tilastoihin
-• Manuaalinen syöttö tehdyistä maaleista kutakin vastustajaa vastaan
-• Alaskala (Bottom) painottaa vastustajan vahvuutta; Value = Summa (arvo × paino).
-• Reset nollaa kaikki arvot, asteikot ja vastustajien nimet`,
-            
+📊 Taulukko
+• Rivit: pelaajat, sarakkeet: vastustajat
+• Solu: maalit tätä vastustajaa vastaan (automaattisesti Export Seasonissa)
+• Napautus: +1, kaksoisnapautus: –1
+• Vastustajan nimi: napauta, muokkaa
+• Alin rivi: vastustajan vahvuus 0–5.0 (kaikkien pelien tähtien Ø, muokattavissa)
+• **Value**: maalien summa × vastustajan vahvuus → Goal Value Seasonissa ja MVP:ssä
+
+📁 Tallennetut pelit
+• **📁 määrä** vastustajan otsikossa → lista päivämäärällä ja tuloksella
+• **Load**: peli Game Centeriin + Goal Mapiin (korvaa nykyiset tiedot)
+• **🗑**: poista peli (Season ei muutu)
+• Ladatun pelin uusi vienti = lasketaan kahdesti → varoitus
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Add +**: uusi vastustajasarake
+• **Reset**: poista arvot, asteikko, vastustajien nimet (tallennetut pelit säilyvät ja näkyvät taas samalla vastustajan nimellä)`,
+
             fr: `📈 Goal Value
 
-Cette valeur est nécessaire pour les statistiques de la saison.
-Saisie manuelle des buts marqués contre chaque adversaire.
-L'échelle inférieure (Bottom) pèse la force de l'adversaire; Value = Somme (valeur × poids). Cette valeur montre une moyenne de toutes les valeurs exportées pour cet adversaire, peut être ajustée manuellement.
-Reset efface toutes les valeurs, les échelles et les noms des adversaires.`
+📊 Tableau
+• Lignes : joueurs, colonnes : adversaires
+• Cellule : buts contre cet adversaire (automatique lors de l'Export Season)
+• Toucher : +1, double toucher : –1
+• Nom de l'adversaire : toucher, modifier
+• Dernière ligne : force de l'adversaire 0–5.0 (Ø des étoiles de tous les matchs, modifiable)
+• **Value** : somme buts × force de l'adversaire → Goal Value dans Season et MVP
+
+📁 Matchs enregistrés
+• **📁 nombre** dans l'en-tête de l'adversaire → liste avec date et score
+• **Load** : match dans Game Center + Goal Map (remplace les données actuelles)
+• **🗑** : supprimer le match (Season inchangée)
+• Réexporter un match chargé = compté deux fois → avertissement
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Add +** : nouvelle colonne adversaire
+• **Reset** : supprimer valeurs, échelle, noms des adversaires (les matchs enregistrés restent et réapparaissent avec le même nom d'adversaire)`
         },
-        
+
         'goal-map': {
             de: `🎯 Goal Map
 
-Feldhälften: Grün/Oben = scored / Rot/Unten = conceded
+🗺️ Aufbau
+• Feld oben grün: eigene Abschlüsse
+• Feld unten rot: gegnerische Abschlüsse
+• Grünes Tor: eigene Tore, rotes Tor: Gegentore
+• Zeit-Buttons pro Drittel: oben eigene Tore, unten Gegentore (Restzeit 19–15 / 14–10 / 9–5 / 4–0)
+• Punkte: grün = eigener Schuss, rot = Gegnerschuss, grau = Tor
 
-Goal-Workflow (Beginnt mit Klick auf Goal in Game Center):
-• 1. Grauen Punkt in grüne Spielhälfte setzen
-• 2. Punkt in grünes Tor setzen
-• 3. Zeit bestimmen in grünen Time-Buttons
-• Danach Auto-Return zu Game Center.
+🥅 Goalie
+• **Goalie-Filter**: aktiven Goalie wählen
+• Ohne Goalie: keine Gegentore möglich
 
-Shot-Workflow (Beginnt mit Klick auf Shot in Game Center):
-• 1. Grünen Punkt in grüne Spielhälfte setzen
-• Danach Auto-Return zu Game Center.
+🎯 Tor (Start: Goals +1 im Game Center)
+1. Grauer Punkt in grüne Hälfte
+2. Punkt in grünes Tor
+3. Grüner Zeit-Button
+• Danach zurück zu Game Center
 
-Goal erhalten (es muss ein Goalie oben ausgewählt werden):
-• 1. Grauen Punkt in rote Spielhälfte setzen
-• 2. Punkt in rotes Tor setzen
-• 3. Zeit bestimmen in roten Time-Buttons
+🎯 Schuss (Start: Shot +1 im Game Center)
+1. Punkt in grüne Hälfte → automatisch zurück
 
-Time Buttons:
-• Klick: +1, Doppelklick: -1
-• WICHTIG: +1/-1 gilt nur für den aktuell ausgewählten Spieler im Filter
-• Ohne Filter wird "anonymous" verwendet
-• Der angezeigte Wert ist die SUMME aller Spieler
-• Um einen bestimmten Spieler zu korrigieren, wähle ihn zuerst im Filter aus und korrigiere per Klick auf Punkt (im Spielfeld und Tor) oder per Doppelklick (Time Buttons)
+🥅 Gegentor
+1. Rote Hälfte lange drücken (grauer Punkt) oder Start aus Game Center
+2. Punkt in rotes Tor
+3. Roter Zeit-Button
+• Zählt als Gegnerschuss, wird aktivem Goalie zugeordnet
 
-Export Season Map: Punkte werden zu Season Map addiert`,
-            
+🥅 Gegnerschuss
+• Game Center: Shot-Zelle in Total-Zeile tippen → Punkt in rote Hälfte
+
+✏️ Korrigieren
+• Punkt tippen: löschen
+• Zeit-Button: Tippen +1, Doppeltippen –1
+• Zeit-Buttons zeigen Summe aller Spieler
+• +1/–1 gilt für Spieler im **Player-Filter** (ohne Filter: „anonymous")
+
+🔍 Filter
+• **Player-Filter**: nur Punkte/Zeiten dieses Spielers
+• **Goalie-Filter**: nur Gegentore/Gegnerschüsse dieses Goalies, setzt aktiven Goalie
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Export Season Map**: Punkte + Zeiten zur Season Map addieren; „Keep data?": **OK** = behalten, **Abbrechen** = leeren (Gegnerschüsse im Game Center bleiben)
+• **Reset**: Punkte + Zeiten löschen`,
+
             en: `🎯 Goal Map
 
-Field Halves: Green/Top = scored / Red/Bottom = conceded
+🗺️ Layout
+• Upper field green: own attempts
+• Lower field red: opponent attempts
+• Green goal: own goals, red goal: goals against
+• Time buttons per period: top own goals, bottom goals against (time left 19–15 / 14–10 / 9–5 / 4–0)
+• Points: green = own shot, red = opponent shot, grey = goal
 
-Goal Workflow (Starts with click on Goal in Game Center):
-• 1. Place gray dot in green field half
-• 2. Place dot in green goal
-• 3. Determine time in green Time Buttons
-• Then auto-return to Game Center.
+🥅 Goalie
+• **Goalie filter**: select active goalie
+• Without goalie: no goals against possible
 
-Shot Workflow (Starts with click on Shot in Game Center):
-• 1. Place green dot in green field half
-• Then auto-return to Game Center.
+🎯 Goal (start: Goals +1 in Game Center)
+1. Grey point in green half
+2. Point in green goal
+3. Green time button
+• Then back to Game Center
 
-Goal conceded (a goalie must be selected at the top):
-• 1. Place gray dot in red field half
-• 2. Place dot in red goal
-• 3. Determine time in red Time Buttons
+🎯 Shot (start: Shot +1 in Game Center)
+1. Point in green half → back automatically
 
-Time Buttons:
-• Click: +1, Double-click: -1
-• IMPORTANT: +1/-1 applies only to the currently selected player in the filter
-• Without filter "anonymous" is used
-• The displayed value is the SUM of all players
-• To correct a specific player, first select them in the filter and correct by clicking on dots (in field and goal) or by double-clicking (Time Buttons)
+🥅 Goal against
+1. Long press red half (grey point) or start from Game Center
+2. Point in red goal
+3. Red time button
+• Counts as opponent shot, assigned to the active goalie
 
-Export Season Map: Dots are added to Season Map`,
-            
+🥅 Opponent shot
+• Game Center: tap Shot cell in Total row → point in red half
+
+✏️ Correct
+• Tap point: delete
+• Time button: tap +1, double tap –1
+• Time buttons show the sum of all players
+• +1/–1 applies to the player in the **player filter** (no filter: "anonymous")
+
+🔍 Filters
+• **Player filter**: only points/times of this player
+• **Goalie filter**: only goals against/opponent shots of this goalie, sets active goalie
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Export Season Map**: add points + times to the Season Map; "Keep data?": **OK** = keep, **Cancel** = clear (opponent shots in Game Center are kept)
+• **Reset**: delete points + times`,
+
             ru: `🎯 Goal Map
 
-Половины поля: Зелёный/Верх = забито / Красный/Низ = пропущено
+🗺️ Устройство
+• Верхнее поле зелёное: свои атаки
+• Нижнее поле красное: атаки соперника
+• Зелёные ворота: свои голы, красные ворота: пропущенные голы
+• Кнопки времени по периодам: сверху свои голы, снизу пропущенные (оставшееся время 19–15 / 14–10 / 9–5 / 4–0)
+• Точки: зелёная = свой бросок, красная = бросок соперника, серая = гол
 
-Goal-Workflow (Начинается с клика на Goal в Game Center):
-• 1. Поставить серую точку в зелёную половину поля
-• 2. Поставить точку в зелёные ворота
-• 3. Определить время в зелёных Time-Buttons
-• Затем авто-возврат в Game Center.
+🥅 Вратарь
+• **Фильтр вратарей**: выбрать активного вратаря
+• Без вратаря: пропущенные голы невозможны
 
-Shot-Workflow (Начинается с клика на Shot в Game Center):
-• 1. Поставить зелёную точку в зелёную половину поля
-• Затем авто-возврат в Game Center.
+🎯 Гол (старт: Goals +1 в Game Center)
+1. Серая точка в зелёной половине
+2. Точка в зелёных воротах
+3. Зелёная кнопка времени
+• Затем возврат в Game Center
 
-Пропущенный гол (вратарь должен быть выбран вверху):
-• 1. Поставить серую точку в красную половину поля
-• 2. Поставить точку в красные ворота
-• 3. Определить время в красных Time-Buttons
+🎯 Бросок (старт: Shot +1 в Game Center)
+1. Точка в зелёной половине → автоматический возврат
 
-Time Buttons:
-• Клик: +1, Двойной клик: -1
-• ВАЖНО: +1/-1 применяется только к выбранному игроку в фильтре
-• Без фильтра используется "anonymous"
-• Отображаемое значение - это СУММА всех игроков
-• Чтобы исправить конкретного игрока, сначала выберите его в фильтре и исправьте кликом на точку (на поле и в воротах) или двойным кликом (Time Buttons)
+🥅 Пропущенный гол
+1. Долгое нажатие на красную половину (серая точка) или старт из Game Center
+2. Точка в красных воротах
+3. Красная кнопка времени
+• Считается броском соперника, привязывается к активному вратарю
 
-Export Season Map: Точки добавляются к Season Map`,
-            
+🥅 Бросок соперника
+• Game Center: нажать ячейку Shot в строке Total → точка в красной половине
+
+✏️ Исправление
+• Нажать на точку: удалить
+• Кнопка времени: нажатие +1, двойное нажатие –1
+• Кнопки времени показывают сумму всех игроков
+• +1/–1 относится к игроку в **фильтре игроков** (без фильтра: «anonymous»)
+
+🔍 Фильтры
+• **Фильтр игроков**: только точки/время этого игрока
+• **Фильтр вратарей**: только пропущенные голы/броски соперника этого вратаря, задаёт активного вратаря
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Export Season Map**: добавить точки + время в Season Map; «Keep data?»: **OK** = сохранить, **Cancel** = очистить (броски соперника в Game Center сохраняются)
+• **Reset**: удалить точки + время`,
+
             sv: `🎯 Goal Map
 
-Fälthalvor: Grön/Övre = gjorda / Röd/Nedre = insläppta
+🗺️ Uppbyggnad
+• Övre planhalvan grön: egna avslut
+• Nedre planhalvan röd: motståndarens avslut
+• Grönt mål: egna mål, rött mål: insläppta mål
+• Tidsknappar per period: överst egna mål, nederst insläppta (återstående tid 19–15 / 14–10 / 9–5 / 4–0)
+• Punkter: grön = eget skott, röd = motståndarskott, grå = mål
 
-Goal-Workflow (Börjar med klick på Goal i Game Center):
-• 1. Placera grå punkt i grön fälthälft
-• 2. Placera punkt i grönt mål
-• 3. Bestäm tid i gröna Time-Buttons
-• Sedan auto-återgång till Game Center.
+🥅 Målvakt
+• **Målvaktsfilter**: välj aktiv målvakt
+• Utan målvakt: inga insläppta mål möjliga
 
-Shot-Workflow (Börjar med klick på Shot i Game Center):
-• 1. Placera grön punkt i grön fälthälft
-• Sedan auto-återgång till Game Center.
+🎯 Mål (start: Goals +1 i Game Center)
+1. Grå punkt i gröna halvan
+2. Punkt i gröna målet
+3. Grön tidsknapp
+• Sedan tillbaka till Game Center
 
-Insläppt mål (en målvakt måste väljas överst):
-• 1. Placera grå punkt i röd fälthälft
-• 2. Placera punkt i rött mål
-• 3. Bestäm tid i röda Time-Buttons
+🎯 Skott (start: Shot +1 i Game Center)
+1. Punkt i gröna halvan → automatiskt tillbaka
 
-Time Buttons:
-• Klick: +1, Dubbelklick: -1
-• VIKTIGT: +1/-1 gäller endast för den valda spelaren i filtret
-• Utan filter används "anonymous"
-• Det visade värdet är SUMMAN av alla spelare
-• För att korrigera en specifik spelare, välj dem först i filtret och korrigera genom att klicka på punkt (i fält och mål) eller genom dubbelklick (Time Buttons)
+🥅 Insläppt mål
+1. Långt tryck på röda halvan (grå punkt) eller start från Game Center
+2. Punkt i röda målet
+3. Röd tidsknapp
+• Räknas som motståndarskott, kopplas till aktiv målvakt
 
-Export Season Map: Punkter läggs till Season Map`,
-            
+🥅 Motståndarskott
+• Game Center: tryck på Shot-cellen i Total-raden → punkt i röda halvan
+
+✏️ Korrigera
+• Tryck på punkt: radera
+• Tidsknapp: tryck +1, dubbeltryck –1
+• Tidsknapparna visar summan av alla spelare
+• +1/–1 gäller spelaren i **spelarfiltret** (utan filter: "anonymous")
+
+🔍 Filter
+• **Spelarfilter**: bara punkter/tider för denna spelare
+• **Målvaktsfilter**: bara insläppta mål/motståndarskott för denna målvakt, sätter aktiv målvakt
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Export Season Map**: lägg till punkter + tider i Season Map; "Keep data?": **OK** = behåll, **Cancel** = töm (motståndarskott i Game Center finns kvar)
+• **Reset**: radera punkter + tider`,
+
             fi: `🎯 Goal Map
 
-Kenttäpuoliskot: Vihreä/Ylä = tehty / Punainen/Ala = päästetty
+🗺️ Rakenne
+• Kentän yläosa vihreä: omat yritykset
+• Kentän alaosa punainen: vastustajan yritykset
+• Vihreä maali: omat maalit, punainen maali: päästetyt maalit
+• Aikapainikkeet erittäin: ylhäällä omat maalit, alhaalla päästetyt (jäljellä oleva aika 19–15 / 14–10 / 9–5 / 4–0)
+• Pisteet: vihreä = oma laukaus, punainen = vastustajan laukaus, harmaa = maali
 
-Goal-Workflow (Alkaa klikkauksella Goal Game Centerissä):
-• 1. Aseta harmaa piste vihreälle kenttäpuoliskolle
-• 2. Aseta piste vihreään maaliin
-• 3. Määritä aika vihreissä Time-Buttons
-• Sitten automaattinen paluu Game Centeriin.
+🥅 Maalivahti
+• **Maalivahtisuodatin**: valitse aktiivinen maalivahti
+• Ilman maalivahtia: päästettyjä maaleja ei voi kirjata
 
-Shot-Workflow (Alkaa klikkauksella Shot Game Centerissä):
-• 1. Aseta vihreä piste vihreälle kenttäpuoliskolle
-• Sitten automaattinen paluu Game Centeriin.
+🎯 Maali (aloitus: Goals +1 Game Centerissä)
+1. Harmaa piste vihreälle puoliskolle
+2. Piste vihreään maaliin
+3. Vihreä aikapainike
+• Sitten takaisin Game Centeriin
 
-Päästetty maali (maalivahti on valittava yläosasta):
-• 1. Aseta harmaa piste punaiselle kenttäpuoliskolle
-• 2. Aseta piste punaiseen maaliin
-• 3. Määritä aika punaisissa Time-Buttons
+🎯 Laukaus (aloitus: Shot +1 Game Centerissä)
+1. Piste vihreälle puoliskolle → automaattisesti takaisin
 
-Time Buttons:
-• Klikkaus: +1, Tuplaklikkaus: -1
-• TÄRKEÄÄ: +1/-1 koskee vain suodattimessa valittua pelaajaa
-• Ilman suodatinta käytetään "anonymous"
-• Näytetty arvo on SUMMA kaikista pelaajista
-• Korjataksesi tiettyä pelaajaa, valitse heidät ensin suodattimesta ja korjaa klikkaamalla pistettä (kentällä ja maalissa) tai tuplaklikkaamalla (Time Buttons)
+🥅 Päästetty maali
+1. Pitkä painallus punaiselle puoliskolle (harmaa piste) tai aloitus Game Centeristä
+2. Piste punaiseen maaliin
+3. Punainen aikapainike
+• Lasketaan vastustajan laukaukseksi, kohdistetaan aktiiviselle maalivahdille
 
-Export Season Map: Pisteet lisätään Season Mapiin`,
-            
+🥅 Vastustajan laukaus
+• Game Center: napauta Shot-solua Total-rivillä → piste punaiselle puoliskolle
+
+✏️ Korjaus
+• Napauta pistettä: poista
+• Aikapainike: napautus +1, kaksoisnapautus –1
+• Aikapainikkeet näyttävät kaikkien pelaajien summan
+• +1/–1 koskee **pelaajasuodattimessa** valittua pelaajaa (ilman suodatinta: "anonymous")
+
+🔍 Suodattimet
+• **Pelaajasuodatin**: vain tämän pelaajan pisteet/ajat
+• **Maalivahtisuodatin**: vain tämän maalivahdin päästetyt maalit/vastustajan laukaukset, asettaa aktiivisen maalivahdin
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Export Season Map**: lisää pisteet + ajat Season Mapiin; "Keep data?": **OK** = säilytä, **Cancel** = tyhjennä (vastustajan laukaukset Game Centerissä säilyvät)
+• **Reset**: poista pisteet + ajat`,
+
             fr: `🎯 Goal Map
 
-Moitiés de terrain: Vert/Haut = marqués / Rouge/Bas = encaissés
+🗺️ Structure
+• Terrain haut vert : nos tentatives
+• Terrain bas rouge : tentatives adverses
+• But vert : nos buts, but rouge : buts encaissés
+• Boutons de temps par période : en haut nos buts, en bas buts encaissés (temps restant 19–15 / 14–10 / 9–5 / 4–0)
+• Points : vert = notre tir, rouge = tir adverse, gris = but
 
-Flux Goal (Commence avec clic sur Goal dans Game Center):
-• 1. Placer le point gris dans la moitié de terrain verte
-• 2. Placer le point dans le but vert
-• 3. Déterminer le temps dans les boutons Time verts
-• Puis retour automatique à Game Center.
+🥅 Gardien
+• **Filtre gardien** : choisir le gardien actif
+• Sans gardien : aucun but encaissé possible
 
-Flux Shot (Commence avec clic sur Shot dans Game Center):
-• 1. Placer le point vert dans la moitié de terrain verte
-• Puis retour automatique à Game Center.
+🎯 But (départ : Goals +1 dans Game Center)
+1. Point gris dans la moitié verte
+2. Point dans le but vert
+3. Bouton de temps vert
+• Puis retour au Game Center
 
-But encaissé (un gardien doit être sélectionné en haut):
-• 1. Placer le point gris dans la moitié de terrain rouge
-• 2. Placer le point dans le but rouge
-• 3. Déterminer le temps dans les boutons Time rouges
+🎯 Tir (départ : Shot +1 dans Game Center)
+1. Point dans la moitié verte → retour automatique
 
-Boutons Time:
-• Clic: +1, Double-clic: -1
-• IMPORTANT: +1/-1 s'applique uniquement au joueur actuellement sélectionné dans le filtre
-• Sans filtre "anonymous" est utilisé
-• La valeur affichée est la SOMME de tous les joueurs
-• Pour corriger un joueur spécifique, sélectionnez-le d'abord dans le filtre et corrigez en cliquant sur les points (sur le terrain et le but) ou en double-cliquant (boutons Time)
+🥅 But encaissé
+1. Appui long sur la moitié rouge (point gris) ou départ depuis Game Center
+2. Point dans le but rouge
+3. Bouton de temps rouge
+• Compte comme tir adverse, attribué au gardien actif
 
-Export Season Map: Les points sont ajoutés à Season Map`
+🥅 Tir adverse
+• Game Center : toucher la cellule Shot de la ligne Total → point dans la moitié rouge
+
+✏️ Corriger
+• Toucher un point : supprimer
+• Bouton de temps : toucher +1, double toucher –1
+• Les boutons de temps affichent la somme de tous les joueurs
+• +1/–1 s'applique au joueur du **filtre joueur** (sans filtre : « anonymous »)
+
+🔍 Filtres
+• **Filtre joueur** : seulement points/temps de ce joueur
+• **Filtre gardien** : seulement buts encaissés/tirs adverses de ce gardien, définit le gardien actif
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Export Season Map** : ajouter points + temps à la Season Map ; « Keep data? » : **OK** = garder, **Cancel** = vider (les tirs adverses dans Game Center restent)
+• **Reset** : supprimer points + temps`
         },
-        
+
         'season-map': {
             de: `🗺️ Season Map
 
-• Nur Ansicht
+📊 Inhalt (nur Anzeige)
+• Feld + Tore: alle Schüsse/Tore der Saison
+• Tore: Anzahl + % pro Torbereich
+• Zeit-Buttons: Tore pro Spielabschnitt
+• Momentum-Grafik: eigene Tore (grün) / Gegentore (rot) pro Abschnitt
 
-Filter:
-• Player-Filter: Zeigt/aggregiert grüne (scored) Werte nur für diesen Spieler.
-• Goalie-Filter: Zeigt/aggregiert rote (conceded) Werte nur für diesen Goalie.
+🔍 Filter
+• **Player-Filter**: nur dieser Spieler (grüne Werte)
+• **Goalie-Filter**: nur dieser Goalie (rote Werte)
+• Ohne Filter: ganzes Team
+• Momentum-Grafik folgt dem Filter
 
-Momentum-Grafik:
-• Mit Player-Filter: grüne Werte nur dieses Spielers.
-• Mit Goalie-Filter: rote Werte nur dieses Goalies.
-• Ohne Filter: Gesamtwerte.`,
-            
+💡 Auswertung
+• Häufungen im Feld: gefährliche Zonen (eigene / gegnerische)
+• Torbereiche: Schwachstellen Goalie, bevorzugte Ecken der Schützen
+• Momentum: starke und schwache Spielphasen
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: Punkte, Zeiten, Momentum-Grafik löschen`,
+
             en: `🗺️ Season Map
 
-• Read only
+📊 Content (view only)
+• Field + goals: all shots/goals of the season
+• Goals: count + % per goal area
+• Time buttons: goals per game section
+• Momentum chart: own goals (green) / goals against (red) per section
 
-Filters:
-• Player Filter: Shows/aggregates green (scored) values for this player only.
-• Goalie Filter: Shows/aggregates red (conceded) values for this goalie only.
+🔍 Filters
+• **Player filter**: only this player (green values)
+• **Goalie filter**: only this goalie (red values)
+• No filter: whole team
+• Momentum chart follows the filter
 
-Momentum Chart:
-• With Player Filter: green values of this player only.
-• With Goalie Filter: red values of this goalie only.
-• Without filter: Total values.`,
-            
+💡 Analysis
+• Clusters on the field: dangerous zones (own / opponent)
+• Goal areas: goalie weak spots, shooters' favourite corners
+• Momentum: strong and weak game phases
+
+🔄 Buttons
+• **← Back**: Game Center
+• **Reset**: delete points, times, momentum chart`,
+
             ru: `🗺️ Season Map
 
-• Только просмотр
+📊 Содержание (только просмотр)
+• Поле + ворота: все броски/голы сезона
+• Ворота: количество + % по зонам ворот
+• Кнопки времени: голы по отрезкам игры
+• График Momentum: свои голы (зелёный) / пропущенные (красный) по отрезкам
 
-Фильтры:
-• Player Filter: Показывает/суммирует зелёные (забитые) значения только для этого игрока.
-• Goalie Filter: Показывает/суммирует красные (пропущенные) значения только для этого вратаря.
+🔍 Фильтры
+• **Фильтр игроков**: только этот игрок (зелёные значения)
+• **Фильтр вратарей**: только этот вратарь (красные значения)
+• Без фильтра: вся команда
+• График Momentum следует фильтру
 
-Momentum-график:
-• С Player Filter: зелёные значения только этого игрока.
-• С Goalie Filter: красные значения только этого вратаря.
-• Без фильтра: Общие значения.`,
-            
+💡 Анализ
+• Скопления на поле: опасные зоны (свои / соперника)
+• Зоны ворот: слабые места вратаря, любимые углы бомбардиров
+• Momentum: сильные и слабые фазы игры
+
+🔄 Кнопки
+• **← Back**: Game Center
+• **Reset**: удалить точки, время, график Momentum`,
+
             sv: `🗺️ Season Map
 
-• Endast läsning
+📊 Innehåll (endast visning)
+• Plan + mål: alla skott/mål under säsongen
+• Mål: antal + % per målområde
+• Tidsknappar: mål per matchavsnitt
+• Momentum-diagram: egna mål (grönt) / insläppta (rött) per avsnitt
 
-Filter:
-• Player Filter: Visar/aggregerar gröna (gjorda) värden endast för denna spelare.
-• Goalie Filter: Visar/aggregerar röda (insläppta) värden endast för denna målvakt.
+🔍 Filter
+• **Spelarfilter**: bara denna spelare (gröna värden)
+• **Målvaktsfilter**: bara denna målvakt (röda värden)
+• Utan filter: hela laget
+• Momentum-diagrammet följer filtret
 
-Momentum-graf:
-• Med Player Filter: gröna värden endast för denna spelare.
-• Med Goalie Filter: röda värden endast för denna målvakt.
-• Utan filter: Totalvärden.`,
-            
+💡 Analys
+• Ansamlingar på planen: farliga zoner (egna / motståndarens)
+• Målområden: målvaktens svagheter, skyttarnas favorithörn
+• Momentum: starka och svaga matchfaser
+
+🔄 Knappar
+• **← Back**: Game Center
+• **Reset**: radera punkter, tider, momentum-diagram`,
+
             fi: `🗺️ Season Map
 
-• Vain luku
+📊 Sisältö (vain katselu)
+• Kenttä + maalit: kauden kaikki laukaukset/maalit
+• Maalit: määrä + % maalialueittain
+• Aikapainikkeet: maalit pelijaksoittain
+• Momentum-kaavio: omat maalit (vihreä) / päästetyt (punainen) jaksoittain
 
-Suodattimet:
-• Player Filter: Näyttää/kokoaa vihreät (tehdyt) arvot vain tälle pelaajalle.
-• Goalie Filter: Näyttää/kokoaa punaiset (päästetyt) arvot vain tälle maalivahdille.
+🔍 Suodattimet
+• **Pelaajasuodatin**: vain tämä pelaaja (vihreät arvot)
+• **Maalivahtisuodatin**: vain tämä maalivahti (punaiset arvot)
+• Ilman suodatinta: koko joukkue
+• Momentum-kaavio seuraa suodatinta
 
-Momentum-kaavio:
-• Player Filterin kanssa: vihreät arvot vain tämän pelaajan.
-• Goalie Filterin kanssa: punaiset arvot vain tämän maalivahdin.
-• Ilman suodatinta: Kokonaisarvot.`,
-            
+💡 Analyysi
+• Kasaumat kentällä: vaaralliset alueet (omat / vastustajan)
+• Maalialueet: maalivahdin heikkoudet, ampujien suosikkikulmat
+• Momentum: vahvat ja heikot pelivaiheet
+
+🔄 Painikkeet
+• **← Back**: Game Center
+• **Reset**: poista pisteet, ajat, momentum-kaavio`,
+
             fr: `🗺️ Season Map
 
-• Lecture seule
+📊 Contenu (affichage seul)
+• Terrain + buts : tous les tirs/buts de la saison
+• Buts : nombre + % par zone du but
+• Boutons de temps : buts par segment de jeu
+• Graphique Momentum : nos buts (vert) / buts encaissés (rouge) par segment
 
-Filtres:
-• Player Filter: Affiche/agrège les valeurs vertes (marqués) uniquement pour ce joueur.
-• Goalie Filter: Affiche/agrège les valeurs rouges (encaissés) uniquement pour ce gardien.
+🔍 Filtres
+• **Filtre joueur** : seulement ce joueur (valeurs vertes)
+• **Filtre gardien** : seulement ce gardien (valeurs rouges)
+• Sans filtre : toute l'équipe
+• Le graphique Momentum suit le filtre
 
-Graphique Momentum:
-• Avec Player Filter: valeurs vertes uniquement de ce joueur.
-• Avec Goalie Filter: valeurs rouges uniquement de ce gardien.
-• Sans filtre: Valeurs totales.`
+💡 Analyse
+• Concentrations sur le terrain : zones dangereuses (les nôtres / adverses)
+• Zones du but : points faibles du gardien, coins préférés des tireurs
+• Momentum : phases fortes et faibles du match
+
+🔄 Boutons
+• **← Back** : Game Center
+• **Reset** : supprimer points, temps, graphique Momentum`
         }
     };
     
@@ -909,6 +3051,17 @@ Graphique Momentum:
                 continue;
             }
             
+            // Trennlinie zwischen Abschnitten
+            if (/^_{10,}$/.test(line)) {
+                if (currentList) {
+                    html += `</${listType}>`;
+                    currentList = null;
+                    listType = null;
+                }
+                html += '<hr class="info-divider">';
+                continue;
+            }
+            
             // Check for bullet list (• or - at start)
             const bulletMatch = line.match(/^[•\-]\s+(.+)$/);
             if (bulletMatch) {
@@ -943,7 +3096,7 @@ Graphique Momentum:
             }
             
             // Check if line looks like a section title (contains emoji or is all caps)
-            if (line.match(/^[🎯📊📈🏒👥🗺️📋💡]/)) {
+            if (line.match(/^(?:🎯|📊|📈|🏒|👥|🗺️?|📋|💡|🆕|🥅|📤|📥|📁|🔄|🔍|⏱️?|✏️?|⭐|⚠️?)/u)) {
                 html += `<h2 class="info-section-title">${line}</h2>`;
             } else {
                 // Regular paragraph
