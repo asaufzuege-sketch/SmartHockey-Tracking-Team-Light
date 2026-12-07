@@ -46,11 +46,6 @@ App.goalMap = {
       this.exportGoalMap();
     });
     
-    // Event Listener für Export Season Map (gleiche Funktion)
-    document.getElementById("exportSeasonMapBtn")?.addEventListener("click", () => {
-      this.exportGoalMap();
-    });
-    
     // Reset Button (nur Goal Map)
     document.getElementById("resetTorbildBtn")?.addEventListener("click", () => {
       this.reset();
@@ -1827,77 +1822,20 @@ App.goalMap = {
     this.updatePlayerNameOverlay();
   },
   
+  // Export läuft ausschließlich über App.seasonMap.exportFromGoalMap (Season Map wird akkumuliert)
   exportGoalMap() {
-    if (!confirm("In Season Map exportieren?")) return;
-    
+    App.seasonMap?.exportFromGoalMap?.();
+  },
+  
+  // Goal Map nach Export leeren (aufgerufen von App.seasonMap.exportFromGoalMap)
+  clearAfterExport() {
     const teamId = App.helpers.getCurrentTeamId();
-    const boxes = Array.from(document.querySelectorAll(App.selectors.torbildBoxes));
-    const allMarkers = boxes.map(box => {
-      const markers = [];
-      box.querySelectorAll(".marker-dot").forEach(dot => {
-        const left = dot.style.left || "";
-        const top = dot.style.top || "";
-        const bg = dot.style.backgroundColor || "";
-        const xPct = parseFloat(left.replace("%", "")) || 0;
-        const yPct = parseFloat(top.replace("%", "")) || 0;
-        const playerName = dot.dataset.player || null;
-        markers.push({ xPct, yPct, color: bg, player: playerName });
-      });
-      return markers;
-    });
-    
-    AppStorage.setItem(`seasonMapMarkers_${teamId}`, JSON.stringify(allMarkers));
-    
-    // Player-bezogene Zeitdaten übernehmen
-    const timeDataWithPlayers = App.helpers.safeJSONParse(`timeDataWithPlayers_${teamId}`, {});
-    console.log('[Goal Map Export] timeDataWithPlayers:', timeDataWithPlayers);
-    AppStorage.setItem(`seasonMapTimeDataWithPlayers_${teamId}`, JSON.stringify(timeDataWithPlayers));
-    
-    // Flache Zeitdaten für Momentum-Graph aus timeDataWithPlayers berechnen
-    const momentumData = {};
-    const periods = ['p1', 'p2', 'p3'];
-    
-    periods.forEach(periodNum => {
-      const periodValues = [];
-      for (let btnIdx = 0; btnIdx < 8; btnIdx++) {
-        const key = `${periodNum}_${btnIdx}`;
-        const playerData = timeDataWithPlayers[key] || {};
-        const total = this.calculateDisplayValue(playerData);
-        periodValues.push(total);
-      }
-      momentumData[periodNum] = periodValues;
-    });
-    
-    console.log('[Goal Map Export] momentumData:', momentumData);
-    AppStorage.setItem(`seasonMapTimeData_${teamId}`, JSON.stringify(momentumData));
-    
-    // Alte timeData ebenfalls aktualisieren
-    const timeData = this.readTimeTrackingFromBox();
-    AppStorage.setItem(`timeData_${teamId}`, JSON.stringify(timeData));
-    
-    const keep = confirm("Game exported to Season Map. Keep data in Goal Map? (OK = Yes)");
-    if (!keep) {
-      this.adjustOpponentShots(-this.countTrackedOpponentGoalMarkers(document.querySelector("#torbildPage")));
-      document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());
-      document.querySelectorAll("#torbildPage .time-btn").forEach(btn => btn.textContent = "0");
-      AppStorage.removeItem(`timeData_${teamId}`);
-      AppStorage.removeItem(`timeDataWithPlayers_${teamId}`);
-      AppStorage.removeItem(`goalMapMarkers_${teamId}`);
-    }
-    
-    App.showPage("seasonMap");
-    
-    // Render Season Map
-    if (App.seasonMap && typeof App.seasonMap.render === 'function') {
-      App.seasonMap.render();
-    }
-    
-    // Momentum-Grafik aktualisieren
-    if (typeof window.renderSeasonMomentumGraphic === 'function') {
-      setTimeout(() => {
-        window.renderSeasonMomentumGraphic();
-      }, 100);
-    }
+    this.adjustOpponentShots(-this.countTrackedOpponentGoalMarkers(document.querySelector("#torbildPage")));
+    document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());
+    document.querySelectorAll("#torbildPage .time-btn").forEach(btn => btn.textContent = "0");
+    AppStorage.removeItem(`timeData_${teamId}`);
+    AppStorage.removeItem(`timeDataWithPlayers_${teamId}`);
+    AppStorage.removeItem(`goalMapMarkers_${teamId}`);
   },
   
   readTimeTrackingFromBox() {
