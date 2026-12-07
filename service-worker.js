@@ -1,5 +1,5 @@
 // KRITISCH: Feste Version, die bei JEDER Änderung erhöht werden muss!
-const CACHE_VERSION = 'v3.6.3';
+const CACHE_VERSION = 'v3.6.4';
 const CACHE_NAME = 'smarthockey-' + CACHE_VERSION;
 const IMAGE_FILE_PATTERN = /\.(png|jpg|jpeg|svg|webp)$/i;
 
