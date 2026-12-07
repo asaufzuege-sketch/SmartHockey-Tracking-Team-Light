@@ -305,6 +305,7 @@ App.goalValue = {
         this.render();
       });
       th.appendChild(input);
+      App.gameArchive?.decorateHeader(th, op);
       headerRow.appendChild(th);
     });
     
