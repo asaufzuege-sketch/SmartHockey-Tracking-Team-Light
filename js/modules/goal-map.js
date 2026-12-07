@@ -1854,6 +1854,7 @@ App.goalMap = {
   
   reset() {
     if (!confirm("⚠️ Goal Map zurücksetzen (Marker + Timeboxen)?")) return;
+    AppStorage.removeItem(`goalMapExportedToSeason_${App.helpers.getCurrentTeamId()}`); // Export-Markierung zurücksetzen
     
     this.adjustOpponentShots(-this.countTrackedOpponentGoalMarkers(document.querySelector("#torbildPage")));
     document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());

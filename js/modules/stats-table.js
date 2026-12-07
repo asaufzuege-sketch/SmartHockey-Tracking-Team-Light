@@ -361,6 +361,7 @@ App.statsTable = {
 
   reset() {
     if (!confirm("Reset all game statistics and ice times?")) return;
+    AppStorage.removeItem(`gameExportedToSeason_${App.helpers.getCurrentTeamId()}`); // Export-Markierung zurücksetzen
 
     const teamId = App.helpers.getCurrentTeamId();
     App.data.statsData = {};
