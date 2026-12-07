@@ -910,7 +910,11 @@ setStickyOffsets() {
   },
   
   performExport() {
-    if (!confirm("Export game to Season?")) return;
+    // Guard against exporting the same game twice (stats would be counted twice)
+    const gameExportFlagKey = `gameExportedToSeason_${App.helpers.getCurrentTeamId()}`;
+    if (AppStorage.getItem(gameExportFlagKey) === "1") {
+      if (!confirm("⚠️ This game was already exported to Season. Export again? Stats would be counted twice.")) return;
+    } else if (!confirm("Export game to Season?")) return;
 
     const fieldPlayers = App.data.selectedPlayers.filter(p => p.position !== "G");
     fieldPlayers.forEach(p => {
@@ -966,6 +970,12 @@ setStickyOffsets() {
     }
 
     const keep = confirm("Game exported to Season. Keep data in Game? (OK = Yes)");
+    // Remember whether the exported game is still kept in the Game table
+    if (keep) {
+      AppStorage.setItem(gameExportFlagKey, "1");
+    } else {
+      AppStorage.removeItem(gameExportFlagKey);
+    }
     if (!keep) {
       App.data.selectedPlayers.forEach(p => {
         const name = p.name;
@@ -1164,6 +1174,7 @@ setStickyOffsets() {
 
   reset() {
     if (!confirm("Delete Season data?")) return;
+    AppStorage.removeItem(`gameExportedToSeason_${App.helpers.getCurrentTeamId()}`); // Export-Markierung zurücksetzen
 
     App.data.seasonData = {};
     const teamId = App.helpers.getCurrentTeamId();

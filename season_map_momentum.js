@@ -647,30 +647,25 @@
     console.info('[momentum] rendered chart with separate scored (green) and conceded (red) lines');
   }
 
-  function setupAutoUpdate() {
-    const clearLSOnReset = () => {
-      try {
-        const teamId = App.helpers.getCurrentTeamId();
-        AppStorage.removeItem(`seasonMapTimeData_${teamId}`);
-        AppStorage.removeItem(`seasonMapTimeDataWithPlayers_${teamId}`);
-        AppStorage.removeItem(`seasonMapMomentumMarkers_${teamId}`); // Clear goal markers too
-      } catch (e) {}
-      goalMarkers = []; // Clear in-memory markers
-      setTimeout(() => {
-        renderSeasonMomentumGraphic();
-        renderGoalMarkers();
-      }, 140);
-    };
+  // Löscht die Momentum-Daten der Season Map (nur nach bestätigtem Reset aufrufen)
+  function clearSeasonMomentumData() {
+    try {
+      const teamId = App.helpers.getCurrentTeamId();
+      AppStorage.removeItem(`seasonMapTimeData_${teamId}`);
+      AppStorage.removeItem(`seasonMapTimeDataWithPlayers_${teamId}`);
+      AppStorage.removeItem(`seasonMapMomentumMarkers_${teamId}`); // Clear goal markers too
+    } catch (e) {}
+    goalMarkers = []; // Clear in-memory markers
+    setTimeout(() => {
+      renderSeasonMomentumGraphic();
+      renderGoalMarkers();
+    }, 140);
+  }
 
-    ['resetSeasonMapBtn'].forEach(id => {
-      const b = document.getElementById(id);
-      if (b) b.addEventListener('click', clearLSOnReset);
-    });
-    
-    document.addEventListener('click', (e) => {
-      const id = e?.target?.id;
-      if (id === 'resetSeasonMapBtn') clearLSOnReset();
-    }, true);
+  function setupAutoUpdate() {
+    // Hinweis: Das Löschen der Momentum-Daten passiert NICHT mehr per Klick auf den Reset-Button,
+    // sondern erst nach der Bestätigung in App.seasonMap.reset() über window.clearSeasonMomentumData().
+    // Vorher wurden die Daten schon gelöscht, wenn der Benutzer die Abfrage abgebrochen hat.
 
     window.addEventListener('storage', (e) => {
       if (!e) return;
@@ -724,6 +719,7 @@
 
   // Expose helper functions
   window.renderSeasonMomentumGraphic = renderSeasonMomentumGraphic;
+  window.clearSeasonMomentumData = clearSeasonMomentumData;
   window.addGoalMarker = addGoalMarker;
   window.removeGoalMarker = removeGoalMarker;
   window._seasonMomentum_readPeriods = readPeriods;

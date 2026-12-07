@@ -909,7 +909,11 @@ App.seasonMap = {
   // Export aus Goal Map → Season Map
   // -----------------------------
   exportFromGoalMap() {
-    if (!confirm("In Season Map exportieren?")) return;
+    // Schutz vor doppeltem Export desselben Spiels (Daten würden doppelt gezählt)
+    const gmExportFlagKey = `goalMapExportedToSeason_${App.helpers.getCurrentTeamId()}`;
+    if (AppStorage.getItem(gmExportFlagKey) === "1") {
+      if (!confirm("⚠️ Dieses Spiel wurde bereits in die Season Map exportiert. Nochmals exportieren? Die Daten würden doppelt gezählt.")) return;
+    } else if (!confirm("In Season Map exportieren?")) return;
     
     // ACCUMULATE mode: Append Goal Map data to the existing Season Map data until reset()
     const boxes = Array.from(document.querySelectorAll(App.selectors.torbildBoxes));
@@ -989,6 +993,12 @@ App.seasonMap = {
     }
     
     const keep = confirm("Game exported to Season Map. Keep data in Goal Map? (OK = Yes)");
+    // Merken, ob das exportierte Spiel noch in der Goal Map liegt
+    if (keep) {
+      AppStorage.setItem(gmExportFlagKey, "1");
+    } else {
+      AppStorage.removeItem(gmExportFlagKey);
+    }
     if (!keep) {
       if (typeof App.goalMap?.clearAfterExport === 'function') {
         App.goalMap.clearAfterExport();
@@ -1338,6 +1348,12 @@ App.seasonMap = {
   // Reset NUR für Season Map Anzeige
   reset() {
     if (!confirm("⚠️ Season Map zurücksetzen (Marker + Timeboxen)?")) return;
+    AppStorage.removeItem(`goalMapExportedToSeason_${App.helpers.getCurrentTeamId()}`); // Export-Markierung zurücksetzen
+    
+    // Momentum-Daten erst NACH der Bestätigung löschen
+    if (typeof window.clearSeasonMomentumData === 'function') {
+      window.clearSeasonMomentumData();
+    }
     
     // Marker entfernen
     document.querySelectorAll("#seasonMapPage .marker-dot").forEach(d => d.remove());
