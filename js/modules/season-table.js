@@ -633,6 +633,13 @@ setStickyOffsets() {
       return;
     }
 
+    // Doppel-Export-Warnung VOR dem Goal-Value-Popup, damit bei Abbruch nichts gezählt wird
+    this._duplicateExportConfirmed = false;
+    if (AppStorage.getItem(`gameExportedToSeason_${App.helpers.getCurrentTeamId()}`) === "1") {
+      if (!confirm("⚠️ This game was already exported to Season. Export again? Stats would be counted twice.")) return;
+      this._duplicateExportConfirmed = true;
+    }
+
     // Show Goal Value popup BEFORE exporting
     this.showGoalValuePopup(() => {
       // After confirmation, perform the normal export
@@ -758,6 +765,8 @@ setStickyOffsets() {
       }
       
       // Update Goal Value data - use captured context
+      // Gegner für das Spiel-Archiv merken
+      self._archiveOpponent = { name: opponentName, stars: starValue };
       self.handleGoalValueConfirm(opponentName, starValue);
       
       // Close modal
@@ -912,9 +921,13 @@ setStickyOffsets() {
   performExport() {
     // Guard against exporting the same game twice (stats would be counted twice)
     const gameExportFlagKey = `gameExportedToSeason_${App.helpers.getCurrentTeamId()}`;
-    if (AppStorage.getItem(gameExportFlagKey) === "1") {
-      if (!confirm("⚠️ This game was already exported to Season. Export again? Stats would be counted twice.")) return;
-    } else if (!confirm("Export game to Season?")) return;
+    const duplicateAlreadyConfirmed = this._duplicateExportConfirmed === true;
+    this._duplicateExportConfirmed = false;
+    if (!duplicateAlreadyConfirmed) {
+      if (AppStorage.getItem(gameExportFlagKey) === "1") {
+        if (!confirm("⚠️ This game was already exported to Season. Export again? Stats would be counted twice.")) return;
+      } else if (!confirm("Export game to Season?")) return;
+    }
 
     const fieldPlayers = App.data.selectedPlayers.filter(p => p.position !== "G");
     fieldPlayers.forEach(p => {
@@ -968,6 +981,10 @@ setStickyOffsets() {
     if (App.goalValue && typeof App.goalValue.ensureDataForSeason === "function") {
       App.goalValue.ensureDataForSeason();
     }
+
+    // Spiel beim Gegner in Goal Value archivieren
+    App.gameArchive?.archiveCurrentGame(this._archiveOpponent);
+    this._archiveOpponent = null;
 
     const keep = confirm("Game exported to Season. Keep data in Game? (OK = Yes)");
     // Remember whether the exported game is still kept in the Game table

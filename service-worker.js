@@ -1,5 +1,5 @@
 // KRITISCH: Feste Version, die bei JEDER Änderung erhöht werden muss!
-const CACHE_VERSION = 'v3.6.2';
+const CACHE_VERSION = 'v3.6.3';
 const CACHE_NAME = 'smarthockey-' + CACHE_VERSION;
 const IMAGE_FILE_PATTERN = /\.(png|jpg|jpeg|svg|webp)$/i;
 
@@ -10,6 +10,8 @@ const urlsToCache = [
   './season_table_styles.css?v=' + CACHE_VERSION,
   './season_map_momentum.css?v=' + CACHE_VERSION,
   './js/app.js?v=' + CACHE_VERSION,
+  './js/modules/last-line.js?v=' + CACHE_VERSION,
+  './js/modules/game-archive.js?v=' + CACHE_VERSION,
   './js/core/config.js?v=' + CACHE_VERSION,
   './js/core/helpers.js?v=' + CACHE_VERSION,
   './js/utils/storage.js?v=' + CACHE_VERSION,

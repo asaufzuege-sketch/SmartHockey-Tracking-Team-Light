@@ -1830,7 +1830,8 @@ App.goalMap = {
   // Goal Map nach Export leeren (aufgerufen von App.seasonMap.exportFromGoalMap)
   clearAfterExport() {
     const teamId = App.helpers.getCurrentTeamId();
-    this.adjustOpponentShots(-this.countTrackedOpponentGoalMarkers(document.querySelector("#torbildPage")));
+    // Gegnerschüsse im Game Center NICHT verändern: Sie gehören zum Spiel und werden
+    // beim Export Game Center -> Season noch gebraucht (wie in Inline).
     document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());
     document.querySelectorAll("#torbildPage .time-btn").forEach(btn => btn.textContent = "0");
     AppStorage.removeItem(`timeData_${teamId}`);

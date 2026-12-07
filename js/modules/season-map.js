@@ -914,6 +914,8 @@ App.seasonMap = {
     if (AppStorage.getItem(gmExportFlagKey) === "1") {
       if (!confirm("⚠️ Dieses Spiel wurde bereits in die Season Map exportiert. Nochmals exportieren? Die Daten würden doppelt gezählt.")) return;
     } else if (!confirm("In Season Map exportieren?")) return;
+    // Goal-Map-Stand für das Spiel-Archiv sichern (falls die Goal Map gleich geleert wird)
+    App.gameArchive?.captureGoalMapSnapshot();
     
     // ACCUMULATE mode: Append Goal Map data to the existing Season Map data until reset()
     const boxes = Array.from(document.querySelectorAll(App.selectors.torbildBoxes));
