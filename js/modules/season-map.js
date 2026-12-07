@@ -911,8 +911,7 @@ App.seasonMap = {
   exportFromGoalMap() {
     if (!confirm("In Season Map exportieren?")) return;
     
-    // OVERWRITE mode: Read markers from Goal Map and replace Season Map data completely
-    // This ensures no duplication and clean state for each export
+    // ACCUMULATE mode: Append Goal Map data to the existing Season Map data until reset()
     const boxes = Array.from(document.querySelectorAll(App.selectors.torbildBoxes));
     const allMarkers = boxes.map(box => {
       const markers = [];
@@ -943,12 +942,26 @@ App.seasonMap = {
       return markers;
     });
     
-    // OVERWRITE: Replace existing data completely
     const teamId = App.helpers.getCurrentTeamId();
-    AppStorage.setItem(`seasonMapMarkers_${teamId}`, JSON.stringify(allMarkers));
     
-    // Time data: OVERWRITE with current game data
-    const newTimeData = App.helpers.safeJSONParse(`timeDataWithPlayers_${teamId}`, {});
+    // ACCUMULATE: Append new markers to existing Season Map markers (per box)
+    const existingMarkers = App.helpers.safeJSONParse(`seasonMapMarkers_${teamId}`, null);
+    const mergedMarkers = Array.isArray(existingMarkers) ? existingMarkers : [];
+    allMarkers.forEach((newMarkersForBox, boxIndex) => {
+      const existingForBox = Array.isArray(mergedMarkers[boxIndex]) ? mergedMarkers[boxIndex] : [];
+      mergedMarkers[boxIndex] = [...existingForBox, ...newMarkersForBox];
+    });
+    AppStorage.setItem(`seasonMapMarkers_${teamId}`, JSON.stringify(mergedMarkers));
+    
+    // ACCUMULATE: Add current game time data to existing season time data
+    const gameTimeData = App.helpers.safeJSONParse(`timeDataWithPlayers_${teamId}`, {});
+    const newTimeData = App.helpers.safeJSONParse(`seasonMapTimeDataWithPlayers_${teamId}`, {});
+    Object.entries(gameTimeData).forEach(([key, playerData]) => {
+      if (!newTimeData[key]) newTimeData[key] = {};
+      Object.entries(playerData || {}).forEach(([playerName, value]) => {
+        newTimeData[key][playerName] = Number(newTimeData[key][playerName] || 0) + Number(value || 0);
+      });
+    });
     AppStorage.setItem(`seasonMapTimeDataWithPlayers_${teamId}`, JSON.stringify(newTimeData));
     
     // Flache Zeitdaten für Momentum-Graph
@@ -971,12 +984,20 @@ App.seasonMap = {
     // Speichere für Momentum-Graph
     AppStorage.setItem(`seasonMapTimeData_${teamId}`, JSON.stringify(momentumData));
     
+    if (typeof App.goalMap?.readTimeTrackingFromBox === 'function') {
+      AppStorage.setItem(`timeData_${teamId}`, JSON.stringify(App.goalMap.readTimeTrackingFromBox()));
+    }
+    
     const keep = confirm("Game exported to Season Map. Keep data in Goal Map? (OK = Yes)");
     if (!keep) {
-      document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());
-      document.querySelectorAll("#torbildPage .time-btn").forEach(btn => btn.textContent = "0");
-      AppStorage.removeItem(`timeData_${teamId}`);
-      AppStorage.removeItem(`timeDataWithPlayers_${teamId}`);
+      if (typeof App.goalMap?.clearAfterExport === 'function') {
+        App.goalMap.clearAfterExport();
+      } else {
+        document.querySelectorAll("#torbildPage .marker-dot").forEach(d => d.remove());
+        document.querySelectorAll("#torbildPage .time-btn").forEach(btn => btn.textContent = "0");
+        AppStorage.removeItem(`timeData_${teamId}`);
+        AppStorage.removeItem(`timeDataWithPlayers_${teamId}`);
+      }
     }
     
     // Show the season map page
