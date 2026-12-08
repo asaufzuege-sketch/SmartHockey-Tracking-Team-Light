@@ -162,7 +162,7 @@ ________________________________________
 
 👥 Eiszeit
 • Name tippen: Timer Start/Stop, laufend = grün
-• **Gelber Balken**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
+• **Hellgrüne Markierung**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
 • Zeit tippen: +10 s
 • Zeit doppeltippen: –10 s
 • Zeitfarbe: grün = obere Hälfte (meiste Eiszeit), rot = untere Hälfte
@@ -450,7 +450,7 @@ ________________________________________
 
 👥 Ice time
 • Tap name: timer start/stop, running = green
-• **Yellow bar**: last 5 stopped players (last line); disappears on start
+• **Light green mark**: last 5 stopped players (last line); disappears on start
 • Tap time: +10 s
 • Double tap time: –10 s
 • Time colour: green = upper half (most ice time), red = lower half
@@ -738,7 +738,7 @@ ________________________________________
 
 👥 Время на льду
 • Нажать на имя: таймер старт/стоп, активный = зелёный
-• **Жёлтая полоса**: последние 5 остановленных игроков (последнее звено); исчезает при старте
+• **Светло-зелёная отметка**: последние 5 остановленных игроков (последнее звено); исчезает при старте
 • Нажать на время: +10 с
 • Двойное нажатие на время: –10 с
 • Цвет времени: зелёный = верхняя половина (больше всего времени), красный = нижняя половина
@@ -1026,7 +1026,7 @@ ________________________________________
 
 👥 Istid
 • Tryck på namnet: timer start/stopp, igång = grön
-• **Gul stapel**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
+• **Ljusgrön markering**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
 • Tryck på tiden: +10 s
 • Dubbeltryck på tiden: –10 s
 • Tidsfärg: grön = övre halvan (mest istid), röd = nedre halvan
@@ -1314,7 +1314,7 @@ ________________________________________
 
 👥 Peliaika
 • Napauta nimeä: ajastin käyntiin/seis, käynnissä = vihreä
-• **Keltainen palkki**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
+• **Vaaleanvihreä merkintä**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
 • Napauta aikaa: +10 s
 • Kaksoisnapauta aikaa: –10 s
 • Ajan väri: vihreä = yläpuolisko (eniten peliaikaa), punainen = alapuolisko
@@ -1602,7 +1602,7 @@ ________________________________________
 
 👥 Temps de glace
 • Toucher le nom : chrono démarrer/arrêter, en cours = vert
-• **Barre jaune** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
+• **Marque vert clair** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
 • Toucher le temps : +10 s
 • Double toucher le temps : –10 s
 • Couleur du temps : vert = moitié supérieure (le plus de temps), rouge = moitié inférieure
@@ -2208,7 +2208,7 @@ ________________________________________
 
 👥 Eiszeit
 • Name tippen: Timer Start/Stop, laufend = grün
-• **Gelber Balken**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
+• **Hellgrüne Markierung**: letzte 5 gestoppte Spieler (letzte Linie); verschwindet beim Start
 • Zeit tippen: +10 s
 • Zeit doppeltippen: –10 s
 • Zeitfarbe: grün = obere Hälfte (meiste Eiszeit), rot = untere Hälfte
@@ -2248,7 +2248,7 @@ ________________________________________
 
 👥 Ice time
 • Tap name: timer start/stop, running = green
-• **Yellow bar**: last 5 stopped players (last line); disappears on start
+• **Light green mark**: last 5 stopped players (last line); disappears on start
 • Tap time: +10 s
 • Double tap time: –10 s
 • Time colour: green = upper half (most ice time), red = lower half
@@ -2288,7 +2288,7 @@ ________________________________________
 
 👥 Время на льду
 • Нажать на имя: таймер старт/стоп, активный = зелёный
-• **Жёлтая полоса**: последние 5 остановленных игроков (последнее звено); исчезает при старте
+• **Светло-зелёная отметка**: последние 5 остановленных игроков (последнее звено); исчезает при старте
 • Нажать на время: +10 с
 • Двойное нажатие на время: –10 с
 • Цвет времени: зелёный = верхняя половина (больше всего времени), красный = нижняя половина
@@ -2328,7 +2328,7 @@ ________________________________________
 
 👥 Istid
 • Tryck på namnet: timer start/stopp, igång = grön
-• **Gul stapel**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
+• **Ljusgrön markering**: de 5 senast stoppade spelarna (senaste kedjan); försvinner vid start
 • Tryck på tiden: +10 s
 • Dubbeltryck på tiden: –10 s
 • Tidsfärg: grön = övre halvan (mest istid), röd = nedre halvan
@@ -2368,7 +2368,7 @@ ________________________________________
 
 👥 Peliaika
 • Napauta nimeä: ajastin käyntiin/seis, käynnissä = vihreä
-• **Keltainen palkki**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
+• **Vaaleanvihreä merkintä**: 5 viimeksi pysäytettyä pelaajaa (viimeisin ketju); katoaa käynnistettäessä
 • Napauta aikaa: +10 s
 • Kaksoisnapauta aikaa: –10 s
 • Ajan väri: vihreä = yläpuolisko (eniten peliaikaa), punainen = alapuolisko
@@ -2408,7 +2408,7 @@ ________________________________________
 
 👥 Temps de glace
 • Toucher le nom : chrono démarrer/arrêter, en cours = vert
-• **Barre jaune** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
+• **Marque vert clair** : les 5 derniers joueurs arrêtés (dernière ligne) ; disparaît au démarrage
 • Toucher le temps : +10 s
 • Double toucher le temps : –10 s
 • Couleur du temps : vert = moitié supérieure (le plus de temps), rouge = moitié inférieure
