@@ -148,3 +148,18 @@
   background: #eaeaea;
   color: #000;
 }
+
+/* Game Center: Auf Handys (hochkant) Buttons umbrechen statt zusammendrücken,
+   damit alle Buttons lesbar und sichtbar sind */
+@media (max-width: 600px) {
+  #statsPage .top-bar {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    justify-content: center !important;
+    row-gap: 6px !important;
+  }
+  #statsPage .top-bar .top-btn,
+  #statsPage .top-bar #themeToggleBtn {
+    flex: 0 0 auto !important;
+  }
+}
