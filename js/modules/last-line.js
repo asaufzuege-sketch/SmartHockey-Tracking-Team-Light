@@ -66,8 +66,8 @@ App.lastLine = {
     style.id = "lastLineStyles";
     style.textContent = `
       tr.last-line-player > td:nth-child(2) {
-        box-shadow: inset 6px 0 0 #ffc107;
-        background-color: rgba(255, 193, 7, 0.22);
+        box-shadow: inset 6px 0 0 #2ecc71;
+        background-color: rgba(46, 204, 113, 0.25);
       }
     `;
     document.head.appendChild(style);
