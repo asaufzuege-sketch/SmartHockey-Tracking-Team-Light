@@ -131,14 +131,12 @@ App.gameArchive = {
       const stats = JSON.parse(g.game?.statsData || "{}");
       Object.values(stats).forEach(s => { goalsFor += Number(s?.Goals || 0); });
     } catch (e) {}
+    // Gegentore dieses Spiels: Punkte im roten Tor der Goal Map
+    // (goalMapData ist über mehrere Spiele kumulativ und daher nicht geeignet)
     let goalsAgainst = 0;
     try {
-      const gmData = JSON.parse(g.goalMap?.goalMapData || "{}");
-      Object.values(gmData).forEach(events => {
-        (events || []).forEach(ev => {
-          if (ev && ev.eventType === "goal" && ev.workflowType === "conceded") goalsAgainst += 1;
-        });
-      });
+      const markers = JSON.parse(g.goalMap?.goalMapMarkers || "[]");
+      if (Array.isArray(markers) && Array.isArray(markers[2])) goalsAgainst = markers[2].length;
     } catch (e) {}
     const d = new Date(g.date || Date.now());
     const pad = n => String(n).padStart(2, "0");
