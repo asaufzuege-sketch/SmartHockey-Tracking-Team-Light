@@ -36,7 +36,8 @@ function waitForCSSLoad() {
 // Haupt-App Initialisierung
 // Wait for both DOM content and CSS to be fully loaded to prevent timing issues
 async function restoreFromIndexedDBIfNeeded() {
-  const hasData = Object.keys(localStorage).some(k => k.startsWith('sLight_'));
+  // Only real app data counts (the migration flag and settings are written on every start)
+  const hasData = Object.keys(localStorage).some(k => k.startsWith('sLight_') && /^(team\d+$|playerSelectionData_|seasonData_|gameArchive_|goalValueData_|seasonMapMarkers_)/.test(k.slice(7)));
   if (hasData) return;
   if (typeof IDBBackup === 'undefined') return;
   try {
@@ -75,6 +76,12 @@ async function initializeApp() {
   // 3. Backup-System: If localStorage is empty, restore from IndexedDB backup
   await restoreFromIndexedDBIfNeeded();
 
+  // 3b. No data on this device (e.g. browser data cleared): offer to load the latest backup file
+  if (typeof FileBackup !== 'undefined') {
+    const recovery = await FileBackup.startupCheck();
+    if (recovery === 'restored') return; // page reloads with the restored data
+  }
+
   // 4. Team Selection initialisieren (MUSS VOR storage.load() sein!)
   App.teamSelection.init();
   
@@ -111,6 +118,9 @@ async function initializeApp() {
 
   // Start automatic IndexedDB backup (30s interval + visibility/unload hooks)
   AppStorage.startAutoBackup();
+
+  // Automatic backup files in the Download folder (after exports, before resets, roster changes)
+  if (typeof FileBackup !== 'undefined') setTimeout(() => FileBackup.attach(), 0);
 
   // Check if this load follows a data restore
   if (sessionStorage.getItem('smarthockey_restored')) {

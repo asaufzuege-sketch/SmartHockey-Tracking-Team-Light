@@ -1,5 +1,5 @@
 // KRITISCH: Feste Version, die bei JEDER Änderung erhöht werden muss!
-const CACHE_VERSION = 'v3.6.7';
+const CACHE_VERSION = 'v3.6.8';
 const CACHE_NAME = 'smarthockey-' + CACHE_VERSION;
 const IMAGE_FILE_PATTERN = /\.(png|jpg|jpeg|svg|webp)$/i;
 
@@ -15,6 +15,7 @@ const urlsToCache = [
   './js/core/config.js?v=' + CACHE_VERSION,
   './js/core/helpers.js?v=' + CACHE_VERSION,
   './js/utils/storage.js?v=' + CACHE_VERSION,
+  './js/utils/file-backup.js?v=' + CACHE_VERSION,
   './js/utils/marker-handler.js?v=' + CACHE_VERSION,
   './js/modules/team-selection.js?v=' + CACHE_VERSION,
   './js/modules/player-selection.js?v=' + CACHE_VERSION,
