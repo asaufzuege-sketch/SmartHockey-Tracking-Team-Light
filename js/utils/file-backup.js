@@ -62,7 +62,7 @@ const FileBackup = (function () {
       otherApp: 'Diese Datei ist ein Backup einer anderen App. Bitte ein Backup von {app} wählen.',
       fail: 'Die Wiederherstellung ist fehlgeschlagen. Es wurden keine Daten verändert. Fehler: ',
       restored: '✅ Daten wiederhergestellt',
-      setupTitle: 'Automatisches Backup einrichten', setupText: 'Wähle einmal, wo die Backup-Datei gespeichert wird – am besten im Ordner „Download“. Danach überschreibt die App diese eine Datei automatisch mit dem neuesten Stand.', setupChoose: '📁 Speicherort wählen', setupLater: 'Später', updated: '💾 Backup aktualisiert',
+      setupTitle: 'Automatisches Backup einrichten', setupText: 'Wähle einmal, wo die Backup-Datei gespeichert wird – am besten im Ordner „Download“. Danach überschreibt die App diese eine Datei automatisch mit dem neuesten Stand.', setupHint: 'Tipp: Im Ordner „Download“ über „Neuer Ordner“ einen Ordner „SmartHockeyBackUp“ anlegen und die Datei dort speichern.', setupChoose: '📁 Speicherort wählen', setupLater: 'Später', updated: '💾 Backup aktualisiert',
       saved: '💾 Backup gespeichert (Ordner Download)'
     },
     en: {
@@ -85,7 +85,7 @@ const FileBackup = (function () {
       otherApp: 'This file is a backup of another app. Please choose a backup of {app}.',
       fail: 'Restoring failed. No data was changed. Error: ',
       restored: '✅ Data restored',
-      setupTitle: 'Set up automatic backup', setupText: 'Choose once where the backup file is saved – ideally the “Download” folder. After that, the app automatically overwrites this one file with the latest data.', setupChoose: '📁 Choose location', setupLater: 'Later', updated: '💾 Backup updated',
+      setupTitle: 'Set up automatic backup', setupText: 'Choose once where the backup file is saved – ideally the “Download” folder. After that, the app automatically overwrites this one file with the latest data.', setupHint: 'Tip: in the “Download” folder, use “New folder” to create a folder “SmartHockeyBackUp” and save the file there.', setupChoose: '📁 Choose location', setupLater: 'Later', updated: '💾 Backup updated',
       saved: '💾 Backup saved (Download folder)'
     },
     fr: {
@@ -108,7 +108,7 @@ const FileBackup = (function () {
       otherApp: 'Ce fichier est la sauvegarde d’une autre app. Choisissez une sauvegarde de {app}.',
       fail: 'La restauration a échoué. Aucune donnée n’a été modifiée. Erreur : ',
       restored: '✅ Données restaurées',
-      setupTitle: 'Configurer la sauvegarde automatique', setupText: 'Choisissez une fois où le fichier de sauvegarde est enregistré – idéalement dans le dossier « Download ». Ensuite, l’app remplace automatiquement ce fichier unique par les données les plus récentes.', setupChoose: '📁 Choisir l’emplacement', setupLater: 'Plus tard', updated: '💾 Sauvegarde mise à jour',
+      setupTitle: 'Configurer la sauvegarde automatique', setupText: 'Choisissez une fois où le fichier de sauvegarde est enregistré – idéalement dans le dossier « Download ». Ensuite, l’app remplace automatiquement ce fichier unique par les données les plus récentes.', setupHint: 'Astuce : dans le dossier « Download », créez avec « Nouveau dossier » un dossier « SmartHockeyBackUp » et enregistrez-y le fichier.', setupChoose: '📁 Choisir l’emplacement', setupLater: 'Plus tard', updated: '💾 Sauvegarde mise à jour',
       saved: '💾 Sauvegarde enregistrée (dossier Download)'
     },
     ru: {
@@ -131,7 +131,7 @@ const FileBackup = (function () {
       otherApp: 'Это копия другого приложения. Выберите копию {app}.',
       fail: 'Восстановление не удалось. Данные не изменены. Ошибка: ',
       restored: '✅ Данные восстановлены',
-      setupTitle: 'Настроить автоматическое резервное копирование', setupText: 'Один раз выберите, где сохранять файл резервной копии – лучше всего в папке «Download». После этого приложение автоматически перезаписывает этот один файл актуальными данными.', setupChoose: '📁 Выбрать место', setupLater: 'Позже', updated: '💾 Копия обновлена',
+      setupTitle: 'Настроить автоматическое резервное копирование', setupText: 'Один раз выберите, где сохранять файл резервной копии – лучше всего в папке «Download». После этого приложение автоматически перезаписывает этот один файл актуальными данными.', setupHint: 'Совет: в папке «Download» создайте через «Новая папка» папку «SmartHockeyBackUp» и сохраните файл в ней.', setupChoose: '📁 Выбрать место', setupLater: 'Позже', updated: '💾 Копия обновлена',
       saved: '💾 Копия сохранена (папка Download)'
     },
     sv: {
@@ -154,7 +154,7 @@ const FileBackup = (function () {
       otherApp: 'Filen är en säkerhetskopia från en annan app. Välj en kopia från {app}.',
       fail: 'Återställningen misslyckades. Inga data ändrades. Fel: ',
       restored: '✅ Data återställda',
-      setupTitle: 'Ställ in automatisk säkerhetskopia', setupText: 'Välj en gång var säkerhetskopian ska sparas – helst i mappen ”Download”. Därefter skriver appen automatiskt över just den filen med de senaste uppgifterna.', setupChoose: '📁 Välj plats', setupLater: 'Senare', updated: '💾 Säkerhetskopia uppdaterad',
+      setupTitle: 'Ställ in automatisk säkerhetskopia', setupText: 'Välj en gång var säkerhetskopian ska sparas – helst i mappen ”Download”. Därefter skriver appen automatiskt över just den filen med de senaste uppgifterna.', setupHint: 'Tips: skapa i mappen ”Download” en ny mapp ”SmartHockeyBackUp” via ”Ny mapp” och spara filen där.', setupChoose: '📁 Välj plats', setupLater: 'Senare', updated: '💾 Säkerhetskopia uppdaterad',
       saved: '💾 Säkerhetskopia sparad (mappen Download)'
     },
     fi: {
@@ -177,7 +177,7 @@ const FileBackup = (function () {
       otherApp: 'Tiedosto on toisen sovelluksen varmuuskopio. Valitse {app}-varmuuskopio.',
       fail: 'Palautus epäonnistui. Tietoja ei muutettu. Virhe: ',
       restored: '✅ Tiedot palautettu',
-      setupTitle: 'Ota automaattinen varmuuskopio käyttöön', setupText: 'Valitse kerran, minne varmuuskopiotiedosto tallennetaan – mieluiten kansioon ”Download”. Sen jälkeen sovellus korvaa automaattisesti tämän yhden tiedoston uusimmilla tiedoilla.', setupChoose: '📁 Valitse sijainti', setupLater: 'Myöhemmin', updated: '💾 Varmuuskopio päivitetty',
+      setupTitle: 'Ota automaattinen varmuuskopio käyttöön', setupText: 'Valitse kerran, minne varmuuskopiotiedosto tallennetaan – mieluiten kansioon ”Download”. Sen jälkeen sovellus korvaa automaattisesti tämän yhden tiedoston uusimmilla tiedoilla.', setupHint: 'Vinkki: luo kansioon ”Download” kohdasta ”Uusi kansio” kansio ”SmartHockeyBackUp” ja tallenna tiedosto sinne.', setupChoose: '📁 Valitse sijainti', setupLater: 'Myöhemmin', updated: '💾 Varmuuskopio päivitetty',
       saved: '💾 Varmuuskopio tallennettu (kansio Download)'
     }
   };
@@ -355,6 +355,7 @@ const FileBackup = (function () {
       const box = el('div', 'background:#fff;color:#0f172a;border-radius:16px;max-width:440px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;');
       box.appendChild(el('h2', 'margin:0 0 10px;font-size:20px;color:#0f172a;', esc(t('setupTitle'))));
       box.appendChild(el('p', 'margin:0 0 8px;', esc(t('setupText'))));
+      box.appendChild(el('p', 'margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e3a8a;font-size:14px;', '📁 ' + esc(t('setupHint'))));
       box.appendChild(el('p', 'margin:0 0 4px;color:#475569;font-size:14px;word-break:break-all;', '📄 ' + esc(fixedName)));
       const choose = el('button', PRIMARY, esc(t('setupChoose'))); choose.type = 'button'; choose.id = 'fileBackupSetupChoose';
       const later = el('button', SECOND, esc(t('setupLater'))); later.type = 'button'; later.id = 'fileBackupSetupLater';
@@ -431,7 +432,7 @@ const FileBackup = (function () {
       if (reason !== 'manual') {
         why = await writeFixedFile(blob, fixedName);
         if (!why) {
-          toast(t('updated'));
+          // overwritten silently in the background – no message during the game
           logEvent(reason + ' -> overwritten');
           console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
           return;
