@@ -6,10 +6,11 @@
 // "Download" folder automatically, and offers to load it when the app starts
 // without data.
 //
-// Automatic backup file is written
-//   - after Export Season / Export Season Map (season data grew),
+// Automatic backup is written ONLY at these moments (never during the game):
+//   - after Export Season / Export Season Map,
 //   - right before every Reset,
-//   - when teams, players or line-ups changed and the user moves to another page.
+//   - when leaving player or team selection after changes.
+// Where possible ONE file is overwritten (chosen once by the user).
 // It never writes a file right after the season data was reset (shrunk to less
 // than half), so the newest file in Download is always the complete season.
 // The file holds every key of this app 1:1, so a restore is exact.
@@ -279,7 +280,15 @@ const FileBackup = (function () {
   const CAN_PICK_SAVE = typeof window.showSaveFilePicker === 'function';
   const CAN_PICK_OPEN = typeof window.showOpenFilePicker === 'function';
   const HANDLE_DB = 'SmartHockeyFileBackup';
-  const DECLINED_FLAG = 'shFileBackupSetupDeclined_' + PREFIX;
+  const LOG_KEY = 'shFileBackupLog_' + PREFIX;
+  // Short history of backup results (for support): FileBackup.log()
+  function logEvent(msg) {
+    try {
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      a.push(new Date().toISOString().slice(0, 19) + ' ' + msg);
+      localStorage.setItem(LOG_KEY, JSON.stringify(a.slice(-20)));
+    } catch (e) {}
+  }
   const FILE_TYPES = [{ description: 'SmartHockey Backup', accept: { 'application/gzip': ['.gz'], 'application/json': ['.json'] } }];
 
   function handleStore(mode, fn) {
@@ -309,30 +318,38 @@ const FileBackup = (function () {
     } catch (e) { return false; }
   }
 
-  // Overwrites the file and reads it back to make sure it is complete.
+  // Overwrites the file. Returns '' on success, otherwise a short reason.
+  // Android may report the new size with a delay, so a size check that does not
+  // match right away is retried before it counts as a failure.
   async function writeToHandle(h, blob) {
-    if (!(await hasWritePermission(h, true))) return false;
+    if (!(await hasWritePermission(h, true))) return 'permission';
+    let step = 'open';
     try {
       const w = await h.createWritable();
+      step = 'write';
       await w.write(blob);
+      step = 'close';
       await w.close();
-      const f = await h.getFile();
-      if (f.size !== blob.size) return false;
-      const a = new Uint8Array(await f.slice(0, 64).arrayBuffer());
-      const b = new Uint8Array(await blob.slice(0, 64).arrayBuffer());
-      return a.every((x, i) => x === b[i]);
     } catch (e) {
-      console.warn('[FileBackup] overwrite failed', e);
-      return false;
+      console.warn('[FileBackup] overwrite failed at', step, e);
+      return (e && e.name ? e.name : 'Error') + '@' + step;
     }
+    for (let i = 0; i < 4; i++) {
+      try {
+        const f = await h.getFile();
+        if (f.size === blob.size) return '';
+      } catch (e) { /* reading back is not possible everywhere */ break; }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    // close() succeeded: the system accepted the data. Note it, but do not
+    // create an extra file because of a delayed size report.
+    logEvent('verify-pending');
+    return '';
   }
 
   // Explains once why a save location is needed, then opens the system dialog.
   function askLocation(fixedName) {
     return new Promise(resolve => {
-      let declined = false;
-      try { declined = sessionStorage.getItem(DECLINED_FLAG) === '1'; } catch (e) {}
-      if (declined) return resolve(null);
       const overlay = el('div', 'position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:16px;');
       overlay.id = 'fileBackupSetup';
       const box = el('div', 'background:#fff;color:#0f172a;border-radius:16px;max-width:440px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;');
@@ -354,24 +371,28 @@ const FileBackup = (function () {
         }
       });
       later.addEventListener('click', () => {
-        try { sessionStorage.setItem(DECLINED_FLAG, '1'); } catch (e) {}
         overlay.remove();
         resolve(null);
       });
     });
   }
 
-  // true = the one backup file was overwritten
+  // '' = the one backup file was overwritten, otherwise the reason it was not
   async function writeFixedFile(blob, fixedName) {
-    if (!CAN_PICK_SAVE) return false;
+    if (!CAN_PICK_SAVE) return 'no-api';
     let h = await loadHandle();
-    if (h && (await writeToHandle(h, blob))) return true;
-    if (h) await clearHandle(); // file moved/deleted or no permission: choose again
+    if (h) {
+      const r = await writeToHandle(h, blob);
+      if (!r) return '';
+      logEvent('stored file failed: ' + r);
+      await clearHandle(); // file moved/deleted or no permission: choose it again
+    }
     h = await askLocation(fixedName);
-    if (!h) return false;
-    if (!(await writeToHandle(h, blob))) return false;
+    if (!h) return 'later';
+    const r2 = await writeToHandle(h, blob);
+    if (r2) return r2;
     await saveHandle(h);
-    return true;
+    return '';
   }
 
   function makeBlob(json) {
@@ -406,14 +427,20 @@ const FileBackup = (function () {
       const ext = gz ? '.json.gz' : '.json';
       const fixedName = `${APP.file}_Backup${ext}`;
       const datedName = `${APP.file}_Backup_${stamp(now)}${ext}`;
-      if (reason !== 'manual' && (await writeFixedFile(blob, fixedName))) {
-        toast(t('updated'));
-        console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
-        return;
+      let why = 'manual';
+      if (reason !== 'manual') {
+        why = await writeFixedFile(blob, fixedName);
+        if (!why) {
+          toast(t('updated'));
+          logEvent(reason + ' -> overwritten');
+          console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
+          return;
+        }
       }
       saveBlob(blob, datedName);
-      toast(t('saved'));
-      console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${datedName}`);
+      toast(why === 'manual' || why === 'later' || why === 'no-api' ? t('saved') : t('saved') + ' · ' + why);
+      logEvent(reason + ' -> new file (' + why + ')');
+      console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${datedName} (${why})`);
     }).catch(e => console.warn('[FileBackup] backup failed', e));
     if (typeof IDBBackup !== 'undefined' && IDBBackup.saveFullBackup) {
       try { Promise.resolve(IDBBackup.saveFullBackup()).catch(() => {}); } catch (e) {}
@@ -426,7 +453,9 @@ const FileBackup = (function () {
   // the data stopped changing, so one export gives one file.
   let pending = null;
 
-  // kind: 'click' (season data only), 'page' (season + roster), 'reset' (before a reset)
+  // kind 'export': after an Export button (season data only, written once it stopped changing)
+  // kind 'roster': leaving player or team selection (season + roster)
+  // kind 'reset' : right before a reset
   function check(kind) {
     try {
       if (!hasUserData()) return false;
@@ -439,10 +468,10 @@ const FileBackup = (function () {
         if (!sChanged && !rChanged) return false;
         return download('before-reset');
       }
-      if (kind === 'click') {
+      if (kind === 'export') {
         if (!sChanged) return false;
-        if (m && m.s && s.len < m.s.len * SHRINK) { pending = null; writeMeta(s, m.r || r); return false; } // season was reset – keep the full file as the newest one
-        if (pending !== s.h) { pending = s.h; return false; } // still changing – wait for the next tap
+        if (m && m.s && s.len < m.s.len * SHRINK) { pending = null; writeMeta(s, m.r || r); return false; } // season was reset – keep the full file
+        if (pending !== s.h) { pending = s.h; return false; } // export dialogs still running – wait for the next tap
         return download('season');
       }
       if (!sChanged && !rChanged) return false;
@@ -708,13 +737,40 @@ const FileBackup = (function () {
       if (b) check('reset');
     }, true);
 
-    // After any tap: if season data grew (Export Season / Season Map), save it.
-    document.addEventListener('click', () => { setTimeout(() => check('click'), 700); }, true);
+    // After Export Season / Export Season Map: the following taps check whether the
+    // season data changed and write ONE backup once the export dialogs are done.
+    // Nothing is checked during the game.
+    let armedUntil = 0;
+    document.addEventListener('click', ev => {
+      const b = ev.target && ev.target.closest && ev.target.closest('[id^="export"],[id^="Export"]');
+      if (b) { armedUntil = Date.now() + 3 * 60 * 1000; pending = null; }
+      if (Date.now() < armedUntil) {
+        setTimeout(() => {
+          check('export');
+          // export dialogs still running: keep watching until everything is saved
+          if (pending !== null) armedUntil = Math.max(armedUntil, Date.now() + 3 * 60 * 1000);
+        }, 700);
+      }
+    }, true);
 
-    // Leaving a page: also catches changes to teams, players and line-ups.
+    // Leaving player selection or team selection: save changes to teams and players.
+    // Only changes made while the user was on that page count.
+    const ROSTER_PAGES = ['selection', 'teamSelection'];
+    let lastPage = null;
+    try { lastPage = localStorage.getItem(PREFIX + 'currentPage'); } catch (e) {}
+    let rosterOnEnter = null;
+    setTimeout(() => { rosterOnEnter = snap(ROSTER_RE).h; }, 300);
     if (typeof App !== 'undefined' && typeof App.showPage === 'function' && !App.showPage._fileBackup) {
       const orig = App.showPage;
-      const wrapped = function () { check('page'); return orig.apply(this, arguments); };
+      const wrapped = function (page) {
+        const changedPage = page !== lastPage;
+        if (changedPage && ROSTER_PAGES.indexOf(lastPage) !== -1 && snap(ROSTER_RE).h !== rosterOnEnter) check('roster');
+        lastPage = page;
+        const out = orig.apply(this, arguments);
+        // reference state is taken after the page has been built (it may save while building)
+        if (changedPage && ROSTER_PAGES.indexOf(page) !== -1) setTimeout(() => { rosterOnEnter = snap(ROSTER_RE).h; }, 300);
+        return out;
+      };
       wrapped._fileBackup = true;
       App.showPage = wrapped;
     }
@@ -728,5 +784,5 @@ const FileBackup = (function () {
     if (up) up.addEventListener('click', ev => { ev.stopImmediatePropagation(); ev.preventDefault(); showRecoveryDialog('manual'); }, true);
   }
 
-  return { startupCheck, attach, download, check, restoreDialog: () => showRecoveryDialog('manual'), parseBackup, applyBackup, collectAll, _snap: snap, _SEASON_RE: SEASON_RE, _ROSTER_RE: ROSTER_RE, PREFIX, APP };
+  return { log: () => { try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { return []; } }, startupCheck, attach, download, check, restoreDialog: () => showRecoveryDialog('manual'), parseBackup, applyBackup, collectAll, _snap: snap, _SEASON_RE: SEASON_RE, _ROSTER_RE: ROSTER_RE, PREFIX, APP };
 })();
