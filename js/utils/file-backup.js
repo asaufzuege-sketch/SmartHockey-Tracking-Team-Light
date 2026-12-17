@@ -51,7 +51,7 @@ const FileBackup = (function () {
         'Die App speichert alle Daten – Teams, Spielerliste, Line-ups, Season, Goal Map, Season Map und Goal Value – nur auf diesem Gerät im Speicher von Chrome.',
         'Wurden in Chrome die Browserdaten gelöscht (z. B. „Cookies und Websitedaten“) oder wurde der Speicher der App geleert, sind diese Daten auf dem Gerät gelöscht worden.',
         'Damit nichts verloren geht, legt die App automatisch eine Backup-Datei im Ordner „Download“ ab: nach jedem Export Season und Export Season Map, vor jedem Reset und nach Änderungen an Teams und Spielern. Diese Dateien bleiben beim Löschen der Browserdaten erhalten.',
-        'Tippe auf „Backup laden“ und wähle die neueste Datei „{file}_Backup_…“. Alle Daten werden exakt so wiederhergestellt, wie sie beim Backup waren.'
+        'Tippe auf „Backup laden“ und wähle die neueste Datei „{file}_Backup…“. Alle Daten werden exakt so wiederhergestellt, wie sie beim Backup waren.'
       ],
       sumTitle: 'Backup wiederherstellen?',
       from: 'Backup vom', teams: 'Teams', players: 'Spieler', games: 'gespeicherte Spiele', entries: 'Einträge',
@@ -61,6 +61,7 @@ const FileBackup = (function () {
       otherApp: 'Diese Datei ist ein Backup einer anderen App. Bitte ein Backup von {app} wählen.',
       fail: 'Die Wiederherstellung ist fehlgeschlagen. Es wurden keine Daten verändert. Fehler: ',
       restored: '✅ Daten wiederhergestellt',
+      setupTitle: 'Automatisches Backup einrichten', setupText: 'Wähle einmal, wo die Backup-Datei gespeichert wird – am besten im Ordner „Download“. Danach überschreibt die App diese eine Datei automatisch mit dem neuesten Stand.', setupChoose: '📁 Speicherort wählen', setupLater: 'Später', updated: '💾 Backup aktualisiert',
       saved: '💾 Backup gespeichert (Ordner Download)'
     },
     en: {
@@ -73,7 +74,7 @@ const FileBackup = (function () {
         'The app stores all data – teams, player list, line-ups, season, Goal Map, Season Map and Goal Value – only on this device, in Chrome’s storage.',
         'If Chrome’s browsing data was cleared (e.g. “Cookies and site data”) or the app’s storage was cleared, this data was deleted from the device.',
         'So that nothing gets lost, the app automatically saves a backup file to the “Download” folder: after every Export Season and Export Season Map, before every reset and after changes to teams and players. These files survive clearing the browsing data.',
-        'Tap “Load backup” and choose the newest file “{file}_Backup_…”. All data is restored exactly as it was when the backup was made.'
+        'Tap “Load backup” and choose the newest file “{file}_Backup…”. All data is restored exactly as it was when the backup was made.'
       ],
       sumTitle: 'Restore this backup?',
       from: 'Backup from', teams: 'teams', players: 'players', games: 'saved games', entries: 'entries',
@@ -83,6 +84,7 @@ const FileBackup = (function () {
       otherApp: 'This file is a backup of another app. Please choose a backup of {app}.',
       fail: 'Restoring failed. No data was changed. Error: ',
       restored: '✅ Data restored',
+      setupTitle: 'Set up automatic backup', setupText: 'Choose once where the backup file is saved – ideally the “Download” folder. After that, the app automatically overwrites this one file with the latest data.', setupChoose: '📁 Choose location', setupLater: 'Later', updated: '💾 Backup updated',
       saved: '💾 Backup saved (Download folder)'
     },
     fr: {
@@ -95,7 +97,7 @@ const FileBackup = (function () {
         'L’app enregistre toutes les données – équipes, liste des joueurs, line-ups, saison, Goal Map, Season Map et Goal Value – uniquement sur cet appareil, dans le stockage de Chrome.',
         'Si les données de navigation de Chrome ont été effacées (p. ex. « Cookies et données de sites ») ou si le stockage de l’app a été vidé, ces données ont été supprimées de l’appareil.',
         'Pour que rien ne se perde, l’app enregistre automatiquement un fichier de sauvegarde dans le dossier « Download » : après chaque Export Season et Export Season Map, avant chaque réinitialisation et après des modifications des équipes et des joueurs. Ces fichiers restent intacts quand on efface les données de navigation.',
-        'Touchez « Charger la sauvegarde » et choisissez le fichier le plus récent « {file}_Backup_… ». Toutes les données sont restaurées exactement comme au moment de la sauvegarde.'
+        'Touchez « Charger la sauvegarde » et choisissez le fichier le plus récent « {file}_Backup… ». Toutes les données sont restaurées exactement comme au moment de la sauvegarde.'
       ],
       sumTitle: 'Restaurer cette sauvegarde ?',
       from: 'Sauvegarde du', teams: 'équipes', players: 'joueurs', games: 'matchs enregistrés', entries: 'entrées',
@@ -105,6 +107,7 @@ const FileBackup = (function () {
       otherApp: 'Ce fichier est la sauvegarde d’une autre app. Choisissez une sauvegarde de {app}.',
       fail: 'La restauration a échoué. Aucune donnée n’a été modifiée. Erreur : ',
       restored: '✅ Données restaurées',
+      setupTitle: 'Configurer la sauvegarde automatique', setupText: 'Choisissez une fois où le fichier de sauvegarde est enregistré – idéalement dans le dossier « Download ». Ensuite, l’app remplace automatiquement ce fichier unique par les données les plus récentes.', setupChoose: '📁 Choisir l’emplacement', setupLater: 'Plus tard', updated: '💾 Sauvegarde mise à jour',
       saved: '💾 Sauvegarde enregistrée (dossier Download)'
     },
     ru: {
@@ -117,7 +120,7 @@ const FileBackup = (function () {
         'Приложение хранит все данные – команды, список игроков, составы, сезон, Goal Map, Season Map и Goal Value – только на этом устройстве, в памяти Chrome.',
         'Если в Chrome были удалены данные браузера (например, «Файлы cookie и данные сайтов») или очищена память приложения, эти данные были удалены с устройства.',
         'Чтобы ничего не потерялось, приложение автоматически сохраняет файл резервной копии в папку «Download»: после каждого Export Season и Export Season Map, перед каждым сбросом и после изменений команд и игроков. Эти файлы сохраняются при удалении данных браузера.',
-        'Нажмите «Загрузить копию» и выберите самый новый файл «{file}_Backup_…». Все данные будут восстановлены точно в том виде, в каком они были при создании копии.'
+        'Нажмите «Загрузить копию» и выберите самый новый файл «{file}_Backup…». Все данные будут восстановлены точно в том виде, в каком они были при создании копии.'
       ],
       sumTitle: 'Восстановить эту копию?',
       from: 'Копия от', teams: 'команды', players: 'игроков', games: 'сохранённых игр', entries: 'записей',
@@ -127,6 +130,7 @@ const FileBackup = (function () {
       otherApp: 'Это копия другого приложения. Выберите копию {app}.',
       fail: 'Восстановление не удалось. Данные не изменены. Ошибка: ',
       restored: '✅ Данные восстановлены',
+      setupTitle: 'Настроить автоматическое резервное копирование', setupText: 'Один раз выберите, где сохранять файл резервной копии – лучше всего в папке «Download». После этого приложение автоматически перезаписывает этот один файл актуальными данными.', setupChoose: '📁 Выбрать место', setupLater: 'Позже', updated: '💾 Копия обновлена',
       saved: '💾 Копия сохранена (папка Download)'
     },
     sv: {
@@ -139,7 +143,7 @@ const FileBackup = (function () {
         'Appen sparar alla data – lag, spelarlista, uppställningar, säsong, Goal Map, Season Map och Goal Value – bara på den här enheten, i Chromes lagring.',
         'Om webbinformationen i Chrome har rensats (t.ex. ”Cookies och webbplatsdata”) eller appens lagring har tömts, har dessa data raderats från enheten.',
         'För att inget ska gå förlorat sparar appen automatiskt en säkerhetskopia i mappen ”Download”: efter varje Export Season och Export Season Map, före varje återställning och efter ändringar av lag och spelare. Filerna finns kvar när webbinformationen rensas.',
-        'Tryck på ”Ladda säkerhetskopia” och välj den nyaste filen ”{file}_Backup_…”. Alla data återställs exakt som de var när kopian gjordes.'
+        'Tryck på ”Ladda säkerhetskopia” och välj den nyaste filen ”{file}_Backup…”. Alla data återställs exakt som de var när kopian gjordes.'
       ],
       sumTitle: 'Återställa den här kopian?',
       from: 'Säkerhetskopia från', teams: 'lag', players: 'spelare', games: 'sparade matcher', entries: 'poster',
@@ -149,6 +153,7 @@ const FileBackup = (function () {
       otherApp: 'Filen är en säkerhetskopia från en annan app. Välj en kopia från {app}.',
       fail: 'Återställningen misslyckades. Inga data ändrades. Fel: ',
       restored: '✅ Data återställda',
+      setupTitle: 'Ställ in automatisk säkerhetskopia', setupText: 'Välj en gång var säkerhetskopian ska sparas – helst i mappen ”Download”. Därefter skriver appen automatiskt över just den filen med de senaste uppgifterna.', setupChoose: '📁 Välj plats', setupLater: 'Senare', updated: '💾 Säkerhetskopia uppdaterad',
       saved: '💾 Säkerhetskopia sparad (mappen Download)'
     },
     fi: {
@@ -161,7 +166,7 @@ const FileBackup = (function () {
         'Sovellus tallentaa kaikki tiedot – joukkueet, pelaajalistan, kokoonpanot, kauden, Goal Mapin, Season Mapin ja Goal Valuen – vain tälle laitteelle Chromen tallennustilaan.',
         'Jos Chromen selaustiedot on poistettu (esim. ”Evästeet ja sivustotiedot”) tai sovelluksen tallennustila on tyhjennetty, nämä tiedot on poistettu laitteelta.',
         'Jotta mitään ei katoa, sovellus tallentaa automaattisesti varmuuskopiotiedoston kansioon ”Download”: jokaisen Export Seasonin ja Export Season Mapin jälkeen, ennen jokaista nollausta ja kun joukkueita tai pelaajia muutetaan. Tiedostot säilyvät, kun selaustiedot poistetaan.',
-        'Napauta ”Lataa varmuuskopio” ja valitse uusin tiedosto ”{file}_Backup_…”. Kaikki tiedot palautetaan täsmälleen sellaisina kuin ne olivat varmuuskopioitaessa.'
+        'Napauta ”Lataa varmuuskopio” ja valitse uusin tiedosto ”{file}_Backup…”. Kaikki tiedot palautetaan täsmälleen sellaisina kuin ne olivat varmuuskopioitaessa.'
       ],
       sumTitle: 'Palautetaanko tämä varmuuskopio?',
       from: 'Varmuuskopio', teams: 'joukkuetta', players: 'pelaajaa', games: 'tallennettua ottelua', entries: 'merkintää',
@@ -171,6 +176,7 @@ const FileBackup = (function () {
       otherApp: 'Tiedosto on toisen sovelluksen varmuuskopio. Valitse {app}-varmuuskopio.',
       fail: 'Palautus epäonnistui. Tietoja ei muutettu. Virhe: ',
       restored: '✅ Tiedot palautettu',
+      setupTitle: 'Ota automaattinen varmuuskopio käyttöön', setupText: 'Valitse kerran, minne varmuuskopiotiedosto tallennetaan – mieluiten kansioon ”Download”. Sen jälkeen sovellus korvaa automaattisesti tämän yhden tiedoston uusimmilla tiedoilla.', setupChoose: '📁 Valitse sijainti', setupLater: 'Myöhemmin', updated: '💾 Varmuuskopio päivitetty',
       saved: '💾 Varmuuskopio tallennettu (kansio Download)'
     }
   };
@@ -267,33 +273,151 @@ const FileBackup = (function () {
     setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 60000);
   }
 
-  // Writes the complete backup file. Compressed (.json.gz, about 5–10x smaller)
-  // where the browser supports it, plain .json otherwise. Both can be restored.
+  // ---------- one file that is overwritten (File System Access API) ----------
+  // Chrome (also on Android) lets the user pick a file once; afterwards the app
+  // may overwrite that same file. The file handle is kept in IndexedDB.
+  const CAN_PICK_SAVE = typeof window.showSaveFilePicker === 'function';
+  const CAN_PICK_OPEN = typeof window.showOpenFilePicker === 'function';
+  const HANDLE_DB = 'SmartHockeyFileBackup';
+  const DECLINED_FLAG = 'shFileBackupSetupDeclined_' + PREFIX;
+  const FILE_TYPES = [{ description: 'SmartHockey Backup', accept: { 'application/gzip': ['.gz'], 'application/json': ['.json'] } }];
+
+  function handleStore(mode, fn) {
+    return new Promise((resolve, reject) => {
+      let req;
+      try { req = indexedDB.open(HANDLE_DB, 1); } catch (e) { return reject(e); }
+      req.onupgradeneeded = () => req.result.createObjectStore('h');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction('h', mode);
+        const r = fn(tx.objectStore('h'));
+        tx.oncomplete = () => { db.close(); resolve(r && 'result' in r ? r.result : undefined); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      };
+    });
+  }
+  const loadHandle = () => handleStore('readonly', st => st.get(PREFIX)).catch(() => null);
+  const saveHandle = h => handleStore('readwrite', st => st.put(h, PREFIX)).catch(() => {});
+  const clearHandle = () => handleStore('readwrite', st => st.delete(PREFIX)).catch(() => {});
+
+  async function hasWritePermission(h, ask) {
+    try {
+      const o = { mode: 'readwrite' };
+      if (!h.queryPermission || (await h.queryPermission(o)) === 'granted') return true;
+      return ask && h.requestPermission ? (await h.requestPermission(o)) === 'granted' : false;
+    } catch (e) { return false; }
+  }
+
+  // Overwrites the file and reads it back to make sure it is complete.
+  async function writeToHandle(h, blob) {
+    if (!(await hasWritePermission(h, true))) return false;
+    try {
+      const w = await h.createWritable();
+      await w.write(blob);
+      await w.close();
+      const f = await h.getFile();
+      if (f.size !== blob.size) return false;
+      const a = new Uint8Array(await f.slice(0, 64).arrayBuffer());
+      const b = new Uint8Array(await blob.slice(0, 64).arrayBuffer());
+      return a.every((x, i) => x === b[i]);
+    } catch (e) {
+      console.warn('[FileBackup] overwrite failed', e);
+      return false;
+    }
+  }
+
+  // Explains once why a save location is needed, then opens the system dialog.
+  function askLocation(fixedName) {
+    return new Promise(resolve => {
+      let declined = false;
+      try { declined = sessionStorage.getItem(DECLINED_FLAG) === '1'; } catch (e) {}
+      if (declined) return resolve(null);
+      const overlay = el('div', 'position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;padding:16px;');
+      overlay.id = 'fileBackupSetup';
+      const box = el('div', 'background:#fff;color:#0f172a;border-radius:16px;max-width:440px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;');
+      box.appendChild(el('h2', 'margin:0 0 10px;font-size:20px;color:#0f172a;', esc(t('setupTitle'))));
+      box.appendChild(el('p', 'margin:0 0 8px;', esc(t('setupText'))));
+      box.appendChild(el('p', 'margin:0 0 4px;color:#475569;font-size:14px;word-break:break-all;', '📄 ' + esc(fixedName)));
+      const choose = el('button', PRIMARY, esc(t('setupChoose'))); choose.type = 'button'; choose.id = 'fileBackupSetupChoose';
+      const later = el('button', SECOND, esc(t('setupLater'))); later.type = 'button'; later.id = 'fileBackupSetupLater';
+      box.appendChild(choose); box.appendChild(later);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      choose.addEventListener('click', async () => {
+        try {
+          const h = await window.showSaveFilePicker({ suggestedName: fixedName, types: FILE_TYPES, startIn: 'downloads' });
+          overlay.remove();
+          resolve(h);
+        } catch (e) {
+          // picker closed: keep the dialog so the user can try again or choose "later"
+        }
+      });
+      later.addEventListener('click', () => {
+        try { sessionStorage.setItem(DECLINED_FLAG, '1'); } catch (e) {}
+        overlay.remove();
+        resolve(null);
+      });
+    });
+  }
+
+  // true = the one backup file was overwritten
+  async function writeFixedFile(blob, fixedName) {
+    if (!CAN_PICK_SAVE) return false;
+    let h = await loadHandle();
+    if (h && (await writeToHandle(h, blob))) return true;
+    if (h) await clearHandle(); // file moved/deleted or no permission: choose again
+    h = await askLocation(fixedName);
+    if (!h) return false;
+    if (!(await writeToHandle(h, blob))) return false;
+    await saveHandle(h);
+    return true;
+  }
+
+  function makeBlob(json) {
+    if (!CAN_GZIP) return Promise.resolve({ blob: new Blob([json], { type: 'application/json' }), gz: false });
+    try {
+      const gz = new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(gz).blob()
+        .then(b => ({ blob: new Blob([b], { type: 'application/gzip' }), gz: true }))
+        .catch(() => ({ blob: new Blob([json], { type: 'application/json' }), gz: false }));
+    } catch (e) {
+      return Promise.resolve({ blob: new Blob([json], { type: 'application/json' }), gz: false });
+    }
+  }
+
+  // Backups are written one after another, never two at the same time into one file.
+  let queue = Promise.resolve();
+
+  // Writes the complete backup. Automatic backups overwrite ONE file
+  // ("..._Backup.json.gz") when the browser allows it; otherwise, and for the
+  // manual "Download Backup" button, a new file with date and time is saved.
+  // Compressed (.json.gz, about 5–10x smaller) where supported. Both formats can be restored.
   function download(reason) {
     const data = collectAll();
     const keyCount = Object.keys(data).length;
     if (keyCount === 0) return false;
     const now = new Date();
     const json = JSON.stringify({ appName: APP.name, backupFormat: FORMAT, exportDate: now.toISOString(), reason: reason || 'manual', keyCount, data });
-    const base = `${APP.file}_Backup_${stamp(now)}.json`;
     pending = null;
     writeMeta(snap(SEASON_RE), snap(ROSTER_RE));
-    const plain = () => saveBlob(new Blob([json], { type: 'application/json' }), base);
-    if (CAN_GZIP) {
-      try {
-        const gz = new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
-        new Response(gz).blob()
-          .then(b => saveBlob(new Blob([b], { type: 'application/gzip' }), base + '.gz'))
-          .catch(plain);
-      } catch (e) { plain(); }
-    } else {
-      plain();
-    }
+    queue = queue.then(async () => {
+      const { blob, gz } = await makeBlob(json);
+      const ext = gz ? '.json.gz' : '.json';
+      const fixedName = `${APP.file}_Backup${ext}`;
+      const datedName = `${APP.file}_Backup_${stamp(now)}${ext}`;
+      if (reason !== 'manual' && (await writeFixedFile(blob, fixedName))) {
+        toast(t('updated'));
+        console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
+        return;
+      }
+      saveBlob(blob, datedName);
+      toast(t('saved'));
+      console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${datedName}`);
+    }).catch(e => console.warn('[FileBackup] backup failed', e));
     if (typeof IDBBackup !== 'undefined' && IDBBackup.saveFullBackup) {
       try { Promise.resolve(IDBBackup.saveFullBackup()).catch(() => {}); } catch (e) {}
     }
-    toast(t('saved'));
-    console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${base}${CAN_GZIP ? '.gz' : ''}`);
     return true;
   }
 
@@ -354,7 +478,23 @@ const FileBackup = (function () {
   const SECOND = BTN + 'background:#e2e8f0;color:#0f172a;';
 
   // ---------- reading a file ----------
-  function pickFile() {
+  async function pickFile() {
+    if (CAN_PICK_OPEN) {
+      try {
+        const [h] = await window.showOpenFilePicker({ types: FILE_TYPES, startIn: 'downloads' });
+        const f = await h.getFile();
+        let text = '';
+        try { text = await readBackupFile(f); } catch (e) {}
+        return { name: f.name, text, handle: h };
+      } catch (e) {
+        if (e && e.name === 'AbortError') return null;
+        // otherwise fall back to the classic file chooser
+      }
+    }
+    return pickFileInput();
+  }
+
+  function pickFileInput() {
     return new Promise(resolve => {
       const input = document.createElement('input');
       input.type = 'file';
@@ -493,10 +633,10 @@ const FileBackup = (function () {
         if (!f) { if (mode === 'manual') close('cancelled'); return; }
         let parsed;
         try { parsed = parseBackup(f.text); } catch (msg) { return home(String(msg)); }
-        confirmScreen(parsed, f.name);
+        confirmScreen(parsed, f.name, f.handle);
       }
 
-      function confirmScreen(p, fileName) {
+      function confirmScreen(p, fileName, handle) {
         box.innerHTML = '';
         box.appendChild(el('h2', 'margin:0 0 12px;font-size:20px;color:#0f172a;', esc(t('sumTitle'))));
         const dt = p.date && !isNaN(p.date) ? p.date.toLocaleString(lang() === 'en' ? 'en-GB' : lang(), { dateStyle: 'medium', timeStyle: 'short' }) : '–';
@@ -526,6 +666,8 @@ const FileBackup = (function () {
             return home(t('fail') + (e && e.message ? e.message : e));
           }
           await saveIdbCopy();
+          // the restored file becomes the backup file that is overwritten from now on
+          if (handle && /_Backup\.json(\.gz)?$/.test(fileName) && (await hasWritePermission(handle, true))) await saveHandle(handle);
           try { sessionStorage.setItem(RESTORED_FLAG, '1'); sessionStorage.setItem('smarthockey_restored', '1'); } catch (e) {}
           overlay.remove();
           resolve('restored');
