@@ -633,6 +633,10 @@ setStickyOffsets() {
       return;
     }
 
+    // Hinweis, wenn Eiszeiten fehlen (vor dem Goal-Value-Popup, damit man abbrechen und nachtragen kann)
+    const missingTimeNote = this._missingTimeNote();
+    if (missingTimeNote && !confirm(missingTimeNote)) return;
+
     // Doppel-Export-Warnung VOR dem Goal-Value-Popup, damit bei Abbruch nichts gezählt wird
     this._duplicateExportConfirmed = false;
     if (AppStorage.getItem(`gameExportedToSeason_${App.helpers.getCurrentTeamId()}`) === "1") {
@@ -918,6 +922,25 @@ setStickyOffsets() {
     console.log(`[Season Table] Goal Value updated for ${opponentName} (index ${opponentIndex})`);
   },
   
+  // Text for the export dialog when ice times are missing ('' = all players have ice time)
+  _missingTimeNote() {
+    try {
+      const players = (App.data.selectedPlayers || []).filter(p => p.position !== "G" && !p.isGoalie);
+      if (players.length === 0) return "";
+      const times = App.data.playerTimes || {};
+      const running = App.data.activeTimers || {};
+      const without = players.filter(p => !(Number(times[p.name] || 0) > 0) && !running[p.name]);
+      if (without.length === 0) return "";
+      if (without.length === players.length) {
+        return "⏱ No ice times were recorded in this game.\n\nGoals, assists, shots, +/-, penalties, faceoffs and Goal Value are exported as usual – but this game adds no ice time.\n\nExport anyway?";
+      }
+      const names = without.slice(0, 5).map(p => p.name).join(", ") + (without.length > 5 ? ", …" : "");
+      return "⏱ No ice time recorded for " + without.length + " player" + (without.length > 1 ? "s" : "") + ":\n" + names + "\n\nFor " + (without.length > 1 ? "them" : "this player") + " this game adds no ice time. All other stats are exported as usual.\n\nExport anyway?";
+    } catch (e) {
+      return "";
+    }
+  },
+
   performExport() {
     // Guard against exporting the same game twice (stats would be counted twice)
     const gameExportFlagKey = `gameExportedToSeason_${App.helpers.getCurrentTeamId()}`;
