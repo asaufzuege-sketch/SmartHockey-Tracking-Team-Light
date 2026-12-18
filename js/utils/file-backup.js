@@ -310,19 +310,24 @@ const FileBackup = (function () {
   const saveHandle = h => handleStore('readwrite', st => st.put(h, PREFIX)).catch(() => {});
   const clearHandle = () => handleStore('readwrite', st => st.delete(PREFIX)).catch(() => {});
 
+  // A tap that just happened allows permission prompts and the save dialog.
+  function userActive() {
+    try { return !document.hidden && (!navigator.userActivation || navigator.userActivation.isActive); } catch (e) { return false; }
+  }
+
+  // 'granted' | 'prompt' | 'denied'
+  async function permState(h) {
+    try { return h.queryPermission ? await h.queryPermission({ mode: 'readwrite' }) : 'granted'; } catch (e) { return 'prompt'; }
+  }
   async function hasWritePermission(h, ask) {
-    try {
-      const o = { mode: 'readwrite' };
-      if (!h.queryPermission || (await h.queryPermission(o)) === 'granted') return true;
-      return ask && h.requestPermission ? (await h.requestPermission(o)) === 'granted' : false;
-    } catch (e) { return false; }
+    if ((await permState(h)) === 'granted') return true;
+    try { return ask && h.requestPermission ? (await h.requestPermission({ mode: 'readwrite' })) === 'granted' : false; } catch (e) { return false; }
   }
 
   // Overwrites the file. Returns '' on success, otherwise a short reason.
   // Android may report the new size with a delay, so a size check that does not
   // match right away is retried before it counts as a failure.
   async function writeToHandle(h, blob) {
-    if (!(await hasWritePermission(h, true))) return 'permission';
     let step = 'open';
     try {
       const w = await h.createWritable();
@@ -378,16 +383,24 @@ const FileBackup = (function () {
     });
   }
 
-  // '' = the one backup file was overwritten, otherwise the reason it was not
+  // '' = the one backup file was overwritten, 'later-tap' = needs a tap first
+  // (permission prompt or first setup), otherwise the reason it was not written.
   async function writeFixedFile(blob, fixedName) {
     if (!CAN_PICK_SAVE) return 'no-api';
     let h = await loadHandle();
     if (h) {
-      const r = await writeToHandle(h, blob);
-      if (!r) return '';
-      logEvent('stored file failed: ' + r);
-      await clearHandle(); // file moved/deleted or no permission: choose it again
+      if ((await permState(h)) !== 'granted') {
+        if (!userActive()) return 'later-tap';
+        if (!(await hasWritePermission(h, true))) { logEvent('permission refused'); await clearHandle(); h = null; }
+      }
+      if (h) {
+        const r = await writeToHandle(h, blob);
+        if (!r) return '';
+        logEvent('stored file failed: ' + r);
+        await clearHandle(); // file moved/deleted: choose it again
+      }
     }
+    if (document.hidden) return 'later-tap';
     h = await askLocation(fixedName);
     if (!h) return 'later';
     const r2 = await writeToHandle(h, blob);
@@ -410,19 +423,30 @@ const FileBackup = (function () {
 
   // Backups are written one after another, never two at the same time into one file.
   let queue = Promise.resolve();
+  let inflight = null;   // state that is being written right now
+  let saveTimer = null;  // waits until an export has finished changing data
+  let saveTimerHash = null;
+  const SETTLE = 2500;   // ms without further changes = export finished
+  const DEFER_KEY = 'shFileBackupDeferred_' + PREFIX;
+  function setDeferred(on) { try { on ? localStorage.setItem(DEFER_KEY, '1') : localStorage.removeItem(DEFER_KEY); } catch (e) {} }
+  function isDeferred() { try { return localStorage.getItem(DEFER_KEY) === '1'; } catch (e) { return false; } }
 
   // Writes the complete backup. Automatic backups overwrite ONE file
   // ("..._Backup.json.gz") when the browser allows it; otherwise, and for the
   // manual "Download Backup" button, a new file with date and time is saved.
   // Compressed (.json.gz, about 5–10x smaller) where supported. Both formats can be restored.
+  // The state only counts as saved once the file is really written.
   function download(reason) {
     const data = collectAll();
     const keyCount = Object.keys(data).length;
     if (keyCount === 0) return false;
+    const s = snap(SEASON_RE), r = snap(ROSTER_RE);
+    const stateKey = s.h + '|' + r.h;
+    if (reason !== 'manual' && inflight === stateKey) return false;
+    inflight = stateKey;
+    clearTimeout(saveTimer); saveTimer = null; saveTimerHash = null;
     const now = new Date();
     const json = JSON.stringify({ appName: APP.name, backupFormat: FORMAT, exportDate: now.toISOString(), reason: reason || 'manual', keyCount, data });
-    pending = null;
-    writeMeta(snap(SEASON_RE), snap(ROSTER_RE));
     queue = queue.then(async () => {
       const { blob, gz } = await makeBlob(json);
       const ext = gz ? '.json.gz' : '.json';
@@ -433,51 +457,69 @@ const FileBackup = (function () {
         why = await writeFixedFile(blob, fixedName);
         if (!why) {
           // overwritten silently in the background – no message during the game
+          writeMeta(s, r); setDeferred(false);
           logEvent(reason + ' -> overwritten');
           console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
           return;
         }
+        if (why === 'later-tap') {
+          // e.g. app in the background or permission must be confirmed: retry at the next tap
+          setDeferred(true);
+          logEvent(reason + ' -> waiting for a tap');
+          return;
+        }
       }
+      if (document.hidden && reason !== 'manual') { setDeferred(true); logEvent(reason + ' -> waiting (hidden)'); return; }
       saveBlob(blob, datedName);
+      writeMeta(s, r); setDeferred(false);
       toast(why === 'manual' || why === 'later' || why === 'no-api' ? t('saved') : t('saved') + ' · ' + why);
       logEvent(reason + ' -> new file (' + why + ')');
       console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${datedName} (${why})`);
-    }).catch(e => console.warn('[FileBackup] backup failed', e));
+    }).catch(e => console.warn('[FileBackup] backup failed', e))
+      .then(() => { if (inflight === stateKey) inflight = null; });
     if (typeof IDBBackup !== 'undefined' && IDBBackup.saveFullBackup) {
       try { Promise.resolve(IDBBackup.saveFullBackup()).catch(() => {}); } catch (e) {}
     }
     return true;
   }
 
-  // Season data that changed with a tap but has not been written yet. An export
-  // runs through several dialogs; the file is written at the first tap after
-  // the data stopped changing, so one export gives one file.
-  let pending = null;
+  function changes() {
+    const m = readMeta();
+    const s = snap(SEASON_RE);
+    const r = snap(ROSTER_RE);
+    return { m, s, r, sChanged: !m || !m.s || m.s.h !== s.h, rChanged: !m || !m.r || m.r.h !== r.h,
+             shrunk: !!(m && m.s && s.len < m.s.len * SHRINK) };
+  }
 
-  // kind 'export': after an Export button (season data only, written once it stopped changing)
+  // kind 'export': after an Export button – written as soon as the data stopped changing
   // kind 'roster': leaving player or team selection (season + roster)
   // kind 'reset' : right before a reset
+  // kind 'leave' : app goes to the background / is closed – save unsaved changes now
   function check(kind) {
     try {
       if (!hasUserData()) return false;
-      const m = readMeta();
-      const s = snap(SEASON_RE);
-      const r = snap(ROSTER_RE);
-      const sChanged = !m || !m.s || m.s.h !== s.h;
-      const rChanged = !m || !m.r || m.r.h !== r.h;
+      const c = changes();
       if (kind === 'reset') {
-        if (!sChanged && !rChanged) return false;
+        if (!c.sChanged && !c.rChanged) return false;
         return download('before-reset');
       }
+      if (c.shrunk) { writeMeta(c.s, c.m.r || c.r); return false; } // season was reset – keep the full file as the newest one
       if (kind === 'export') {
-        if (!sChanged) return false;
-        if (m && m.s && s.len < m.s.len * SHRINK) { pending = null; writeMeta(s, m.r || r); return false; } // season was reset – keep the full file
-        if (pending !== s.h) { pending = s.h; return false; } // export dialogs still running – wait for the next tap
-        return download('season');
+        if (!c.sChanged) return false;
+        // wait until the export dialogs are done (no further change for SETTLE ms), then write – no tap needed.
+        // A tap without new changes does not delay the backup.
+        const h0 = c.s.h;
+        if (saveTimer && saveTimerHash === h0) return false;
+        clearTimeout(saveTimer);
+        saveTimerHash = h0;
+        saveTimer = setTimeout(() => {
+          saveTimer = null; saveTimerHash = null;
+          if (snap(SEASON_RE).h === h0) download('season'); else check('export');
+        }, SETTLE);
+        return false;
       }
-      if (!sChanged && !rChanged) return false;
-      if (m && m.s && s.len < m.s.len * SHRINK) { pending = null; writeMeta(s, r); return false; }
-      return download(rChanged && !sChanged ? 'roster' : 'season');
+      if (!c.sChanged && !c.rChanged) return false;
+      return download(kind === 'leave' ? 'leave' : (c.rChanged && !c.sChanged ? 'roster' : 'season'));
     } catch (e) {
       console.warn('[FileBackup] check failed', e);
       return false;
@@ -738,21 +780,41 @@ const FileBackup = (function () {
       if (b) check('reset');
     }, true);
 
-    // After Export Season / Export Season Map: the following taps check whether the
-    // season data changed and write ONE backup once the export dialogs are done.
-    // Nothing is checked during the game.
+    // After Export Season / Export Season Map: every tap of the export dialogs is
+    // followed by a check; once the data stops changing the backup is written by
+    // itself – no further tap needed. Nothing is checked during the game.
     let armedUntil = 0;
     document.addEventListener('click', ev => {
       const b = ev.target && ev.target.closest && ev.target.closest('[id^="export"],[id^="Export"]');
-      if (b) { armedUntil = Date.now() + 3 * 60 * 1000; pending = null; }
+      if (b) armedUntil = Date.now() + 3 * 60 * 1000;
+      // a backup that had to wait (background, permission) is written with this tap
+      if (isDeferred() && !saveTimer) { setDeferred(false); setTimeout(() => check('leave'), 0); }
       if (Date.now() < armedUntil) {
         setTimeout(() => {
           check('export');
-          // export dialogs still running: keep watching until everything is saved
-          if (pending !== null) armedUntil = Math.max(armedUntil, Date.now() + 3 * 60 * 1000);
+          if (saveTimer) armedUntil = Math.max(armedUntil, Date.now() + 3 * 60 * 1000);
         }, 700);
       }
     }, true);
+
+    // App goes to the background or is closed (e.g. to open the Chrome settings):
+    // unsaved season or roster changes are written immediately.
+    const flush = () => {
+      if (!saveTimer && !(Date.now() < armedUntil) && !isDeferred()) {
+        const c = changes();
+        if (!(c.sChanged || c.rChanged)) return;
+      }
+      clearTimeout(saveTimer); saveTimer = null; saveTimerHash = null;
+      check('leave');
+    };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+    window.addEventListener('pagehide', flush);
+
+    // Changes that were not written last time (app closed too early): write them at the first tap.
+    try {
+      const c0 = changes();
+      if (hasUserData() && c0.m && (c0.sChanged || c0.rChanged) && !c0.shrunk) setDeferred(true);
+    } catch (e) {}
 
     // Leaving player selection or team selection: save changes to teams and players.
     // Only changes made while the user was on that page count.
