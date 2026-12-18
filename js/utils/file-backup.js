@@ -63,6 +63,7 @@ const FileBackup = (function () {
       fail: 'Die Wiederherstellung ist fehlgeschlagen. Es wurden keine Daten verändert. Fehler: ',
       restored: '✅ Daten wiederhergestellt',
       setupTitle: 'Automatisches Backup einrichten', setupText: 'Wähle einmal, wo die Backup-Datei gespeichert wird – am besten im Ordner „Download“. Danach überschreibt die App diese eine Datei automatisch mit dem neuesten Stand.', setupHint: 'Tipp: Im Ordner „Download“ über „Neuer Ordner“ einen Ordner „SmartHockeyBackUp“ anlegen und die Datei dort speichern.', setupChoose: '📁 Speicherort wählen', setupLater: 'Später', updated: '💾 Backup aktualisiert',
+      permHint: 'Chrome fragt gleich, ob die App die Backup-Datei aktualisieren darf – bitte „Zulassen“ tippen.', permLater: 'Backup nicht aktualisiert – die App versucht es beim nächsten Export wieder.',
       saved: '💾 Backup gespeichert (Ordner Download)'
     },
     en: {
@@ -86,6 +87,7 @@ const FileBackup = (function () {
       fail: 'Restoring failed. No data was changed. Error: ',
       restored: '✅ Data restored',
       setupTitle: 'Set up automatic backup', setupText: 'Choose once where the backup file is saved – ideally the “Download” folder. After that, the app automatically overwrites this one file with the latest data.', setupHint: 'Tip: in the “Download” folder, use “New folder” to create a folder “SmartHockeyBackUp” and save the file there.', setupChoose: '📁 Choose location', setupLater: 'Later', updated: '💾 Backup updated',
+      permHint: 'Chrome will ask whether the app may update the backup file – please tap “Allow”.', permLater: 'Backup not updated – the app will try again at the next export.',
       saved: '💾 Backup saved (Download folder)'
     },
     fr: {
@@ -109,6 +111,7 @@ const FileBackup = (function () {
       fail: 'La restauration a échoué. Aucune donnée n’a été modifiée. Erreur : ',
       restored: '✅ Données restaurées',
       setupTitle: 'Configurer la sauvegarde automatique', setupText: 'Choisissez une fois où le fichier de sauvegarde est enregistré – idéalement dans le dossier « Download ». Ensuite, l’app remplace automatiquement ce fichier unique par les données les plus récentes.', setupHint: 'Astuce : dans le dossier « Download », créez avec « Nouveau dossier » un dossier « SmartHockeyBackUp » et enregistrez-y le fichier.', setupChoose: '📁 Choisir l’emplacement', setupLater: 'Plus tard', updated: '💾 Sauvegarde mise à jour',
+      permHint: 'Chrome va demander si l’app peut mettre à jour le fichier de sauvegarde – touchez « Autoriser ».', permLater: 'Sauvegarde non mise à jour – l’app réessaiera au prochain export.',
       saved: '💾 Sauvegarde enregistrée (dossier Download)'
     },
     ru: {
@@ -132,6 +135,7 @@ const FileBackup = (function () {
       fail: 'Восстановление не удалось. Данные не изменены. Ошибка: ',
       restored: '✅ Данные восстановлены',
       setupTitle: 'Настроить автоматическое резервное копирование', setupText: 'Один раз выберите, где сохранять файл резервной копии – лучше всего в папке «Download». После этого приложение автоматически перезаписывает этот один файл актуальными данными.', setupHint: 'Совет: в папке «Download» создайте через «Новая папка» папку «SmartHockeyBackUp» и сохраните файл в ней.', setupChoose: '📁 Выбрать место', setupLater: 'Позже', updated: '💾 Копия обновлена',
+      permHint: 'Chrome спросит, может ли приложение обновить файл копии, – нажмите «Разрешить».', permLater: 'Копия не обновлена – приложение попробует снова при следующем экспорте.',
       saved: '💾 Копия сохранена (папка Download)'
     },
     sv: {
@@ -155,6 +159,7 @@ const FileBackup = (function () {
       fail: 'Återställningen misslyckades. Inga data ändrades. Fel: ',
       restored: '✅ Data återställda',
       setupTitle: 'Ställ in automatisk säkerhetskopia', setupText: 'Välj en gång var säkerhetskopian ska sparas – helst i mappen ”Download”. Därefter skriver appen automatiskt över just den filen med de senaste uppgifterna.', setupHint: 'Tips: skapa i mappen ”Download” en ny mapp ”SmartHockeyBackUp” via ”Ny mapp” och spara filen där.', setupChoose: '📁 Välj plats', setupLater: 'Senare', updated: '💾 Säkerhetskopia uppdaterad',
+      permHint: 'Chrome frågar om appen får uppdatera säkerhetskopian – tryck på ”Tillåt”.', permLater: 'Säkerhetskopian uppdaterades inte – appen försöker igen vid nästa export.',
       saved: '💾 Säkerhetskopia sparad (mappen Download)'
     },
     fi: {
@@ -178,6 +183,7 @@ const FileBackup = (function () {
       fail: 'Palautus epäonnistui. Tietoja ei muutettu. Virhe: ',
       restored: '✅ Tiedot palautettu',
       setupTitle: 'Ota automaattinen varmuuskopio käyttöön', setupText: 'Valitse kerran, minne varmuuskopiotiedosto tallennetaan – mieluiten kansioon ”Download”. Sen jälkeen sovellus korvaa automaattisesti tämän yhden tiedoston uusimmilla tiedoilla.', setupHint: 'Vinkki: luo kansioon ”Download” kohdasta ”Uusi kansio” kansio ”SmartHockeyBackUp” ja tallenna tiedosto sinne.', setupChoose: '📁 Valitse sijainti', setupLater: 'Myöhemmin', updated: '💾 Varmuuskopio päivitetty',
+      permHint: 'Chrome kysyy, saako sovellus päivittää varmuuskopiotiedoston – napauta ”Salli”.', permLater: 'Varmuuskopiota ei päivitetty – sovellus yrittää uudelleen seuraavassa viennissä.',
       saved: '💾 Varmuuskopio tallennettu (kansio Download)'
     }
   };
@@ -389,10 +395,9 @@ const FileBackup = (function () {
     if (!CAN_PICK_SAVE) return 'no-api';
     let h = await loadHandle();
     if (h) {
-      if ((await permState(h)) !== 'granted') {
-        if (!userActive()) return 'later-tap';
-        if (!(await hasWritePermission(h, true))) { logEvent('permission refused'); await clearHandle(); h = null; }
-      }
+      // Chrome on Android forgets the permission after the app was in the background.
+      // Writing never asks by itself: the question comes only when "Export" or "Reset" is tapped.
+      if ((await permState(h)) !== 'granted') return 'later-tap';
       if (h) {
         const r = await writeToHandle(h, blob);
         if (!r) return '';
@@ -431,6 +436,36 @@ const FileBackup = (function () {
   function setDeferred(on) { try { on ? localStorage.setItem(DEFER_KEY, '1') : localStorage.removeItem(DEFER_KEY); } catch (e) {} }
   function isDeferred() { try { return localStorage.getItem(DEFER_KEY) === '1'; } catch (e) { return false; } }
 
+  // A backup that is ready but waits for Chrome's permission (newest one wins)
+  let pendingWrite = null;
+  async function flushPending() {
+    const p = pendingWrite;
+    if (!p) return;
+    const h = await loadHandle();
+    if (!h || (await permState(h)) !== 'granted') return;
+    const r = await writeToHandle(h, p.blob);
+    if (r) { logEvent('pending write failed: ' + r); return; }
+    if (pendingWrite === p) pendingWrite = null;
+    writeMeta(p.s, p.r);
+    setDeferred(false);
+    logEvent(p.reason + ' -> overwritten (after permission)');
+    console.log(`[FileBackup] ${p.reason}: ${p.keyCount} keys → ${p.fixedName} (overwritten after permission)`);
+  }
+
+  // Asks Chrome for permission – only called from a tap on Export or Reset.
+  let permRefusedAt = 0, permHintShown = false;
+  async function askPermissionNow() {
+    if (!CAN_PICK_SAVE) return;
+    const h = await loadHandle();
+    if (!h || (await permState(h)) === 'granted') { queue = queue.then(flushPending).catch(() => {}); return; }
+    if (Date.now() - permRefusedAt < 60000) return; // just refused: do not ask again right away
+    if (!permHintShown) { permHintShown = true; toast(t('permHint')); }
+    const ok = await hasWritePermission(h, true);
+    logEvent(ok ? 'permission granted' : 'permission refused');
+    if (ok) queue = queue.then(flushPending).catch(() => {});
+    else { permRefusedAt = Date.now(); toast(t('permLater')); }
+  }
+
   // Writes the complete backup. Automatic backups overwrite ONE file
   // ("..._Backup.json.gz") when the browser allows it; otherwise, and for the
   // manual "Download Backup" button, a new file with date and time is saved.
@@ -457,15 +492,17 @@ const FileBackup = (function () {
         why = await writeFixedFile(blob, fixedName);
         if (!why) {
           // overwritten silently in the background – no message during the game
+          pendingWrite = null; // an older waiting backup must not overwrite this one
           writeMeta(s, r); setDeferred(false);
           logEvent(reason + ' -> overwritten');
           console.log(`[FileBackup] ${reason}: ${keyCount} keys → ${fixedName} (overwritten)`);
           return;
         }
         if (why === 'later-tap') {
-          // e.g. app in the background or permission must be confirmed: retry at the next tap
+          // permission must be confirmed first: keep exactly this backup (e.g. the state before a reset)
+          pendingWrite = { blob, fixedName, s, r, reason, keyCount };
           setDeferred(true);
-          logEvent(reason + ' -> waiting for a tap');
+          logEvent(reason + ' -> waiting for permission');
           return;
         }
       }
@@ -777,7 +814,7 @@ const FileBackup = (function () {
     // Before any reset: save the current state first.
     document.addEventListener('click', ev => {
       const b = ev.target && ev.target.closest && ev.target.closest('[id^="reset"],[id^="Reset"]');
-      if (b) check('reset');
+      if (b) { check('reset'); askPermissionNow(); }
     }, true);
 
     // After Export Season / Export Season Map: every tap of the export dialogs is
@@ -786,9 +823,16 @@ const FileBackup = (function () {
     let armedUntil = 0;
     document.addEventListener('click', ev => {
       const b = ev.target && ev.target.closest && ev.target.closest('[id^="export"],[id^="Export"]');
-      if (b) armedUntil = Date.now() + 3 * 60 * 1000;
+      if (b) { armedUntil = Date.now() + 3 * 60 * 1000; askPermissionNow(); }
       // a backup that had to wait (background, permission) is written with this tap
-      if (isDeferred() && !saveTimer) { setDeferred(false); setTimeout(() => check('leave'), 0); }
+      if (isDeferred() && !saveTimer && !b) {
+        // retry silently, but only if Chrome still allows writing – never a question in between
+        loadHandle().then(h => h ? permState(h) : (CAN_PICK_SAVE ? 'none' : 'granted')).then(st => {
+          if (st !== 'granted') return;
+          if (pendingWrite) queue = queue.then(flushPending).catch(() => {});
+          else { setDeferred(false); check('leave'); }
+        }).catch(() => {});
+      }
       if (Date.now() < armedUntil) {
         setTimeout(() => {
           check('export');
