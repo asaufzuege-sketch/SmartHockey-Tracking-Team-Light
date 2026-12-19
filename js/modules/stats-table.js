@@ -386,7 +386,6 @@ App.statsTable = {
       if (App.data.activeTimers[playerName]) {
         clearInterval(App.data.activeTimers[playerName]);
         delete App.data.activeTimers[playerName];
-        App.lastLine?.onStop(playerName);
         tr.style.background = "";
         nameTd.style.background = "";
         App.saveActiveTimersState();
