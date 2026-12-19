@@ -571,7 +571,6 @@ App.restoreActiveTimers = function() {
 };
 
 App.startPlayerTimer = function(playerName) {
-  App.lastLine?.onStart(playerName);
   if (App.data.activeTimers[playerName]) {
     clearInterval(App.data.activeTimers[playerName]);
   }

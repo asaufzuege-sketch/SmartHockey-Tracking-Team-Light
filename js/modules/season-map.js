@@ -656,6 +656,7 @@ App.seasonMap = {
     const greenMarkers = []; // Green markers: Tore erzielt (scored goals)
     const greyMarkers = [];  // Grey markers: Schüsse daneben (missed shots)
     const redMarkers = [];   // Red markers: Gegentore (conceded goals)
+    const lightRedMarkers = []; // Light red markers (#ff4c4c): Gegnerschüsse auf den Goalie (opponent shots)
     
     markers.forEach(marker => {
       // Skip hidden markers
@@ -702,17 +703,21 @@ App.seasonMap = {
       else if (r > 200 && g < 50 && b < 50) {
         redMarkers.push({ x: xPct, y: yPct });
       }
+      // Light red: rgb(255, 76, 76) - opponent shots on the goalie
+      else if (r > 200 && g >= 50 && g < 140 && b >= 50 && b < 140 && Math.abs(g - b) < 30) {
+        lightRedMarkers.push({ x: xPct, y: yPct });
+      }
     });
     
     // Draw heatmaps for each color type
-    // Green markers (scored goals) → green glow
+    // Green markers (own shots) → green glow
     this.drawHeatmapZone(ctx, greenMarkers, renderedImageRect.width, renderedImageRect.height, 'rgba(0, 255, 102, 0.6)', dpr);
-    
-    // Grey markers (missed shots) → grey glow
-    this.drawHeatmapZone(ctx, greyMarkers, renderedImageRect.width, renderedImageRect.height, 'rgba(68, 68, 68, 0.6)', dpr);
-    
-    // Red markers (conceded goals) → red glow
+    // Red markers (shots against) → red glow
+    // Light red markers (opponent shots) → light red glow
+    this.drawHeatmapZone(ctx, lightRedMarkers, renderedImageRect.width, renderedImageRect.height, 'rgba(255, 76, 76, 0.6)', dpr);
     this.drawHeatmapZone(ctx, redMarkers, renderedImageRect.width, renderedImageRect.height, 'rgba(255, 0, 0, 0.6)', dpr);
+    // Grey markers (goals) drawn last so they stand out as grey on top of green and red
+    this.drawHeatmapZone(ctx, greyMarkers, renderedImageRect.width, renderedImageRect.height, 'rgba(68, 68, 68, 0.6)', dpr);
     
     fieldBox.appendChild(canvas);
   },
